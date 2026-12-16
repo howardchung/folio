@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:37:45.700Z",
+  "updatedAt": "2026-12-16T11:37:52.072Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17802,7 +17802,7 @@
     {
       "id": "emily-henry",
       "name": "Emily Henry",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
