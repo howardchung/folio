@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:28.860Z",
+  "updatedAt": "2026-12-16T11:47:33.437Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18432,7 +18432,7 @@
     {
       "id": "rachel-cohn",
       "name": "Rachel Cohn",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18768,7 +18768,7 @@
     {
       "id": "rainbow-rowell",
       "name": "Rainbow Rowell",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
