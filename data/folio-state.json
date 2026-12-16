@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:26.614Z",
+  "updatedAt": "2026-12-16T11:38:30.709Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18144,7 +18144,7 @@
     {
       "id": "j-d-salinger",
       "name": "J.D. Salinger",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18372,7 +18372,7 @@
     {
       "id": "jared-diamond",
       "name": "Jared Diamond",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18708,7 +18708,7 @@
     {
       "id": "jane-yolen",
       "name": "Jane Yolen",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
