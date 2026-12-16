@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:36:56.299Z",
+  "updatedAt": "2026-12-16T11:37:00.398Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18174,7 +18174,7 @@
     {
       "id": "arthur-miller",
       "name": "Arthur Miller",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18366,7 +18366,7 @@
     {
       "id": "arundhati-roy",
       "name": "Arundhati Roy",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
