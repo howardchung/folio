@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:22.530Z",
+  "updatedAt": "2026-12-16T11:38:26.614Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18264,7 +18264,7 @@
     {
       "id": "hermann-hesse",
       "name": "Hermann Hesse",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18654,7 +18654,7 @@
     {
       "id": "ian-mcewan",
       "name": "Ian McEwan",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
