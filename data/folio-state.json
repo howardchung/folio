@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:10.953Z",
+  "updatedAt": "2026-12-16T11:38:22.530Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18516,7 +18516,7 @@
     {
       "id": "gordon-korman",
       "name": "Gordon Korman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18696,7 +18696,7 @@
     {
       "id": "harper-lee",
       "name": "Harper Lee",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
