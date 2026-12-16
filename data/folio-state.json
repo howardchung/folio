@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:50.106Z",
+  "updatedAt": "2026-12-16T11:35:55.001Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17844,7 +17844,7 @@
     {
       "id": "amie-kaufman",
       "name": "Amie Kaufman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18126,7 +18126,7 @@
     {
       "id": "adrianne-strickland",
       "name": "Adrianne Strickland",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
