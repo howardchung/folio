@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:07.283Z",
+  "updatedAt": "2026-12-16T11:47:11.330Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18006,7 +18006,7 @@
     {
       "id": "mary-e-pearson",
       "name": "Mary E. Pearson",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18378,7 +18378,7 @@
     {
       "id": "michael-crichton",
       "name": "Michael Crichton",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
