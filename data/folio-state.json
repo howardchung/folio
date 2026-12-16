@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:39:42.392Z",
+  "updatedAt": "2026-12-16T11:46:41.360Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18618,7 +18618,7 @@
     {
       "id": "laura-silverman",
       "name": "Laura Silverman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
