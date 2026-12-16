@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:18.607Z",
+  "updatedAt": "2026-12-16T11:48:22.909Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17412,7 +17412,7 @@
     {
       "id": "william-langewiesche",
       "name": "William Langewiesche",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18102,7 +18102,7 @@
     {
       "id": "wilson-rawls",
       "name": "Wilson Rawls",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
