@@ -1,4 +1,4 @@
-import { Book, FollowedAuthor } from '../types';
+import { Book, FollowedAuthor, ReleaseFeedManifest } from '../types';
 
 export interface GitHubRepoTarget {
   owner: string;
@@ -547,5 +547,87 @@ export async function pullAppStateFromGitHub(
     updatedAt: parsed.updatedAt || new Date().toISOString(),
     books: parsed.books,
     followedAuthors: parsed.followedAuthors,
+  };
+}
+
+/**
+ * Loads `data/folio-state.json` from a public GitHub repository via raw.githubusercontent.com
+ * when no Personal Access Token is present in the browser.
+ */
+export async function pullPublicAppStateFromGitHub(
+  owner: string,
+  repo: string,
+  branch = 'main',
+  stateFilePath = 'data/folio-state.json'
+): Promise<GitHubStatePayload> {
+  const cleanOwner = owner.trim();
+  const cleanRepo = repo.trim();
+  const cleanBranch = branch.trim() || 'main';
+  if (!cleanOwner || !VALID_SEGMENT.test(cleanOwner) || !cleanRepo || !VALID_SEGMENT.test(cleanRepo)) {
+    throw new Error('Invalid GitHub repository target.');
+  }
+  const { cleanPath } = normalizeRepoFilePath(stateFilePath);
+  const encodedPath = cleanPath
+    .split('/')
+    .map((segment) => encodeURIComponent(segment))
+    .join('/');
+  const encodedBranch = encodeBranchRef(cleanBranch);
+
+  const url = `https://raw.githubusercontent.com/${encodeURIComponent(cleanOwner)}/${encodeURIComponent(cleanRepo)}/${encodedBranch}/${encodedPath}?_t=${Date.now()}`;
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) {
+    throw new Error(`Unable to load public GitHub state (${res.status}).`);
+  }
+
+  const parsed = (await res.json()) as Partial<GitHubStatePayload>;
+  if (!Array.isArray(parsed.books) || !Array.isArray(parsed.followedAuthors)) {
+    throw new Error(`The file at ${cleanPath} is not a valid Folio backup.`);
+  }
+
+  return {
+    schemaVersion: 1,
+    app: 'Folio',
+    updatedAt: parsed.updatedAt || new Date().toISOString(),
+    books: parsed.books,
+    followedAuthors: parsed.followedAuthors,
+  };
+}
+
+/**
+ * Loads `public/data/releases.json` directly from GitHub via the Git Data API
+ * (works for both public and private repositories, avoids raw CDN caching, up to 100 MB).
+ */
+export async function pullReleaseFeedFromGitHub(
+  target: GitHubRepoTarget,
+  feedFilePath = 'public/data/releases.json'
+): Promise<ReleaseFeedManifest> {
+  const validationError = validateRepoTarget(target);
+  if (validationError) throw new Error(validationError);
+
+  const { cleanPath, segments } = normalizeRepoFilePath(feedFilePath);
+  const head = await getBranchHead(target);
+  if (head.emptyRepo) {
+    throw new Error(`No release feed found at ${cleanPath} on branch ${target.branch}.`);
+  }
+
+  const rootTreeSha = await getCommitTreeSha(target, head.commitSha);
+  const blobSha = await findBlobShaInTree(target, rootTreeSha, segments);
+  if (!blobSha) {
+    throw new Error(`No release feed found at ${cleanPath} on branch ${target.branch}.`);
+  }
+
+  const rawText = await readGitBlobText(target, blobSha);
+  const parsed = JSON.parse(rawText) as Partial<ReleaseFeedManifest>;
+  if (!Array.isArray(parsed.releases)) {
+    throw new Error(`The file at ${cleanPath} is not a valid release feed.`);
+  }
+
+  return {
+    generatedAt: typeof parsed.generatedAt === 'string' ? parsed.generatedAt : '',
+    workflow: parsed.workflow,
+    authorsChecked: typeof parsed.authorsChecked === 'number' ? parsed.authorsChecked : 0,
+    totalFollowedAuthors: parsed.totalFollowedAuthors,
+    authorLastChecked: parsed.authorLastChecked,
+    releases: parsed.releases,
   };
 }

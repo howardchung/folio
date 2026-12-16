@@ -24,7 +24,7 @@ export const DEFAULT_GITHUB_SYNC: GitHubSyncConfig = {
   repoOwner: 'howardchung',
   repoName: 'folio',
   branch: 'main',
-  customFeedUrl: '',
+  customFeedUrl: 'https://raw.githubusercontent.com/howardchung/folio/main/public/data/releases.json',
   autoBackupEnabled: true,
   stateFilePath: 'data/folio-state.json',
   rememberToken: true,

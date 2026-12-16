@@ -22,7 +22,12 @@ import {
   normalizeAuthorId,
 } from './data/initialData';
 import { fetchGitHubActionsFeed } from './utils/bookApi';
-import { pullAppStateFromGitHub, pushAppStateToGitHub } from './utils/githubBackup';
+import {
+  pullAppStateFromGitHub,
+  pullPublicAppStateFromGitHub,
+  pullReleaseFeedFromGitHub,
+  pushAppStateToGitHub,
+} from './utils/githubBackup';
 import { ReleasesView } from './components/ReleasesView';
 import { LibraryView } from './components/LibraryView';
 import { AuthorsView } from './components/AuthorsView';
@@ -226,12 +231,17 @@ export default function App() {
   const [githubConfig, setGithubConfig] = useState<GitHubSyncConfig>(() => {
     const stored = loadJson<Partial<GitHubSyncConfig>>(STORAGE_KEYS.github, {});
     const hasToken = Boolean(initialTokenBoot.token);
+    const repoOwner = stored.repoOwner?.trim() || DEFAULT_GITHUB_SYNC.repoOwner;
+    const repoName = stored.repoName?.trim() || DEFAULT_GITHUB_SYNC.repoName;
+    const branch = stored.branch?.trim() || DEFAULT_GITHUB_SYNC.branch;
+    const defaultRawFeedUrl = `https://raw.githubusercontent.com/${repoOwner}/${repoName}/${branch}/public/data/releases.json`;
     return {
       ...DEFAULT_GITHUB_SYNC,
       ...stored,
-      repoOwner: stored.repoOwner?.trim() || DEFAULT_GITHUB_SYNC.repoOwner,
-      repoName: stored.repoName?.trim() || DEFAULT_GITHUB_SYNC.repoName,
-      branch: stored.branch?.trim() || DEFAULT_GITHUB_SYNC.branch,
+      repoOwner,
+      repoName,
+      branch,
+      customFeedUrl: stored.customFeedUrl?.trim() || defaultRawFeedUrl,
       autoBackupEnabled: hasToken
         ? stored.autoBackupEnabled !== false
         : DEFAULT_GITHUB_SYNC.autoBackupEnabled,
@@ -251,6 +261,7 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
 
   const hasMountedRef = useRef(false);
+  const hasUserEditedSinceBootRef = useRef(false);
   const suppressNextBackupRef = useRef(false);
   const backupInFlightRef = useRef(false);
   const pendingBackupRef = useRef(false);
@@ -375,6 +386,8 @@ export default function App() {
       suppressNextBackupRef.current = false;
       return;
     }
+
+    hasUserEditedSinceBootRef.current = true;
 
     if (
       !githubConfig.autoBackupEnabled ||
@@ -508,11 +521,21 @@ export default function App() {
     });
   }, []);
 
-  // Initial silent load of the GitHub Actions release feed JSON
+  // Load the GitHub Actions release feed directly from the configured GitHub repo
+  // (Git Data API when a token is available, then raw.githubusercontent.com, then local /data/releases.json)
   const loadReleaseFeed = useCallback(
-    async (customUrl?: string) => {
-      try {
-        const manifest = await fetchGitHubActionsFeed(customUrl);
+    async (overrideConfig?: GitHubSyncConfig, overrideToken?: string) => {
+      const cfg = overrideConfig || latestDataRef.current.githubConfig;
+      const token =
+        overrideToken !== undefined ? overrideToken : latestDataRef.current.githubToken;
+      const owner = cfg.repoOwner.trim() || DEFAULT_GITHUB_SYNC.repoOwner;
+      const repo = cfg.repoName.trim() || DEFAULT_GITHUB_SYNC.repoName;
+      const branch = cfg.branch.trim() || DEFAULT_GITHUB_SYNC.branch;
+      const rawFeedUrl =
+        cfg.customFeedUrl?.trim() ||
+        `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/public/data/releases.json`;
+
+      const applyManifest = (manifest: { generatedAt?: string; releases?: ReleaseBook[] }) => {
         mergeReleases(manifest.releases || [], true);
         const nextGeneratedAt = manifest.generatedAt?.trim() ? manifest.generatedAt : undefined;
         setFeedGeneratedAt(nextGeneratedAt);
@@ -520,6 +543,34 @@ export default function App() {
           STORAGE_KEYS.feedMeta,
           JSON.stringify({ generatedAt: nextGeneratedAt })
         );
+      };
+
+      if (token.trim()) {
+        try {
+          const manifest = await pullReleaseFeedFromGitHub({
+            owner,
+            repo,
+            branch,
+            token: token.trim(),
+          });
+          applyManifest(manifest);
+          return;
+        } catch {
+          // Fall through to raw URL / local fallback
+        }
+      }
+
+      try {
+        const manifest = await fetchGitHubActionsFeed(rawFeedUrl);
+        applyManifest(manifest);
+        return;
+      } catch {
+        // Fall through to bundled local feed
+      }
+
+      try {
+        const manifest = await fetchGitHubActionsFeed('/data/releases.json');
+        applyManifest(manifest);
       } catch {
         // Keep cached release feed when offline or unavailable
       }
@@ -527,9 +578,57 @@ export default function App() {
     [mergeReleases]
   );
 
-  // Initial load of the GitHub Actions release feed
+  // Initial load from GitHub: hydrate both data/folio-state.json and public/data/releases.json
   useEffect(() => {
-    void loadReleaseFeed(githubConfig.customFeedUrl || undefined);
+    let cancelled = false;
+    const cfg = latestDataRef.current.githubConfig;
+    const token = latestDataRef.current.githubToken.trim();
+    const owner = cfg.repoOwner.trim() || DEFAULT_GITHUB_SYNC.repoOwner;
+    const repo = cfg.repoName.trim() || DEFAULT_GITHUB_SYNC.repoName;
+    const branch = cfg.branch.trim() || DEFAULT_GITHUB_SYNC.branch;
+    const stateFilePath = cfg.stateFilePath || 'data/folio-state.json';
+
+    const hydrateStateFromGitHub = async () => {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+
+      let remote = null;
+      if (token) {
+        try {
+          remote = await pullAppStateFromGitHub(
+            { owner, repo, branch, token },
+            stateFilePath
+          );
+        } catch {
+          // Fall back to public raw fetch below
+        }
+      }
+
+      if (!remote) {
+        try {
+          remote = await pullPublicAppStateFromGitHub(owner, repo, branch, stateFilePath);
+        } catch {
+          // Offline, private repo without token, or file not created yet — keep local state
+          return;
+        }
+      }
+
+      if (cancelled || hasUserEditedSinceBootRef.current) return;
+
+      suppressNextBackupRef.current = true;
+      setBooks(remote.books);
+      setFollowedAuthors(remote.followedAuthors);
+      setGithubConfig((prev) => ({
+        ...prev,
+        lastBackupAt: remote.updatedAt,
+      }));
+    };
+
+    void hydrateStateFromGitHub();
+    void loadReleaseFeed(cfg, token);
+
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -829,7 +928,7 @@ export default function App() {
     setBooks(INITIAL_BOOKS);
     setFollowedAuthors(INITIAL_FOLLOWED_AUTHORS);
     setGithubConfig(DEFAULT_GITHUB_SYNC);
-    void loadReleaseFeed(undefined);
+    void loadReleaseFeed(DEFAULT_GITHUB_SYNC);
     showToast('Cleared library data');
   };
 
