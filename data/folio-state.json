@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:54.882Z",
+  "updatedAt": "2026-12-16T11:38:58.978Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18414,7 +18414,7 @@
     {
       "id": "karen-m-mcmanus",
       "name": "Karen M. McManus",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18582,7 +18582,7 @@
     {
       "id": "kate-quinn",
       "name": "Kate Quinn",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
