@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:46.999Z",
+  "updatedAt": "2026-12-16T11:38:50.994Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18624,7 +18624,7 @@
     {
       "id": "jon-krakauer",
       "name": "Jon Krakauer",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18714,7 +18714,7 @@
     {
       "id": "john-tiffany",
       "name": "John Tiffany",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
