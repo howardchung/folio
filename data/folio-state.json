@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:36:17.199Z",
+  "updatedAt": "2026-12-16T11:36:21.692Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18240,7 +18240,7 @@
     {
       "id": "katherine-arden",
       "name": "Katherine Arden",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18648,7 +18648,7 @@
     {
       "id": "kate-dicamillo",
       "name": "Kate DiCamillo",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
