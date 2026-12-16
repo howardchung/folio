@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:45.739Z",
+  "updatedAt": "2026-12-16T11:47:49.733Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17676,7 +17676,7 @@
     {
       "id": "robert-conroy",
       "name": "Robert Conroy",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18420,7 +18420,7 @@
     {
       "id": "s-a-chakraborty",
       "name": "S.A. Chakraborty",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
