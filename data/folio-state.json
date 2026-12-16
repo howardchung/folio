@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:34:41.674Z",
+  "updatedAt": "2026-12-16T11:34:49.547Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17826,7 +17826,7 @@
     {
       "id": "jessica-townsend",
       "name": "Jessica Townsend",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
