@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:46:45.726Z",
+  "updatedAt": "2026-12-16T11:46:50.031Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18342,7 +18342,7 @@
     {
       "id": "madeleine-l-engle",
       "name": "Madeleine L'Engle",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18408,7 +18408,7 @@
     {
       "id": "lisa-wingate",
       "name": "Lisa Wingate",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18444,7 +18444,7 @@
     {
       "id": "lisa-m-klein",
       "name": "Lisa M. Klein",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
