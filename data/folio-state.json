@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:40.965Z",
+  "updatedAt": "2026-12-16T11:35:45.551Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18228,7 +18228,7 @@
     {
       "id": "victoria-aveyard",
       "name": "Victoria Aveyard",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18864,7 +18864,7 @@
     {
       "id": "susan-beth-pfeffer",
       "name": "Susan Beth Pfeffer",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
