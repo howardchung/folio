@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:06.518Z",
+  "updatedAt": "2026-12-16T11:48:10.616Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17754,7 +17754,7 @@
     {
       "id": "susannah-cahalan",
       "name": "Susannah Cahalan",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18078,7 +18078,7 @@
     {
       "id": "susan-elizabeth-phillips",
       "name": "Susan Elizabeth Phillips",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
