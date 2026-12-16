@@ -4,10 +4,11 @@ import {
   CloudUpload,
   Copy,
   Download,
+  ExternalLink,
   Eye,
   EyeOff,
   Loader2,
-  RefreshCw,
+  Play,
   RotateCcw,
   Trash2,
   Upload,
@@ -26,8 +27,8 @@ interface AutomationViewProps {
   isRestoringFromGitHub: boolean;
   feedGeneratedAt?: string;
   feedReleaseCount: number;
-  isSyncingFeed: boolean;
-  syncError: string | null;
+  isTriggeringWorkflow: boolean;
+  workflowStatusMessage: { type: 'ok' | 'error'; text: string; actionsUrl?: string } | null;
   onSaveBackupSettings: (
     config: GitHubSyncConfig,
     token: string,
@@ -36,7 +37,7 @@ interface AutomationViewProps {
   onClearToken: () => void;
   onBackupNow: () => void;
   onRestoreFromGitHub: (config: GitHubSyncConfig, token: string) => void;
-  onSyncFeed: (customUrl?: string) => void;
+  onTriggerReleasesWorkflow: (config: GitHubSyncConfig, token: string) => void;
   onDownloadStateFile: () => void;
   onExportBackup: () => void;
   onImportBackup: (file: File) => void;
@@ -53,6 +54,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: fetch-new-releases
+  cancel-in-progress: false
 
 jobs:
   fetch-releases:
@@ -73,7 +78,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/releases.json
           git commit -m "chore(releases): update author release feed [skip ci]"
-          git push`;
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 2
+          done
+          exit 1`;
 
 function formatBackupTimestamp(iso?: string): string {
   if (!iso) return 'Not backed up yet';
@@ -97,13 +106,13 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
   isRestoringFromGitHub,
   feedGeneratedAt,
   feedReleaseCount,
-  isSyncingFeed,
-  syncError,
+  isTriggeringWorkflow,
+  workflowStatusMessage,
   onSaveBackupSettings,
   onClearToken,
   onBackupNow,
   onRestoreFromGitHub,
-  onSyncFeed,
+  onTriggerReleasesWorkflow,
   onDownloadStateFile,
   onExportBackup,
   onImportBackup,
@@ -174,9 +183,6 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
 
     if (!trimmedToken) {
       onSaveBackupSettings(nextConfig, '', false);
-      if (computedRawUrl) {
-        onSyncFeed(computedRawUrl);
-      }
       setConnectionMessage({
         type: 'ok',
         text: 'Repository feed settings saved. Add a GitHub token to enable automatic backups.',
@@ -390,7 +396,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
                     </div>
                   </div>
                   <p className="mt-1 text-[11px] text-[#6B7280]">
-                    Use a fine-grained PAT with <span className="font-mono text-[#11161F]">Contents: Read and write</span>, or pass it once via <span className="font-mono text-[#11161F]">?token=...</span>. Saved only in this browser and never committed.
+                    Use a fine-grained PAT with <span className="font-mono text-[#11161F]">Contents</span> &amp; <span className="font-mono text-[#11161F]">Actions: Read and write</span>, or pass it via <span className="font-mono text-[#11161F]">?token=...</span>. Saved only in this browser and never committed.
                   </p>
                 </div>
 
@@ -495,7 +501,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
               </p>
             )}
 
-            {/* Release Feed Sync Strip */}
+            {/* Release Refresh Workflow Strip */}
             <div className="pt-4 border-t border-[#EEF1F5] flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs text-[#6B7280] font-mono tabular-nums">
                 Release feed: {feedReleaseCount} titles loaded
@@ -509,23 +515,43 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => onSyncFeed(computedRawUrl || undefined)}
-                disabled={isSyncingFeed}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+                onClick={() =>
+                  onTriggerReleasesWorkflow(buildDraftConfig(autoBackupEnabled), tokenInput.trim())
+                }
+                disabled={!hasRepoAndToken || isTriggeringWorkflow}
+                className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
               >
-                {isSyncingFeed ? (
+                {isTriggeringWorkflow ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4E89]" />
                 ) : (
-                  <RefreshCw className="w-3.5 h-3.5 text-[#1D4E89]" />
+                  <Play className="w-3.5 h-3.5 text-[#1D4E89]" />
                 )}
-                Sync Release Feed
+                {isTriggeringWorkflow ? 'Triggering Workflow...' : 'Run Release Refresh'}
               </button>
             </div>
 
-            {syncError && (
-              <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5">
-                {syncError}
-              </p>
+            {workflowStatusMessage && (
+              <div
+                role={workflowStatusMessage.type === 'error' ? 'alert' : 'status'}
+                className={`text-xs rounded-lg px-3.5 py-2.5 border flex flex-wrap items-center justify-between gap-2 ${
+                  workflowStatusMessage.type === 'ok'
+                    ? 'text-[#15803D] bg-emerald-50/70 border-emerald-200'
+                    : 'text-red-700 bg-red-50 border-red-200'
+                }`}
+              >
+                <span>{workflowStatusMessage.text}</span>
+                {workflowStatusMessage.actionsUrl && (
+                  <a
+                    href={workflowStatusMessage.actionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium underline hover:no-underline whitespace-nowrap"
+                  >
+                    View Actions
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
             )}
           </section>
 

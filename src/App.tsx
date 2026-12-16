@@ -21,8 +21,12 @@ import {
   INITIAL_FOLLOWED_AUTHORS,
   normalizeAuthorId,
 } from './data/initialData';
-import { fetchGitHubActionsFeed, fetchLiveAuthorReleases } from './utils/bookApi';
-import { pullAppStateFromGitHub, pushAppStateToGitHub } from './utils/githubBackup';
+import { fetchGitHubActionsFeed } from './utils/bookApi';
+import {
+  pullAppStateFromGitHub,
+  pushAppStateToGitHub,
+  triggerReleasesWorkflow,
+} from './utils/githubBackup';
 import { ReleasesView } from './components/ReleasesView';
 import { LibraryView } from './components/LibraryView';
 import { AuthorsView } from './components/AuthorsView';
@@ -248,10 +252,12 @@ export default function App() {
   const [bookModalInitialQuery, setBookModalInitialQuery] = useState<string>('');
   const [showBookModal, setShowBookModal] = useState(false);
 
-  const [isSyncingFeed, setIsSyncingFeed] = useState(false);
-  const [syncError, setSyncError] = useState<string | null>(null);
-  const [isCheckingLive, setIsCheckingLive] = useState(false);
-  const [liveCheckMessage, setLiveCheckMessage] = useState<string | null>(null);
+  const [isTriggeringWorkflow, setIsTriggeringWorkflow] = useState(false);
+  const [workflowStatusMessage, setWorkflowStatusMessage] = useState<{
+    type: 'ok' | 'error';
+    text: string;
+    actionsUrl?: string;
+  } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const hasMountedRef = useRef(false);
@@ -512,11 +518,9 @@ export default function App() {
     });
   }, []);
 
-  // Sync GitHub Actions JSON feed (local /data/releases.json or configured raw GitHub URL)
-  const syncFeed = useCallback(
-    async (customUrl?: string, silent = false) => {
-      setIsSyncingFeed(true);
-      setSyncError(null);
+  // Initial silent load of the GitHub Actions release feed JSON
+  const loadReleaseFeed = useCallback(
+    async (customUrl?: string) => {
       try {
         const manifest = await fetchGitHubActionsFeed(customUrl);
         mergeReleases(manifest.releases || [], true);
@@ -526,25 +530,56 @@ export default function App() {
           STORAGE_KEYS.feedMeta,
           JSON.stringify({ generatedAt: nextGeneratedAt })
         );
-        if (!silent) {
-          showToast(`Synced ${manifest.releases.length} releases from feed`);
-        }
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Unable to fetch release feed.';
-        setSyncError(msg);
-        if (!silent) {
-          showToast('Could not reach release feed — using cached data');
-        }
-      } finally {
-        setIsSyncingFeed(false);
+      } catch {
+        // Keep cached release feed when offline or unavailable
       }
     },
-    [mergeReleases, showToast]
+    [mergeReleases]
+  );
+
+  // Trigger GitHub Actions workflow (`fetch-new-releases.yml`) via workflow_dispatch
+  const handleTriggerReleasesWorkflow = useCallback(
+    async (overrideConfig?: GitHubSyncConfig, overrideToken?: string) => {
+      const cfg = overrideConfig || latestDataRef.current.githubConfig;
+      const token =
+        overrideToken !== undefined ? overrideToken : latestDataRef.current.githubToken;
+
+      if (!token.trim()) {
+        const msg = 'Add a GitHub Personal Access Token in Sync to run the release workflow.';
+        setWorkflowStatusMessage({ type: 'error', text: msg });
+        showToast(msg);
+        return;
+      }
+
+      setIsTriggeringWorkflow(true);
+      setWorkflowStatusMessage(null);
+      try {
+        const { actionsUrl } = await triggerReleasesWorkflow({
+          owner: cfg.repoOwner,
+          repo: cfg.repoName,
+          branch: cfg.branch || 'main',
+          token,
+        });
+        setWorkflowStatusMessage({
+          type: 'ok',
+          text: `Triggered release refresh workflow on ${cfg.repoOwner}/${cfg.repoName} (${cfg.branch || 'main'}).`,
+          actionsUrl,
+        });
+        showToast('GitHub release refresh workflow triggered');
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to trigger GitHub workflow.';
+        setWorkflowStatusMessage({ type: 'error', text: msg });
+        showToast(msg);
+      } finally {
+        setIsTriggeringWorkflow(false);
+      }
+    },
+    [showToast]
   );
 
   // Initial load of the GitHub Actions release feed
   useEffect(() => {
-    void syncFeed(githubConfig.customFeedUrl || undefined, true);
+    void loadReleaseFeed(githubConfig.customFeedUrl || undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -780,31 +815,6 @@ export default function App() {
     showToast(`Added "${release.title}" to Want to Read`);
   };
 
-  const handleCheckLive = async () => {
-    const names = followedAuthors.filter((a) => a.isFollowing).map((a) => a.name);
-    if (names.length === 0) return;
-
-    setIsCheckingLive(true);
-    setLiveCheckMessage(null);
-    try {
-      const liveBooks = await fetchLiveAuthorReleases(names);
-      if (liveBooks.length > 0) {
-        mergeReleases(liveBooks, false);
-        setLiveCheckMessage(
-          `Checked live book catalogs for ${names.length} followed authors — merged ${liveBooks.length} recent/upcoming listings.`
-        );
-      } else {
-        setLiveCheckMessage(
-          `Checked live catalogs for ${names.length} followed authors — your GitHub Actions feed is already up to date.`
-        );
-      }
-    } catch {
-      setLiveCheckMessage('Offline or catalog API unavailable — showing cached GitHub Actions feed.');
-    } finally {
-      setIsCheckingLive(false);
-    }
-  };
-
   const handleDownloadStateFile = () => {
     const payload = {
       schemaVersion: 1,
@@ -869,7 +879,7 @@ export default function App() {
     setBooks(INITIAL_BOOKS);
     setFollowedAuthors(INITIAL_FOLLOWED_AUTHORS);
     setGithubConfig(DEFAULT_GITHUB_SYNC);
-    void syncFeed(undefined, true);
+    void loadReleaseFeed(undefined);
     showToast('Cleared library data');
   };
 
@@ -946,9 +956,13 @@ export default function App() {
             followedAuthorIds={followedAuthorIds}
             followedAuthorCount={followedAuthorIds.size}
             feedGeneratedAt={feedGeneratedAt}
-            isCheckingLive={isCheckingLive}
-            liveCheckMessage={liveCheckMessage}
-            onCheckLive={handleCheckLive}
+            canTriggerWorkflow={Boolean(
+              githubConfig.repoOwner.trim() &&
+                githubConfig.repoName.trim() &&
+                githubToken.trim()
+            )}
+            isTriggeringWorkflow={isTriggeringWorkflow}
+            onTriggerReleasesWorkflow={() => void handleTriggerReleasesWorkflow()}
             onOpenAddBook={() => openAddBookModal('')}
             onAddReleaseToLibrary={handleAddReleaseToLibrary}
             onNavigateTab={setActiveTab}
@@ -999,13 +1013,15 @@ export default function App() {
             isRestoringFromGitHub={isRestoringFromGitHub}
             feedGeneratedAt={feedGeneratedAt}
             feedReleaseCount={releases.length}
-            isSyncingFeed={isSyncingFeed}
-            syncError={syncError}
+            isTriggeringWorkflow={isTriggeringWorkflow}
+            workflowStatusMessage={workflowStatusMessage}
             onSaveBackupSettings={handleSaveGitHubBackupSettings}
             onClearToken={handleClearGitHubToken}
             onBackupNow={() => void runGitHubBackup({ manual: true })}
             onRestoreFromGitHub={(cfg, tok) => void handleRestoreFromGitHub(cfg, tok)}
-            onSyncFeed={(url) => void syncFeed(url, false)}
+            onTriggerReleasesWorkflow={(cfg, tok) =>
+              void handleTriggerReleasesWorkflow(cfg, tok)
+            }
             onDownloadStateFile={handleDownloadStateFile}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}

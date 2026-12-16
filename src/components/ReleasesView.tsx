@@ -5,7 +5,7 @@ import {
   Calendar,
   ExternalLink,
   Loader2,
-  RefreshCw,
+  Play,
   Search,
 } from 'lucide-react';
 import { Book, ReleaseBook } from '../types';
@@ -19,9 +19,9 @@ interface ReleasesViewProps {
   followedAuthorIds: Set<string>;
   followedAuthorCount: number;
   feedGeneratedAt?: string;
-  isCheckingLive: boolean;
-  liveCheckMessage?: string | null;
-  onCheckLive: () => void;
+  canTriggerWorkflow: boolean;
+  isTriggeringWorkflow: boolean;
+  onTriggerReleasesWorkflow: () => void;
   onOpenAddBook: () => void;
   onAddReleaseToLibrary: (release: ReleaseBook) => void;
   onNavigateTab: (tab: 'library' | 'authors' | 'automation') => void;
@@ -33,9 +33,9 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
   followedAuthorIds,
   followedAuthorCount,
   feedGeneratedAt,
-  isCheckingLive,
-  liveCheckMessage,
-  onCheckLive,
+  canTriggerWorkflow,
+  isTriggeringWorkflow,
+  onTriggerReleasesWorkflow,
   onOpenAddBook,
   onAddReleaseToLibrary,
   onNavigateTab,
@@ -135,16 +135,21 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={onCheckLive}
-              disabled={isCheckingLive || followedAuthorCount === 0}
-              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-sm font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+              onClick={onTriggerReleasesWorkflow}
+              disabled={!canTriggerWorkflow || isTriggeringWorkflow}
+              title={
+                canTriggerWorkflow
+                  ? 'Trigger GitHub Actions workflow to refresh releases'
+                  : 'Connect a GitHub token in Sync to trigger the workflow'
+              }
+              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-sm font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-45 transition-colors cursor-pointer whitespace-nowrap"
             >
-              {isCheckingLive ? (
+              {isTriggeringWorkflow ? (
                 <Loader2 className="w-4 h-4 animate-spin text-[#1D4E89]" />
               ) : (
-                <RefreshCw className="w-4 h-4 text-[#1D4E89]" />
+                <Play className="w-4 h-4 text-[#1D4E89]" />
               )}
-              <span>{isCheckingLive ? 'Checking catalogs...' : 'Check for New Books'}</span>
+              <span>{isTriggeringWorkflow ? 'Triggering...' : 'Refresh Releases'}</span>
             </button>
           </div>
         </div>
@@ -188,10 +193,6 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
             </p>
           </button>
         </div>
-
-        {liveCheckMessage && (
-          <p className="text-xs text-[#4B5565] font-medium">{liveCheckMessage}</p>
-        )}
       </section>
 
       {/* Filter Bar */}
@@ -257,7 +258,7 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
           <p className="mt-2 text-sm text-[#4B5565] leading-relaxed">
             {followedAuthorCount === 0
               ? 'Search Open Library and Google Books to add books you have read, or import your Goodreads library to track upcoming releases automatically.'
-              : 'Follow authors from your reading library or run a live catalog check to pull upcoming release dates.'}
+              : 'Upcoming and recent releases for your followed authors will appear here after the GitHub Actions workflow refreshes your feed.'}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
@@ -275,15 +276,6 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
             >
               Manage Followed Authors
             </button>
-            {followedAuthorCount > 0 && (
-              <button
-                type="button"
-                onClick={onCheckLive}
-                className="min-h-[44px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-[#11161F] text-sm font-medium hover:bg-[#F0F3F8] transition-colors cursor-pointer"
-              >
-                Check Live Catalog
-              </button>
-            )}
           </div>
         </div>
       ) : (

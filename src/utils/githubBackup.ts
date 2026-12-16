@@ -549,3 +549,47 @@ export async function pullAppStateFromGitHub(
     followedAuthors: parsed.followedAuthors,
   };
 }
+
+/**
+ * Triggers the GitHub Actions release refresh workflow via `workflow_dispatch`.
+ * Requires a token with `Actions: Read and write` permission (or classic `workflow` / `repo`).
+ */
+export async function triggerReleasesWorkflow(
+  target: GitHubRepoTarget,
+  workflowFile = 'fetch-new-releases.yml'
+): Promise<{ actionsUrl: string }> {
+  const validationError = validateRepoTarget(target);
+  if (validationError) throw new Error(validationError);
+
+  const owner = encodeURIComponent(target.owner.trim());
+  const repo = encodeURIComponent(target.repo.trim());
+  const workflowId = encodeURIComponent(workflowFile.trim());
+  const branch = target.branch.trim();
+
+  const res = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}/actions/workflows/${workflowId}/dispatches`,
+    {
+      method: 'POST',
+      headers: buildHeaders(target.token),
+      body: JSON.stringify({ ref: branch }),
+    }
+  );
+
+  if (res.status === 403) {
+    throw new Error(
+      'Permission denied (403). Make sure your token has Actions: Read and write permission to run workflows.'
+    );
+  }
+  if (res.status === 404) {
+    throw new Error(
+      `Workflow "${workflowFile}" not found on branch "${branch}" (404). Make sure .github/workflows/${workflowFile} exists on GitHub.`
+    );
+  }
+  if (!res.ok) {
+    throw new Error(await parseGitHubError(res));
+  }
+
+  return {
+    actionsUrl: `https://github.com/${owner}/${repo}/actions/workflows/${workflowId}`,
+  };
+}
