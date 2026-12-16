@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:37.433Z",
+  "updatedAt": "2026-12-16T11:47:41.537Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18606,7 +18606,7 @@
     {
       "id": "renee-ahdieh",
       "name": "Renée Ahdieh",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
