@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:37:00.398Z",
+  "updatedAt": "2026-12-16T11:37:04.701Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18936,7 +18936,7 @@
     {
       "id": "beth-fantaskey",
       "name": "Beth Fantaskey",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
