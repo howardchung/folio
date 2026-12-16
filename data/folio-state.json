@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:21:12.970Z",
+  "updatedAt": "2026-12-16T11:21:18.768Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18534,7 +18534,7 @@
     {
       "id": "marie-lu",
       "name": "Marie Lu",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
