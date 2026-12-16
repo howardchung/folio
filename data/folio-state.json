@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:37:21.002Z",
+  "updatedAt": "2026-12-16T11:37:25.277Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18462,7 +18462,7 @@
     {
       "id": "chris-abouzeid",
       "name": "Chris Abouzeid",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18552,7 +18552,7 @@
     {
       "id": "catherine-fisher",
       "name": "Catherine Fisher",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
