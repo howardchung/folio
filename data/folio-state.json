@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:45.551Z",
+  "updatedAt": "2026-12-16T11:35:50.106Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18474,7 +18474,7 @@
     {
       "id": "a-j-jacobs",
       "name": "A.J. Jacobs",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
