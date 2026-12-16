@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:36:37.562Z",
+  "updatedAt": "2026-12-16T11:36:42.956Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17928,7 +17928,7 @@
     {
       "id": "albert-camus",
       "name": "Albert Camus",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18156,7 +18156,7 @@
     {
       "id": "tricia-levenseller",
       "name": "Tricia Levenseller",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18546,7 +18546,7 @@
     {
       "id": "sally-gardner",
       "name": "Sally Gardner",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18888,7 +18888,7 @@
     {
       "id": "veronica-roth",
       "name": "Veronica Roth",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
