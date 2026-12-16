@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:50.994Z",
+  "updatedAt": "2026-12-16T11:38:54.882Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18390,13 +18390,13 @@
     {
       "id": "jonathan-safran-foer",
       "name": "Jonathan Safran Foer",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
       "id": "junot-diaz",
       "name": "Junot Díaz",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18792,7 +18792,7 @@
     {
       "id": "kami-garcia",
       "name": "Kami Garcia",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
