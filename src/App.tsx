@@ -1,0 +1,666 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BookOpen, Calendar, GitBranch, Users } from 'lucide-react';
+import {
+  ActiveTab,
+  AuthorSummary,
+  Book,
+  BookStatus,
+  FollowedAuthor,
+  GitHubSyncConfig,
+  ReleaseBook,
+} from './types';
+import {
+  DEFAULT_GITHUB_SYNC,
+  INITIAL_BOOKS,
+  INITIAL_FOLLOWED_AUTHORS,
+  normalizeAuthorId,
+} from './data/initialData';
+import { fetchGitHubActionsFeed, fetchLiveAuthorReleases } from './utils/bookApi';
+import { ReleasesView } from './components/ReleasesView';
+import { LibraryView } from './components/LibraryView';
+import { AuthorsView } from './components/AuthorsView';
+import { AutomationView } from './components/AutomationView';
+import { GoodreadsImportModal } from './components/GoodreadsImportModal';
+import { AddEditBookModal } from './components/AddEditBookModal';
+import { OfflineIndicator } from './components/OfflineIndicator';
+
+const STORAGE_KEYS = {
+  books: 'folio_books_v1',
+  authors: 'folio_followed_authors_v1',
+  releases: 'folio_releases_v1',
+  feedMeta: 'folio_feed_meta_v1',
+  github: 'folio_github_config_v1',
+};
+
+function loadJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('releases');
+  const [books, setBooks] = useState<Book[]>(() => loadJson(STORAGE_KEYS.books, INITIAL_BOOKS));
+  const [followedAuthors, setFollowedAuthors] = useState<FollowedAuthor[]>(() =>
+    loadJson(STORAGE_KEYS.authors, INITIAL_FOLLOWED_AUTHORS)
+  );
+  const [releases, setReleases] = useState<ReleaseBook[]>(() =>
+    loadJson(STORAGE_KEYS.releases, [])
+  );
+  const [feedGeneratedAt, setFeedGeneratedAt] = useState<string | undefined>(() =>
+    loadJson<{ generatedAt?: string }>(STORAGE_KEYS.feedMeta, {}).generatedAt
+  );
+  const [githubConfig, setGithubConfig] = useState<GitHubSyncConfig>(() =>
+    loadJson(STORAGE_KEYS.github, DEFAULT_GITHUB_SYNC)
+  );
+
+  const [showGoodreadsModal, setShowGoodreadsModal] = useState(false);
+  const [editingBook, setEditingBook] = useState<Book | undefined>(undefined);
+  const [showBookModal, setShowBookModal] = useState(false);
+
+  const [isSyncingFeed, setIsSyncingFeed] = useState(false);
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [isCheckingLive, setIsCheckingLive] = useState(false);
+  const [liveCheckMessage, setLiveCheckMessage] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    window.setTimeout(() => {
+      setToast((prev) => (prev === message ? null : prev));
+    }, 3600);
+  }, []);
+
+  // Persist core collections locally for instant offline PWA support
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.books, JSON.stringify(books));
+  }, [books]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.authors, JSON.stringify(followedAuthors));
+  }, [followedAuthors]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.releases, JSON.stringify(releases));
+  }, [releases]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.github, JSON.stringify(githubConfig));
+  }, [githubConfig]);
+
+  // Merge releases deduplicated by normalized author + title
+  const mergeReleases = useCallback((incoming: ReleaseBook[], replaceFeed = false) => {
+    setReleases((prev) => {
+      const map = new Map<string, ReleaseBook>();
+      const base = replaceFeed ? prev.filter((r) => r.source === 'live-fetch') : prev;
+      for (const r of base) {
+        const key = `${normalizeAuthorId(r.author)}::${r.title.toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
+        map.set(key, r);
+      }
+      for (const r of incoming) {
+        const key = `${normalizeAuthorId(r.author)}::${r.title.toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
+        map.set(key, r);
+      }
+      return Array.from(map.values()).sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));
+    });
+  }, []);
+
+  // Sync GitHub Actions JSON feed (local /data/releases.json or configured raw GitHub URL)
+  const syncFeed = useCallback(
+    async (customUrl?: string, silent = false) => {
+      setIsSyncingFeed(true);
+      setSyncError(null);
+      try {
+        const manifest = await fetchGitHubActionsFeed(customUrl);
+        mergeReleases(manifest.releases || [], true);
+        setFeedGeneratedAt(manifest.generatedAt);
+        localStorage.setItem(
+          STORAGE_KEYS.feedMeta,
+          JSON.stringify({ generatedAt: manifest.generatedAt })
+        );
+        if (!silent) {
+          showToast(`Synced ${manifest.releases.length} releases from feed`);
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to fetch release feed.';
+        setSyncError(msg);
+        if (!silent) {
+          showToast('Could not reach release feed — using cached data');
+        }
+      } finally {
+        setIsSyncingFeed(false);
+      }
+    },
+    [mergeReleases, showToast]
+  );
+
+  // Initial load of the GitHub Actions release feed
+  useEffect(() => {
+    void syncFeed(githubConfig.customFeedUrl || undefined, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Derived Author Directory combining tracked books + explicitly followed authors
+  const authorSummaries = useMemo<AuthorSummary[]>(() => {
+    const map = new Map<string, AuthorSummary>();
+    const followedLookup = new Map<string, FollowedAuthor>();
+
+    for (const fa of followedAuthors) {
+      followedLookup.set(fa.id, fa);
+    }
+
+    for (const book of books) {
+      const id = normalizeAuthorId(book.author);
+      if (!id) continue;
+      let entry = map.get(id);
+      if (!entry) {
+        const stored = followedLookup.get(id);
+        entry = {
+          id,
+          name: stored?.name || book.author,
+          isFollowing: stored?.isFollowing ?? false,
+          openLibraryKey: stored?.openLibraryKey,
+          booksRead: 0,
+          currentlyReading: 0,
+          toRead: 0,
+          totalBooks: 0,
+          ratedCount: 0,
+          avgRating: null,
+          books: [],
+          suggestedToFollow: false,
+        };
+        map.set(id, entry);
+      }
+
+      entry.books.push(book);
+      entry.totalBooks++;
+      if (book.status === 'read') {
+        entry.booksRead++;
+        if (
+          book.dateRead &&
+          (!entry.latestDateRead || book.dateRead > entry.latestDateRead)
+        ) {
+          entry.latestDateRead = book.dateRead;
+          entry.latestBookTitle = book.title;
+        }
+      } else if (book.status === 'currently-reading') {
+        entry.currentlyReading++;
+      } else {
+        entry.toRead++;
+      }
+    }
+
+    // Include manually followed authors who don't yet have books logged
+    for (const fa of followedAuthors) {
+      if (fa.isFollowing && !map.has(fa.id)) {
+        map.set(fa.id, {
+          id: fa.id,
+          name: fa.name,
+          isFollowing: true,
+          openLibraryKey: fa.openLibraryKey,
+          booksRead: 0,
+          currentlyReading: 0,
+          toRead: 0,
+          totalBooks: 0,
+          ratedCount: 0,
+          avgRating: null,
+          books: [],
+          suggestedToFollow: false,
+        });
+      }
+    }
+
+    const list = Array.from(map.values()).map((entry) => {
+      const rated = entry.books.filter((b) => b.rating > 0);
+      const avg =
+        rated.length > 0
+          ? rated.reduce((sum, b) => sum + b.rating, 0) / rated.length
+          : null;
+      const suggested =
+        !entry.isFollowing &&
+        ((avg !== null && avg >= 4) || entry.booksRead >= 2 || entry.totalBooks >= 2);
+      return {
+        ...entry,
+        ratedCount: rated.length,
+        avgRating: avg,
+        suggestedToFollow: suggested,
+      };
+    });
+
+    return list.sort((a, b) => {
+      if (a.isFollowing !== b.isFollowing) return a.isFollowing ? -1 : 1;
+      if (a.suggestedToFollow !== b.suggestedToFollow) return a.suggestedToFollow ? -1 : 1;
+      return b.booksRead - a.booksRead || a.name.localeCompare(b.name);
+    });
+  }, [books, followedAuthors]);
+
+  const followedAuthorIds = useMemo(
+    () => new Set(followedAuthors.filter((a) => a.isFollowing).map((a) => a.id)),
+    [followedAuthors]
+  );
+
+  const followAuthorsByName = useCallback((names: string[]) => {
+    const today = new Date().toISOString().slice(0, 10);
+    setFollowedAuthors((prev) => {
+      const map = new Map(prev.map((a) => [a.id, a]));
+      for (const rawName of names) {
+        const name = rawName.trim();
+        const id = normalizeAuthorId(name);
+        if (!id) continue;
+        const existing = map.get(id);
+        map.set(id, {
+          id,
+          name: existing?.name || name,
+          openLibraryKey: existing?.openLibraryKey,
+          isFollowing: true,
+          followedAt: existing?.followedAt || today,
+        });
+      }
+      return Array.from(map.values());
+    });
+  }, []);
+
+  const handleToggleFollow = (authorName: string) => {
+    const id = normalizeAuthorId(authorName);
+    const today = new Date().toISOString().slice(0, 10);
+    setFollowedAuthors((prev) => {
+      const existing = prev.find((a) => a.id === id);
+      if (existing) {
+        const nextState = !existing.isFollowing;
+        showToast(nextState ? `Following ${existing.name}` : `Unfollowed ${existing.name}`);
+        return prev.map((a) =>
+          a.id === id
+            ? { ...a, isFollowing: nextState, followedAt: nextState ? today : a.followedAt }
+            : a
+        );
+      }
+      showToast(`Following ${authorName}`);
+      return [...prev, { id, name: authorName, isFollowing: true, followedAt: today }];
+    });
+  };
+
+  const handleGoodreadsImport = (
+    importedBooks: Book[],
+    autoFollowRule: 'high-rated' | 'all' | 'none'
+  ) => {
+    setBooks((prev) => [...importedBooks, ...prev]);
+
+    if (autoFollowRule === 'all') {
+      const allAuthors = Array.from(new Set(importedBooks.map((b) => b.author)));
+      followAuthorsByName(allAuthors);
+      showToast(
+        `Imported ${importedBooks.length} books and followed ${allAuthors.length} authors`
+      );
+    } else if (autoFollowRule === 'high-rated') {
+      const authorStats = new Map<string, { name: string; count: number; maxRating: number }>();
+      for (const b of importedBooks) {
+        const id = normalizeAuthorId(b.author);
+        const cur = authorStats.get(id) || { name: b.author, count: 0, maxRating: 0 };
+        cur.count++;
+        cur.maxRating = Math.max(cur.maxRating, b.rating);
+        authorStats.set(id, cur);
+      }
+      const qualified = Array.from(authorStats.values())
+        .filter((s) => s.maxRating >= 4 || s.count >= 2)
+        .map((s) => s.name);
+      if (qualified.length > 0) {
+        followAuthorsByName(qualified);
+      }
+      showToast(
+        `Imported ${importedBooks.length} Goodreads books · Following ${qualified.length} authors`
+      );
+    } else {
+      showToast(`Imported ${importedBooks.length} Goodreads books`);
+    }
+  };
+
+  const handleSaveBook = (book: Book, shouldFollow: boolean) => {
+    setBooks((prev) => {
+      const exists = prev.some((b) => b.id === book.id);
+      return exists ? prev.map((b) => (b.id === book.id ? book : b)) : [book, ...prev];
+    });
+    if (shouldFollow) {
+      followAuthorsByName([book.author]);
+    }
+    showToast(`Saved "${book.title}"`);
+  };
+
+  const handleDeleteBook = (bookId: string) => {
+    const target = books.find((b) => b.id === bookId);
+    setBooks((prev) => prev.filter((b) => b.id !== bookId));
+    if (target) showToast(`Removed "${target.title}"`);
+  };
+
+  const handleUpdateStatus = (bookId: string, status: BookStatus) => {
+    const today = new Date().toISOString().slice(0, 10);
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id === bookId
+          ? {
+              ...b,
+              status,
+              dateRead: status === 'read' ? b.dateRead || today : b.dateRead,
+            }
+          : b
+      )
+    );
+  };
+
+  const handleUpdateRating = (bookId: string, rating: number) => {
+    setBooks((prev) => prev.map((b) => (b.id === bookId ? { ...b, rating } : b)));
+  };
+
+  const handleAddReleaseToLibrary = (release: ReleaseBook) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const newBook: Book = {
+      id: `bk-rel-${release.id}`,
+      title: release.title,
+      author: release.author,
+      status: 'to-read',
+      rating: 0,
+      dateAdded: today,
+      yearPublished: Number.parseInt(release.releaseDate.slice(0, 4), 10) || undefined,
+      pages: release.pages,
+      isbn13: release.isbn13,
+      publisher: release.publisher,
+      shelves: ['upcoming-release'],
+      notes: release.description,
+      coverUrl: release.coverUrl,
+      source: 'release',
+    };
+    setBooks((prev) => [newBook, ...prev]);
+    showToast(`Added "${release.title}" to Want to Read`);
+  };
+
+  const handleCheckLive = async () => {
+    const names = followedAuthors.filter((a) => a.isFollowing).map((a) => a.name);
+    if (names.length === 0) return;
+
+    setIsCheckingLive(true);
+    setLiveCheckMessage(null);
+    try {
+      const liveBooks = await fetchLiveAuthorReleases(names);
+      if (liveBooks.length > 0) {
+        mergeReleases(liveBooks, false);
+        setLiveCheckMessage(
+          `Checked live book catalogs for ${names.length} followed authors — merged ${liveBooks.length} recent/upcoming listings.`
+        );
+      } else {
+        setLiveCheckMessage(
+          `Checked live catalogs for ${names.length} followed authors — your GitHub Actions feed is already up to date.`
+        );
+      }
+    } catch {
+      setLiveCheckMessage('Offline or catalog API unavailable — showing cached GitHub Actions feed.');
+    } finally {
+      setIsCheckingLive(false);
+    }
+  };
+
+  const handleDownloadAuthorsManifest = () => {
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      authors: followedAuthors
+        .filter((a) => a.isFollowing)
+        .map((a) => ({
+          name: a.name,
+          ...(a.openLibraryKey ? { openLibraryKey: a.openLibraryKey } : {}),
+        })),
+    };
+    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'followed-authors.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Downloaded followed-authors.json');
+  };
+
+  const handleExportBackup = () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      app: 'Folio',
+      books,
+      followedAuthors,
+      githubConfig,
+    };
+    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `folio-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Exported full library backup');
+  };
+
+  const handleImportBackup = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}')) as {
+          books?: Book[];
+          followedAuthors?: FollowedAuthor[];
+          githubConfig?: GitHubSyncConfig;
+        };
+        if (Array.isArray(parsed.books)) setBooks(parsed.books);
+        if (Array.isArray(parsed.followedAuthors)) setFollowedAuthors(parsed.followedAuthors);
+        if (parsed.githubConfig) setGithubConfig(parsed.githubConfig);
+        showToast('Restored library backup');
+      } catch {
+        showToast('Invalid backup JSON file');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const handleResetLibrary = () => {
+    setBooks(INITIAL_BOOKS);
+    setFollowedAuthors(INITIAL_FOLLOWED_AUTHORS);
+    setGithubConfig(DEFAULT_GITHUB_SYNC);
+    void syncFeed(undefined, true);
+    showToast('Reset to starter library');
+  };
+
+  const navItems: Array<{ id: ActiveTab; label: string; icon: typeof Calendar }> = [
+    { id: 'releases', label: 'Releases', icon: Calendar },
+    { id: 'library', label: 'Library', icon: BookOpen },
+    { id: 'authors', label: 'Authors', icon: Users },
+    { id: 'automation', label: 'Automation', icon: GitBranch },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F7F8FA] text-[#11161F]">
+      {/* Top Bar — Strict 3-Zone Contract */}
+      <header className="sticky top-0 z-30 h-[56px] sm:h-[64px] bg-[#F7F8FA]/92 backdrop-blur-md border-b border-[#E3E7EE]">
+        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-8">
+          {/* Zone 1: Single-line brand wordmark */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('releases')}
+            className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#11161F] whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Folio
+          </button>
+
+          {/* Zone 2: 4 single-line text navigation links */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-7 text-sm font-medium"
+          >
+            {navItems.map((item) => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'border-[#1D4E89] text-[#11161F]'
+                      : 'border-transparent text-[#4B5565] hover:text-[#11161F]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: 1 primary action */}
+          <div className="flex items-center shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowGoodreadsModal(true)}
+              className="min-h-[40px] px-4 py-2 rounded-lg bg-[#1D4E89] text-white text-xs sm:text-sm font-medium hover:bg-[#163D6B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Import Goodreads
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 pb-24 md:pb-12">
+        {activeTab === 'releases' && (
+          <ReleasesView
+            releases={releases}
+            books={books}
+            followedAuthorIds={followedAuthorIds}
+            followedAuthorCount={followedAuthorIds.size}
+            feedGeneratedAt={feedGeneratedAt}
+            isCheckingLive={isCheckingLive}
+            liveCheckMessage={liveCheckMessage}
+            onCheckLive={handleCheckLive}
+            onAddReleaseToLibrary={handleAddReleaseToLibrary}
+            onNavigateTab={setActiveTab}
+          />
+        )}
+
+        {activeTab === 'library' && (
+          <LibraryView
+            books={books}
+            onAddBook={() => {
+              setEditingBook(undefined);
+              setShowBookModal(true);
+            }}
+            onEditBook={(book) => {
+              setEditingBook(book);
+              setShowBookModal(true);
+            }}
+            onDeleteBook={handleDeleteBook}
+            onUpdateStatus={handleUpdateStatus}
+            onUpdateRating={handleUpdateRating}
+            onOpenGoodreadsImport={() => setShowGoodreadsModal(true)}
+          />
+        )}
+
+        {activeTab === 'authors' && (
+          <AuthorsView
+            authorSummaries={authorSummaries}
+            releases={releases}
+            onToggleFollow={handleToggleFollow}
+            onFollowMultiple={(names) => {
+              followAuthorsByName(names);
+              showToast(`Followed ${names.length} recommended authors`);
+            }}
+            onAddCustomAuthor={(name) => {
+              followAuthorsByName([name]);
+              showToast(`Following ${name}`);
+            }}
+            onDownloadAuthorsManifest={handleDownloadAuthorsManifest}
+          />
+        )}
+
+        {activeTab === 'automation' && (
+          <AutomationView
+            followedAuthors={followedAuthors}
+            githubConfig={githubConfig}
+            feedGeneratedAt={feedGeneratedAt}
+            feedReleaseCount={releases.length}
+            isSyncingFeed={isSyncingFeed}
+            syncError={syncError}
+            onUpdateGithubConfig={setGithubConfig}
+            onSyncFeed={(url) => void syncFeed(url, false)}
+            onDownloadAuthorsManifest={handleDownloadAuthorsManifest}
+            onExportBackup={handleExportBackup}
+            onImportBackup={handleImportBackup}
+            onResetLibrary={handleResetLibrary}
+          />
+        )}
+      </main>
+
+      {/* Mobile Bottom Tab Bar (Thumb Zone) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E3E7EE] pb-safe"
+      >
+        <div className="grid grid-cols-4 h-[60px] items-center">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(item.id)}
+                className={`min-h-[48px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                  active ? 'text-[#1D4E89]' : 'text-[#6B7280]'
+                }`}
+              >
+                <Icon className="w-5 h-5" strokeWidth={active ? 2.2 : 1.75} />
+                <span className="text-[11px] font-medium tracking-tight">{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* Modals */}
+      {showGoodreadsModal && (
+        <GoodreadsImportModal
+          existingBooks={books}
+          onClose={() => setShowGoodreadsModal(false)}
+          onImport={handleGoodreadsImport}
+        />
+      )}
+
+      {showBookModal && (
+        <AddEditBookModal
+          initialBook={editingBook}
+          onClose={() => {
+            setShowBookModal(false);
+            setEditingBook(undefined);
+          }}
+          onSave={handleSaveBook}
+        />
+      )}
+
+      {/* Subtle Toast */}
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 rounded-lg bg-[#11161F] text-white text-xs font-medium px-4 py-2.5 shadow-lg"
+        >
+          {toast}
+        </div>
+      )}
+
+      <OfflineIndicator />
+    </div>
+  );
+}

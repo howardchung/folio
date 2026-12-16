@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "A local-first reading library and author release tracker PWA with Goodreads CSV import and automated GitHub Actions release discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
