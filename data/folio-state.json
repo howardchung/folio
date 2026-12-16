@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:25:11.258Z",
+  "updatedAt": "2026-12-16T11:34:16.861Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18270,7 +18270,7 @@
     {
       "id": "alan-cumyn",
       "name": "Alan Cumyn",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18816,7 +18816,7 @@
     {
       "id": "blue-balliett",
       "name": "Blue Balliett",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
