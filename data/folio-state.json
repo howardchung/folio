@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:38.299Z",
+  "updatedAt": "2026-12-16T11:38:42.599Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17664,7 +17664,7 @@
     {
       "id": "jennifer-lynn-barnes",
       "name": "Jennifer Lynn Barnes",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
