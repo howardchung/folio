@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:34.412Z",
+  "updatedAt": "2026-12-16T11:38:38.299Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17790,7 +17790,7 @@
     {
       "id": "jeanne-wakatsuki-houston",
       "name": "Jeanne Wakatsuki Houston",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18132,7 +18132,7 @@
     {
       "id": "jenn-bennett",
       "name": "Jenn Bennett",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
