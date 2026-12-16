@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:46:57.703Z",
+  "updatedAt": "2026-12-16T11:47:01.604Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17952,7 +17952,7 @@
     {
       "id": "margaret-rogerson",
       "name": "Margaret Rogerson",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
