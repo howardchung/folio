@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:36:42.956Z",
+  "updatedAt": "2026-12-16T11:36:47.587Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17730,7 +17730,7 @@
     {
       "id": "alfred-lansing",
       "name": "Alfred Lansing",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18450,7 +18450,7 @@
     {
       "id": "alfred-c-martino",
       "name": "Alfred C. Martino",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
