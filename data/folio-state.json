@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:21:18.768Z",
+  "updatedAt": "2026-12-16T11:21:22.694Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18324,7 +18324,7 @@
     {
       "id": "philip-pullman",
       "name": "Philip Pullman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18426,7 +18426,7 @@
     {
       "id": "michael-hoeye",
       "name": "Michael Hoeye",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
