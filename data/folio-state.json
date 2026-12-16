@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:11.134Z",
+  "updatedAt": "2026-12-16T11:35:15.238Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18738,7 +18738,7 @@
     {
       "id": "rick-yancey",
       "name": "Rick Yancey",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
