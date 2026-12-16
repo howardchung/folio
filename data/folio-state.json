@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:37:33.369Z",
+  "updatedAt": "2026-12-16T11:37:37.697Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17634,7 +17634,7 @@
     {
       "id": "daniel-keyes",
       "name": "Daniel Keyes",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18846,7 +18846,7 @@
     {
       "id": "dav-pilkey",
       "name": "Dav Pilkey",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18858,7 +18858,7 @@
     {
       "id": "cornelia-funke",
       "name": "Cornelia Funke",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
