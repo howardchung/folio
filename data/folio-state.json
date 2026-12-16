@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:06.354Z",
+  "updatedAt": "2026-12-16T11:38:10.953Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18258,7 +18258,7 @@
     {
       "id": "george-orwell",
       "name": "George Orwell",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18804,7 +18804,7 @@
     {
       "id": "gene-luen-yang",
       "name": "Gene Luen Yang",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
