@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:25.946Z",
+  "updatedAt": "2026-12-16T11:35:40.965Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18090,7 +18090,7 @@
     {
       "id": "sabaa-tahir",
       "name": "Sabaa Tahir",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
