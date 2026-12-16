@@ -6,7 +6,7 @@ on:
     - cron: '0 6 * * *'
   push:
     paths:
-      - 'data/followed-authors.json'
+      - 'data/folio-state.json'
   workflow_dispatch:
 
 permissions:

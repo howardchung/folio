@@ -1,18 +1,43 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { Check, Copy, Download, Loader2, RefreshCw, RotateCcw, Upload } from 'lucide-react';
-import { FollowedAuthor, GitHubSyncConfig } from '../types';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Check,
+  CloudUpload,
+  Copy,
+  Download,
+  Eye,
+  EyeOff,
+  Loader2,
+  RefreshCw,
+  RotateCcw,
+  Trash2,
+  Upload,
+} from 'lucide-react';
+import { Book, FollowedAuthor, GitHubBackupStatus, GitHubSyncConfig } from '../types';
+import { testGitHubConnection } from '../utils/githubBackup';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface AutomationViewProps {
+  books: Book[];
   followedAuthors: FollowedAuthor[];
   githubConfig: GitHubSyncConfig;
+  githubToken: string;
+  backupStatus: GitHubBackupStatus;
+  backupError: string | null;
+  isRestoringFromGitHub: boolean;
   feedGeneratedAt?: string;
   feedReleaseCount: number;
   isSyncingFeed: boolean;
   syncError: string | null;
-  onUpdateGithubConfig: (config: GitHubSyncConfig) => void;
+  onSaveBackupSettings: (
+    config: GitHubSyncConfig,
+    token: string,
+    triggerImmediateBackup?: boolean
+  ) => void;
+  onClearToken: () => void;
+  onBackupNow: () => void;
+  onRestoreFromGitHub: (config: GitHubSyncConfig, token: string) => void;
   onSyncFeed: (customUrl?: string) => void;
-  onDownloadAuthorsManifest: () => void;
+  onDownloadStateFile: () => void;
   onExportBackup: () => void;
   onImportBackup: (file: File) => void;
   onResetLibrary: () => void;
@@ -25,7 +50,7 @@ on:
     - cron: '0 6 * * *'
   push:
     paths:
-      - 'data/followed-authors.json'
+      - 'data/folio-state.json'
   workflow_dispatch:
 
 permissions:
@@ -52,16 +77,36 @@ jobs:
           git commit -m "chore(releases): update author release feed [skip ci]"
           git push`;
 
+function formatBackupTimestamp(iso?: string): string {
+  if (!iso) return 'Not backed up yet';
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return iso;
+  return dt.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 export const AutomationView: React.FC<AutomationViewProps> = ({
+  books,
   followedAuthors,
   githubConfig,
+  githubToken,
+  backupStatus,
+  backupError,
+  isRestoringFromGitHub,
   feedGeneratedAt,
   feedReleaseCount,
   isSyncingFeed,
   syncError,
-  onUpdateGithubConfig,
+  onSaveBackupSettings,
+  onClearToken,
+  onBackupNow,
+  onRestoreFromGitHub,
   onSyncFeed,
-  onDownloadAuthorsManifest,
+  onDownloadStateFile,
   onExportBackup,
   onImportBackup,
   onResetLibrary,
@@ -70,28 +115,41 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
   const [owner, setOwner] = useState(githubConfig.repoOwner);
   const [repo, setRepo] = useState(githubConfig.repoName);
   const [branch, setBranch] = useState(githubConfig.branch || 'main');
-  const [copiedTarget, setCopiedTarget] = useState<'authors' | 'workflow' | null>(null);
-  const [confirmReset, setConfirmReset] = useState(false);
-
-  const activeAuthors = useMemo(
-    () => followedAuthors.filter((a) => a.isFollowing),
-    [followedAuthors]
+  const [stateFilePath, setStateFilePath] = useState(
+    githubConfig.stateFilePath || 'data/folio-state.json'
+  );
+  const [tokenInput, setTokenInput] = useState(githubToken);
+  const [showToken, setShowToken] = useState(false);
+  const [autoBackupEnabled, setAutoBackupEnabled] = useState(
+    githubConfig.autoBackupEnabled !== false
   );
 
-  const authorsManifestJson = useMemo(
+  useEffect(() => {
+    setTokenInput(githubToken);
+  }, [githubToken]);
+
+  const [isTestingConnection, setIsTestingConnection] = useState(false);
+  const [connectionMessage, setConnectionMessage] = useState<{
+    type: 'ok' | 'error';
+    text: string;
+  } | null>(null);
+
+  const [copiedTarget, setCopiedTarget] = useState<'state' | 'workflow' | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const stateSnapshotJson = useMemo(
     () =>
       JSON.stringify(
         {
-          updatedAt: new Date().toISOString(),
-          authors: activeAuthors.map((a) => ({
-            name: a.name,
-            ...(a.openLibraryKey ? { openLibraryKey: a.openLibraryKey } : {}),
-          })),
+          schemaVersion: 1,
+          app: 'Folio',
+          books,
+          followedAuthors,
         },
         null,
         2
       ),
-    [activeAuthors]
+    [books, followedAuthors]
   );
 
   const computedRawUrl = useMemo(() => {
@@ -99,20 +157,86 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
     return `https://raw.githubusercontent.com/${owner.trim()}/${repo.trim()}/${branch.trim() || 'main'}/public/data/releases.json`;
   }, [owner, repo, branch]);
 
-  const handleSaveGithubSync = (e: React.FormEvent) => {
+  const buildDraftConfig = (enableAuto: boolean): GitHubSyncConfig => ({
+    ...githubConfig,
+    repoOwner: owner.trim(),
+    repoName: repo.trim(),
+    branch: branch.trim() || 'main',
+    customFeedUrl: computedRawUrl,
+    stateFilePath: stateFilePath.trim() || 'data/folio-state.json',
+    autoBackupEnabled: enableAuto,
+    rememberToken: true,
+  });
+
+  const handleSaveAndVerify = async (e: React.FormEvent) => {
     e.preventDefault();
-    const nextConfig: GitHubSyncConfig = {
-      repoOwner: owner.trim(),
-      repoName: repo.trim(),
-      branch: branch.trim() || 'main',
-      customFeedUrl: computedRawUrl,
-      lastSyncedAt: githubConfig.lastSyncedAt,
-    };
-    onUpdateGithubConfig(nextConfig);
-    onSyncFeed(computedRawUrl || undefined);
+    setConnectionMessage(null);
+    const trimmedToken = tokenInput.trim();
+    const nextConfig = buildDraftConfig(autoBackupEnabled);
+
+    if (!trimmedToken) {
+      onSaveBackupSettings(nextConfig, '', false);
+      if (computedRawUrl) {
+        onSyncFeed(computedRawUrl);
+      }
+      setConnectionMessage({
+        type: 'ok',
+        text: 'Repository feed settings saved. Add a GitHub token to enable automatic backups.',
+      });
+      return;
+    }
+
+    setIsTestingConnection(true);
+    try {
+      const info = await testGitHubConnection({
+        owner: nextConfig.repoOwner,
+        repo: nextConfig.repoName,
+        branch: nextConfig.branch,
+        token: trimmedToken,
+      });
+
+      if (!info.canPush) {
+        setConnectionMessage({
+          type: 'error',
+          text: `Connected to ${info.fullName}, but this token does not have write access. Grant Contents: Read and write permission.`,
+        });
+        return;
+      }
+
+      const finalConfig = {
+        ...nextConfig,
+        autoBackupEnabled: true,
+      };
+      setAutoBackupEnabled(true);
+      onSaveBackupSettings(finalConfig, trimmedToken, true);
+      setConnectionMessage({
+        type: 'ok',
+        text: `Connected to ${info.fullName} (${finalConfig.branch}). Automatic backups are now active.`,
+      });
+    } catch (err) {
+      setConnectionMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Unable to verify GitHub repository access.',
+      });
+    } finally {
+      setIsTestingConnection(false);
+    }
   };
 
-  const copyText = async (text: string, target: 'authors' | 'workflow') => {
+  const handleToggleAutoBackup = (checked: boolean) => {
+    setAutoBackupEnabled(checked);
+    const nextConfig = buildDraftConfig(checked);
+    onSaveBackupSettings(nextConfig, tokenInput.trim(), false);
+  };
+
+  const handleClear = () => {
+    setTokenInput('');
+    setAutoBackupEnabled(false);
+    setConnectionMessage(null);
+    onClearToken();
+  };
+
+  const copyText = async (text: string, target: 'state' | 'workflow') => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedTarget(target);
@@ -122,47 +246,69 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
     }
   };
 
+  const statusText = useMemo(() => {
+    if (backupStatus === 'backing-up') return 'Backing up to GitHub...';
+    if (backupStatus === 'scheduled') return 'Changes pending — backing up shortly...';
+    if (backupStatus === 'offline-queued') return 'Offline — backup queued for reconnect';
+    if (backupStatus === 'error') return 'Last backup failed';
+    if (githubConfig.lastBackupAt) {
+      const shortSha = githubConfig.lastBackupCommitSha
+        ? ` · ${githubConfig.lastBackupCommitSha.slice(0, 7)}`
+        : '';
+      return `Last backed up ${formatBackupTimestamp(githubConfig.lastBackupAt)}${shortSha}`;
+    }
+    return githubConfig.autoBackupEnabled && githubToken
+      ? 'Auto-backup ready'
+      : 'Auto-backup not configured';
+  }, [backupStatus, githubConfig, githubToken]);
+
+  const hasRepoAndToken = Boolean(owner.trim() && repo.trim() && tokenInput.trim());
+
   return (
     <div className="space-y-8">
       <section className="max-w-2xl">
         <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#11161F]">
-          GitHub Actions &amp; Offline Sync
+          GitHub Sync &amp; Automation
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#4B5565] leading-relaxed">
-          Your repository includes a scheduled GitHub Actions workflow that checks Google Books and Open Library daily for your followed authors and publishes <span className="font-mono text-xs">public/data/releases.json</span>.
+          Connect a GitHub repository and Personal Access Token to automatically commit your library state on every UI change and keep your daily GitHub Actions release fetcher in sync.
         </p>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Feed Connection & Authors Manifest */}
+        {/* Left Column: GitHub Auto-Backup + Authors Manifest */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Feed connection */}
+          {/* Automatic GitHub Backup & Repo Connection */}
           <section className="rounded-2xl bg-white border border-[#E3E7EE] p-6 space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-[#11161F]">
-                  1. Connect GitHub Actions Feed
+                  1. Automatic GitHub Backup
                 </h2>
-                <p className="mt-1 text-xs text-[#4B5565]">
-                  By default, Folio reads the bundled <span className="font-mono">/data/releases.json</span>. Enter your GitHub repository to pull daily Action commits live without redeploying.
+                <p className="mt-1 text-xs text-[#4B5565] leading-relaxed">
+                  Whenever you add, rate, edit, import books, or change followed authors, Folio debounces edits and commits <span className="font-mono text-[#11161F]">{stateFilePath || 'data/folio-state.json'}</span> directly to your repository.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onSyncFeed(computedRawUrl || undefined)}
-                disabled={isSyncingFeed}
-                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {isSyncingFeed ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4E89]" />
-                ) : (
-                  <RefreshCw className="w-3.5 h-3.5 text-[#1D4E89]" />
-                )}
-                Sync Feed Now
-              </button>
+              <div className="text-right font-mono text-xs tabular-nums">
+                <span
+                  className={
+                    backupStatus === 'error'
+                      ? 'text-red-700 font-medium'
+                      : backupStatus === 'backing-up' || backupStatus === 'scheduled'
+                        ? 'text-[#1D4E89] font-medium'
+                        : backupStatus === 'offline-queued'
+                          ? 'text-[#B45309] font-medium'
+                          : githubConfig.lastBackupAt
+                            ? 'text-[#15803D] font-medium'
+                            : 'text-[#6B7280]'
+                  }
+                >
+                  {statusText}
+                </span>
+              </div>
             </div>
 
-            <form onSubmit={handleSaveGithubSync} className="space-y-4">
+            <form onSubmit={handleSaveAndVerify} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label htmlFor="gh-owner" className="block text-xs font-medium text-[#4B5565] mb-1">
@@ -173,8 +319,9 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
                     type="text"
                     value={owner}
                     onChange={(e) => setOwner(e.target.value)}
-                    placeholder="octocat"
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D4DCE8] text-sm font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
+                    placeholder="howardchung"
+                    autoComplete="off"
+                    className="w-full min-h-[42px] px-3 rounded-lg border border-[#D4DCE8] text-sm font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -186,8 +333,9 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
                     type="text"
                     value={repo}
                     onChange={(e) => setRepo(e.target.value)}
-                    placeholder="folio-books"
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D4DCE8] text-sm font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
+                    placeholder="folio"
+                    autoComplete="off"
+                    className="w-full min-h-[42px] px-3 rounded-lg border border-[#D4DCE8] text-sm font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -200,30 +348,181 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
                     placeholder="main"
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D4DCE8] text-sm font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
+                    autoComplete="off"
+                    className="w-full min-h-[42px] px-3 rounded-lg border border-[#D4DCE8] text-sm font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#EEF1F5]">
-                <div className="text-xs text-[#6B7280] font-mono tabular-nums">
-                  {feedReleaseCount} releases loaded
-                  {feedGeneratedAt
-                    ? ` · Updated ${new Date(feedGeneratedAt).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })}`
-                    : ''}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div className="sm:col-span-8">
+                  <label htmlFor="gh-token" className="block text-xs font-medium text-[#4B5565] mb-1">
+                    GitHub Personal Access Token
+                  </label>
+                  <div className="relative flex items-center">
+                    <input
+                      id="gh-token"
+                      type={showToken ? 'text' : 'password'}
+                      value={tokenInput}
+                      onChange={(e) => setTokenInput(e.target.value)}
+                      placeholder="github_pat_..."
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="w-full min-h-[42px] pl-3 pr-20 rounded-lg border border-[#D4DCE8] text-sm font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
+                    />
+                    <div className="absolute right-1.5 flex items-center gap-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setShowToken((prev) => !prev)}
+                        aria-label={showToken ? 'Hide token' : 'Show token'}
+                        className="min-h-[34px] min-w-[34px] flex items-center justify-center rounded-md text-[#6B7280] hover:bg-[#F0F3F8] hover:text-[#11161F] transition-colors cursor-pointer"
+                      >
+                        {showToken ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                      {tokenInput && (
+                        <button
+                          type="button"
+                          onClick={handleClear}
+                          aria-label="Clear saved token"
+                          className="min-h-[34px] min-w-[34px] flex items-center justify-center rounded-md text-[#6B7280] hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <p className="mt-1 text-[11px] text-[#6B7280]">
+                    Use a fine-grained PAT with <span className="font-mono text-[#11161F]">Contents: Read and write</span>, or pass it once via <span className="font-mono text-[#11161F]">?token=...</span>. Saved only in this browser and never committed.
+                  </p>
                 </div>
-                <button
-                  type="submit"
-                  className="min-h-[40px] px-4 rounded-lg bg-[#1D4E89] text-white text-xs font-medium hover:bg-[#163D6B] transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  Save &amp; Connect Feed
-                </button>
+
+                <div className="sm:col-span-4">
+                  <label htmlFor="gh-state-path" className="block text-xs font-medium text-[#4B5565] mb-1">
+                    Backup File Path
+                  </label>
+                  <input
+                    id="gh-state-path"
+                    type="text"
+                    value={stateFilePath}
+                    onChange={(e) => setStateFilePath(e.target.value)}
+                    placeholder="data/folio-state.json"
+                    autoComplete="off"
+                    className="w-full min-h-[42px] px-3 rounded-lg border border-[#D4DCE8] text-xs font-mono text-[#11161F] focus:border-[#1D4E89] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Options */}
+              <div className="space-y-2.5 pt-2 border-t border-[#EEF1F5]">
+                <label className="flex items-start gap-2.5 text-sm text-[#11161F] cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={autoBackupEnabled}
+                    onChange={(e) => handleToggleAutoBackup(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 rounded border-[#CBD5E1] accent-[#1D4E89]"
+                  />
+                  <span>
+                    <span className="font-medium">Automatically back up whenever a change is applied</span>
+                    <span className="block text-xs text-[#6B7280]">
+                      Commits changes after a short pause (~1.4s) so rapid edits coalesce cleanly. Offline edits queue automatically.
+                    </span>
+                  </span>
+                </label>
+              </div>
+
+              {/* Actions */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EEF1F5]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="submit"
+                    disabled={isTestingConnection || !owner.trim() || !repo.trim()}
+                    className="inline-flex items-center gap-2 min-h-[42px] px-4 rounded-lg bg-[#1D4E89] text-white text-xs sm:text-sm font-medium hover:bg-[#163D6B] disabled:opacity-45 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {isTestingConnection && <Loader2 className="w-4 h-4 animate-spin" />}
+                    {tokenInput.trim() ? 'Verify, Save & Enable' : 'Save Repository'}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={!hasRepoAndToken || backupStatus === 'backing-up'}
+                    onClick={onBackupNow}
+                    className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {backupStatus === 'backing-up' ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4E89]" />
+                    ) : (
+                      <CloudUpload className="w-3.5 h-3.5 text-[#1D4E89]" />
+                    )}
+                    Back Up Now
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={!hasRepoAndToken || isRestoringFromGitHub}
+                    onClick={() =>
+                      onRestoreFromGitHub(buildDraftConfig(autoBackupEnabled), tokenInput.trim())
+                    }
+                    className="inline-flex items-center gap-1.5 min-h-[42px] px-3.5 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    {isRestoringFromGitHub ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4E89]" />
+                    ) : (
+                      <Download className="w-3.5 h-3.5 text-[#4B5565]" />
+                    )}
+                    Restore from GitHub
+                  </button>
+                </div>
               </div>
             </form>
+
+            {connectionMessage && (
+              <p
+                role="status"
+                className={`text-xs rounded-lg px-3.5 py-2.5 border ${
+                  connectionMessage.type === 'ok'
+                    ? 'text-[#15803D] bg-emerald-50/70 border-emerald-200'
+                    : 'text-red-700 bg-red-50 border-red-200'
+                }`}
+              >
+                {connectionMessage.text}
+              </p>
+            )}
+
+            {backupError && (
+              <p
+                role="alert"
+                className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"
+              >
+                {backupError}
+              </p>
+            )}
+
+            {/* Release Feed Sync Strip */}
+            <div className="pt-4 border-t border-[#EEF1F5] flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs text-[#6B7280] font-mono tabular-nums">
+                Release feed: {feedReleaseCount} titles loaded
+                {feedGeneratedAt
+                  ? ` · Updated ${new Date(feedGeneratedAt).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })}`
+                  : ''}
+              </div>
+              <button
+                type="button"
+                onClick={() => onSyncFeed(computedRawUrl || undefined)}
+                disabled={isSyncingFeed}
+                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {isSyncingFeed ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4E89]" />
+                ) : (
+                  <RefreshCw className="w-3.5 h-3.5 text-[#1D4E89]" />
+                )}
+                Sync Release Feed
+              </button>
+            </div>
 
             {syncError && (
               <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5">
@@ -232,33 +531,33 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
             )}
           </section>
 
-          {/* Authors Manifest Export */}
+          {/* App State Snapshot Export */}
           <section className="rounded-2xl bg-white border border-[#E3E7EE] p-6 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-[#11161F]">
-                  2. Sync Followed Authors Manifest
+                  2. State File Snapshot
                 </h2>
                 <p className="mt-1 text-xs text-[#4B5565]">
-                  Commit this file to <span className="font-mono">data/followed-authors.json</span> in your repository to immediately trigger the GitHub Action.
+                  Committed automatically to <span className="font-mono">{stateFilePath || 'data/folio-state.json'}</span> and read by GitHub Actions for <span className="font-mono">followedAuthors</span>.
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => copyText(authorsManifestJson, 'authors')}
+                  onClick={() => copyText(stateSnapshotJson, 'state')}
                   className="inline-flex items-center gap-1.5 min-h-[38px] px-3 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  {copiedTarget === 'authors' ? (
+                  {copiedTarget === 'state' ? (
                     <Check className="w-3.5 h-3.5 text-[#15803D]" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
-                  {copiedTarget === 'authors' ? 'Copied' : 'Copy JSON'}
+                  {copiedTarget === 'state' ? 'Copied' : 'Copy JSON'}
                 </button>
                 <button
                   type="button"
-                  onClick={onDownloadAuthorsManifest}
+                  onClick={onDownloadStateFile}
                   className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-lg bg-[#11161F] text-white text-xs font-medium hover:bg-[#232B3A] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -268,7 +567,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
             </div>
 
             <pre className="p-4 rounded-xl bg-[#F7F8FA] border border-[#E8ECF2] text-xs font-mono text-[#11161F] overflow-x-auto max-h-60 leading-relaxed">
-              {authorsManifestJson}
+              {stateSnapshotJson}
             </pre>
           </section>
         </div>
@@ -313,10 +612,10 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
           <section className="rounded-2xl bg-white border border-[#E3E7EE] p-6 space-y-5">
             <div>
               <h2 className="font-serif text-xl font-semibold text-[#11161F]">
-                App Installation &amp; Backup
+                App Installation &amp; Local Files
               </h2>
               <p className="mt-1 text-xs text-[#4B5565]">
-                Install Folio as a standalone PWA for offline access, or back up your reading library locally.
+                Install Folio as a standalone PWA for offline access, or export a local JSON snapshot.
               </p>
             </div>
 
@@ -361,7 +660,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
                   className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg text-xs font-medium text-[#6B7280] hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Reset Demo Data
+                  Clear Library Data
                 </button>
               ) : (
                 <div className="flex items-center gap-2">

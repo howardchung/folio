@@ -69,12 +69,25 @@ export interface ReleaseFeedManifest {
   releases: ReleaseBook[];
 }
 
+export type GitHubBackupStatus =
+  | 'idle'
+  | 'scheduled'
+  | 'backing-up'
+  | 'backed-up'
+  | 'offline-queued'
+  | 'error';
+
 export interface GitHubSyncConfig {
   repoOwner: string;
   repoName: string;
   branch: string;
   customFeedUrl: string;
   lastSyncedAt?: string;
+  autoBackupEnabled?: boolean;
+  stateFilePath?: string;
+  rememberToken?: boolean;
+  lastBackupAt?: string;
+  lastBackupCommitSha?: string;
 }
 
 export type ActiveTab = 'releases' | 'library' | 'authors' | 'automation';

@@ -3,7 +3,7 @@
  * Automated author release fetcher executed by GitHub Actions
  * (.github/workflows/fetch-new-releases.yml).
  *
- * Reads:  data/followed-authors.json
+ * Reads:  data/folio-state.json (uses followedAuthors where isFollowing !== false)
  * Writes: public/data/releases.json
  *
  * Queries Google Books API (with optional GOOGLE_BOOKS_API_KEY) and
@@ -15,7 +15,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const AUTHORS_PATH = path.resolve(process.cwd(), 'data/followed-authors.json');
+const STATE_PATH = path.resolve(process.cwd(), 'data/folio-state.json');
 const OUTPUT_PATH = path.resolve(process.cwd(), 'public/data/releases.json');
 const API_KEY = process.env.GOOGLE_BOOKS_API_KEY || '';
 const CURRENT_YEAR = new Date().getUTCFullYear();
@@ -181,9 +181,13 @@ async function fetchFromOpenLibrary(authorName) {
 }
 
 async function main() {
-  const rawAuthors = await fs.readFile(AUTHORS_PATH, 'utf8');
-  const parsed = JSON.parse(rawAuthors);
-  const authors = Array.isArray(parsed) ? parsed : parsed.authors || [];
+  const rawState = await fs.readFile(STATE_PATH, 'utf8');
+  const parsed = JSON.parse(rawState);
+  const rawAuthors = Array.isArray(parsed.followedAuthors) ? parsed.followedAuthors : [];
+  const authors = rawAuthors.filter((entry) => {
+    if (typeof entry === 'string') return entry.trim().length > 0;
+    return entry && typeof entry.name === 'string' && entry.name.trim().length > 0 && entry.isFollowing !== false;
+  });
 
   const deduped = new Map();
 

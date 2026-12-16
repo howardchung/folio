@@ -8,15 +8,35 @@ export interface OpenLibrarySearchItem {
   pages?: number;
   isbn13?: string;
   publisher?: string;
+  description?: string;
   coverUrl?: string;
+  source: 'openlibrary' | 'google-books';
 }
 
-export async function searchOpenLibraryBooks(query: string): Promise<OpenLibrarySearchItem[]> {
+function normalizeBookKey(title: string, author: string): string {
+  const t = title
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[^a-z0-9]+/g, '');
+  const a = author
+    .toLowerCase()
+    .split(/\s+/)
+    .slice(-1)[0]
+    ?.replace(/[^a-z0-9]+/g, '') || '';
+  return `${t}::${a}`;
+}
+
+export async function searchOpenLibraryBooks(
+  query: string,
+  signal?: AbortSignal
+): Promise<OpenLibrarySearchItem[]> {
   const q = query.trim();
   if (q.length < 2) return [];
 
-  const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8&fields=key,title,author_name,first_publish_year,number_of_pages_median,isbn,publisher,cover_i`;
-  const res = await fetch(url);
+  const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(
+    q
+  )}&limit=10&fields=key,title,author_name,first_publish_year,number_of_pages_median,isbn,publisher,cover_i`;
+  const res = await fetch(url, { signal });
   if (!res.ok) {
     throw new Error('Could not reach Open Library catalog right now.');
   }
@@ -38,7 +58,7 @@ export async function searchOpenLibraryBooks(query: string): Promise<OpenLibrary
     .map((d) => {
       const isbn13 = d.isbn?.find((code) => /^\d{13}$/.test(code));
       return {
-        key: d.key,
+        key: `ol:${d.key}`,
         title: d.title!,
         author: d.author_name![0],
         yearPublished: d.first_publish_year,
@@ -50,8 +70,116 @@ export async function searchOpenLibraryBooks(query: string): Promise<OpenLibrary
           : isbn13
             ? `https://covers.openlibrary.org/b/isbn/${isbn13}-M.jpg?default=false`
             : undefined,
+        source: 'openlibrary' as const,
       };
     });
+}
+
+async function searchGoogleBooks(
+  query: string,
+  signal?: AbortSignal
+): Promise<OpenLibrarySearchItem[]> {
+  const q = query.trim();
+  if (q.length < 2) return [];
+
+  const url = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(
+    q
+  )}&maxResults=10&printType=books`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) {
+    throw new Error('Could not reach Google Books catalog right now.');
+  }
+  const data = (await res.json()) as {
+    items?: Array<{
+      id: string;
+      volumeInfo?: {
+        title?: string;
+        authors?: string[];
+        publishedDate?: string;
+        publisher?: string;
+        pageCount?: number;
+        description?: string;
+        imageLinks?: { thumbnail?: string; smallThumbnail?: string };
+        industryIdentifiers?: Array<{ type: string; identifier: string }>;
+      };
+    }>;
+  };
+
+  return (data.items || [])
+    .filter((item) => item.volumeInfo?.title && item.volumeInfo.authors?.length)
+    .map((item) => {
+      const info = item.volumeInfo!;
+      const isbn13 = info.industryIdentifiers?.find((id) => id.type === 'ISBN_13')?.identifier;
+      const yearMatch = info.publishedDate?.match(/^(\d{4})/);
+      const rawThumb = info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail;
+      return {
+        key: `gb:${item.id}`,
+        title: info.title!,
+        author: info.authors![0],
+        yearPublished: yearMatch ? Number.parseInt(yearMatch[1], 10) : undefined,
+        pages: info.pageCount,
+        isbn13,
+        publisher: info.publisher,
+        description: info.description
+          ? info.description.slice(0, 180).trim() + (info.description.length > 180 ? '…' : '')
+          : undefined,
+        coverUrl: rawThumb ? rawThumb.replace(/^http:\/\//, 'https://') : undefined,
+        source: 'google-books' as const,
+      };
+    });
+}
+
+/**
+ * Searches Open Library and Google Books in parallel, merging and deduplicating
+ * results so book covers, page counts, ISBNs, and descriptions resolve reliably.
+ */
+export async function searchBooksCatalog(
+  query: string,
+  signal?: AbortSignal
+): Promise<OpenLibrarySearchItem[]> {
+  const q = query.trim();
+  if (q.length < 2) return [];
+
+  const [olRes, gbRes] = await Promise.allSettled([
+    searchOpenLibraryBooks(q, signal),
+    searchGoogleBooks(q, signal),
+  ]);
+
+  const olItems = olRes.status === 'fulfilled' ? olRes.value : [];
+  const gbItems = gbRes.status === 'fulfilled' ? gbRes.value : [];
+
+  if (olItems.length === 0 && gbItems.length === 0) {
+    if (signal?.aborted) return [];
+    if (olRes.status === 'rejected' && gbRes.status === 'rejected') {
+      throw new Error('Could not reach book catalogs right now. You can still add the book manually.');
+    }
+    return [];
+  }
+
+  const merged = new Map<string, OpenLibrarySearchItem>();
+
+  // Prefer Google Books first for richer thumbnails/descriptions, then enrich from Open Library
+  for (const item of [...gbItems, ...olItems]) {
+    const dedupeKey = item.isbn13
+      ? `isbn:${item.isbn13}`
+      : normalizeBookKey(item.title, item.author);
+    const existing = merged.get(dedupeKey);
+    if (!existing) {
+      merged.set(dedupeKey, item);
+    } else {
+      merged.set(dedupeKey, {
+        ...existing,
+        yearPublished: existing.yearPublished || item.yearPublished,
+        pages: existing.pages || item.pages,
+        isbn13: existing.isbn13 || item.isbn13,
+        publisher: existing.publisher || item.publisher,
+        description: existing.description || item.description,
+        coverUrl: existing.coverUrl || item.coverUrl,
+      });
+    }
+  }
+
+  return Array.from(merged.values()).slice(0, 12);
 }
 
 function normalizePublishedDate(raw?: string): {

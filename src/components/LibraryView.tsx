@@ -6,7 +6,7 @@ import { BookCover } from './BookCover';
 
 interface LibraryViewProps {
   books: Book[];
-  onAddBook: () => void;
+  onAddBook: (initialQuery?: string) => void;
   onEditBook: (book: Book) => void;
   onDeleteBook: (bookId: string) => void;
   onUpdateStatus: (bookId: string, status: BookStatus) => void;
@@ -114,11 +114,11 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
-            onClick={onAddBook}
+            onClick={() => onAddBook(search.trim() || undefined)}
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#1D4E89] text-white text-sm font-medium hover:bg-[#163D6B] transition-colors cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
-            Add Book
+            Search &amp; Add Book
           </button>
         </div>
       </section>
@@ -182,20 +182,23 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       {filteredBooks.length === 0 ? (
         <div className="rounded-2xl bg-white border border-[#E3E7EE] p-10 text-center max-w-lg mx-auto">
           <p className="font-serif text-xl font-semibold text-[#11161F]">
-            {books.length === 0 ? 'Your library is empty' : 'No matching books'}
+            {books.length === 0 ? 'Your library is empty' : 'No matching books in your library'}
           </p>
           <p className="mt-2 text-sm text-[#4B5565]">
             {books.length === 0
-              ? 'Add a book manually, search Open Library, or import your entire Goodreads CSV export.'
-              : 'Try adjusting your status filter or search query.'}
+              ? 'Search Open Library and Google Books to add books, enter them manually, or import your Goodreads CSV export.'
+              : search.trim()
+                ? `Search the online book catalog to add "${search.trim()}" to your library.`
+                : 'Try adjusting your status filter or add a new book.'}
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={onAddBook}
-              className="min-h-[44px] px-4 py-2 rounded-lg bg-[#1D4E89] text-white text-sm font-medium hover:bg-[#163D6B] transition-colors cursor-pointer"
+              onClick={() => onAddBook(search.trim() || undefined)}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#1D4E89] text-white text-sm font-medium hover:bg-[#163D6B] transition-colors cursor-pointer"
             >
-              Add Book
+              <Search className="w-4 h-4" />
+              {search.trim() ? `Search Catalog for "${search.trim()}"` : 'Search & Add Book'}
             </button>
             <button
               type="button"

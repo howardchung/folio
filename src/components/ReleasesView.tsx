@@ -6,6 +6,7 @@ import {
   ExternalLink,
   Loader2,
   RefreshCw,
+  Search,
 } from 'lucide-react';
 import { Book, ReleaseBook } from '../types';
 import { formatReleaseDate, getReleaseTiming, normalizeAuthorId } from '../data/initialData';
@@ -21,6 +22,7 @@ interface ReleasesViewProps {
   isCheckingLive: boolean;
   liveCheckMessage?: string | null;
   onCheckLive: () => void;
+  onOpenAddBook: () => void;
   onAddReleaseToLibrary: (release: ReleaseBook) => void;
   onNavigateTab: (tab: 'library' | 'authors' | 'automation') => void;
 }
@@ -34,6 +36,7 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
   isCheckingLive,
   liveCheckMessage,
   onCheckLive,
+  onOpenAddBook,
   onAddReleaseToLibrary,
   onNavigateTab,
 }) => {
@@ -122,6 +125,14 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <PWAInstallButton variant="toolbar" />
+            <button
+              type="button"
+              onClick={onOpenAddBook}
+              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg bg-[#11161F] text-white text-sm font-medium hover:bg-[#232B3A] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Search className="w-4 h-4" />
+              <span>Search &amp; Add Book</span>
+            </button>
             <button
               type="button"
               onClick={onCheckLive}
@@ -239,27 +250,40 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
         <div className="rounded-2xl bg-white border border-[#E3E7EE] p-10 text-center max-w-xl mx-auto">
           <Calendar className="w-8 h-8 mx-auto text-[#6B7280]" />
           <h2 className="mt-4 font-serif text-xl font-semibold text-[#11161F]">
-            No releases matched your followed authors
+            {followedAuthorCount === 0
+              ? 'Start by adding books or following authors'
+              : 'No releases matched your followed authors'}
           </h2>
           <p className="mt-2 text-sm text-[#4B5565] leading-relaxed">
-            Follow authors from your reading library or run a live catalog check to pull upcoming release dates.
+            {followedAuthorCount === 0
+              ? 'Search Open Library and Google Books to add books you have read, or import your Goodreads library to track upcoming releases automatically.'
+              : 'Follow authors from your reading library or run a live catalog check to pull upcoming release dates.'}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => onNavigateTab('authors')}
-              className="min-h-[44px] px-4 py-2 rounded-lg bg-[#1D4E89] text-white text-sm font-medium hover:bg-[#163D6B] transition-colors cursor-pointer"
+              onClick={onOpenAddBook}
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-[#1D4E89] text-white text-sm font-medium hover:bg-[#163D6B] transition-colors cursor-pointer"
             >
-              Manage Followed Authors
+              <Search className="w-4 h-4" />
+              Search &amp; Add Books
             </button>
             <button
               type="button"
-              onClick={onCheckLive}
-              disabled={followedAuthorCount === 0}
-              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-[#11161F] text-sm font-medium hover:bg-[#F0F3F8] disabled:opacity-40 transition-colors cursor-pointer"
+              onClick={() => onNavigateTab('authors')}
+              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-[#11161F] text-sm font-medium hover:bg-[#F0F3F8] transition-colors cursor-pointer"
             >
-              Check Live Catalog
+              Manage Followed Authors
             </button>
+            {followedAuthorCount > 0 && (
+              <button
+                type="button"
+                onClick={onCheckLive}
+                className="min-h-[44px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-[#11161F] text-sm font-medium hover:bg-[#F0F3F8] transition-colors cursor-pointer"
+              >
+                Check Live Catalog
+              </button>
+            )}
           </div>
         </div>
       ) : (

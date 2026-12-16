@@ -18,7 +18,7 @@ interface AuthorsViewProps {
   onToggleFollow: (authorName: string) => void;
   onFollowMultiple: (authorNames: string[]) => void;
   onAddCustomAuthor: (authorName: string) => void;
-  onDownloadAuthorsManifest: () => void;
+  onDownloadStateFile: () => void;
 }
 
 export const AuthorsView: React.FC<AuthorsViewProps> = ({
@@ -27,7 +27,7 @@ export const AuthorsView: React.FC<AuthorsViewProps> = ({
   onToggleFollow,
   onFollowMultiple,
   onAddCustomAuthor,
-  onDownloadAuthorsManifest,
+  onDownloadStateFile,
 }) => {
   const [filter, setFilter] = useState<'all' | 'following' | 'suggested'>('all');
   const [search, setSearch] = useState('');
@@ -85,17 +85,17 @@ export const AuthorsView: React.FC<AuthorsViewProps> = ({
             Authors to Follow
           </h1>
           <p className="mt-2 text-sm text-[#4B5565] max-w-2xl">
-            Automatically built from the books in your library. Followed authors drive your release calendar and export cleanly to <span className="font-mono text-xs">data/followed-authors.json</span> for GitHub Actions.
+            Automatically built from the books in your library. Followed authors drive your release calendar and are read directly from <span className="font-mono text-xs">data/folio-state.json</span> by GitHub Actions.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={onDownloadAuthorsManifest}
+          onClick={onDownloadStateFile}
           className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-sm font-medium text-[#11161F] hover:bg-[#F0F3F8] transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <Download className="w-4 h-4 text-[#1D4E89]" />
-          Export Authors JSON
+          Export State JSON
         </button>
       </section>
 

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Calendar, GitBranch, Users } from 'lucide-react';
 import {
   ActiveTab,
@@ -11,6 +11,7 @@ import {
   Book,
   BookStatus,
   FollowedAuthor,
+  GitHubBackupStatus,
   GitHubSyncConfig,
   ReleaseBook,
 } from './types';
@@ -21,6 +22,7 @@ import {
   normalizeAuthorId,
 } from './data/initialData';
 import { fetchGitHubActionsFeed, fetchLiveAuthorReleases } from './utils/bookApi';
+import { pullAppStateFromGitHub, pushAppStateToGitHub } from './utils/githubBackup';
 import { ReleasesView } from './components/ReleasesView';
 import { LibraryView } from './components/LibraryView';
 import { AuthorsView } from './components/AuthorsView';
@@ -30,12 +32,103 @@ import { AddEditBookModal } from './components/AddEditBookModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
 const STORAGE_KEYS = {
-  books: 'folio_books_v1',
-  authors: 'folio_followed_authors_v1',
-  releases: 'folio_releases_v1',
+  books: 'folio_books_v2',
+  legacyBooks: 'folio_books_v1',
+  authors: 'folio_followed_authors_v2',
+  legacyAuthors: 'folio_followed_authors_v1',
+  releases: 'folio_releases_v2',
+  legacyReleases: 'folio_releases_v1',
   feedMeta: 'folio_feed_meta_v1',
   github: 'folio_github_config_v1',
+  githubToken: 'folio_github_token_v1',
 };
+
+const LEGACY_DEFAULT_BOOK_IDS = new Set([
+  'bk-sea-of-tranquility',
+  'bk-station-eleven',
+  'bk-exhalation',
+  'bk-piranesi',
+  'bk-klara-and-the-sun',
+  'bk-psalm-for-the-wild-built',
+  'bk-lincoln-highway',
+  'bk-remains-of-the-day',
+]);
+
+const LEGACY_DEFAULT_AUTHOR_IDS = new Set([
+  'emily-st-john-mandel',
+  'ted-chiang',
+  'susanna-clarke',
+  'kazuo-ishiguro',
+  'becky-chambers',
+  'amor-towles',
+]);
+
+const LEGACY_DEFAULT_RELEASE_IDS = new Set([
+  'gha-rel-mandel-2027',
+  'gha-rel-chiang-2027',
+  'gha-rel-clarke-2027',
+  'gha-rel-chambers-2027',
+  'gha-rel-ishiguro-2026',
+  'gha-rel-towles-2026',
+  'gha-rel-kuang-2027',
+  'gha-rel-weir-2027',
+  'gha-rel-everett-2026',
+  'gha-rel-zevin-2027',
+]);
+
+function loadInitialBooks(): Book[] {
+  try {
+    const rawV2 = localStorage.getItem(STORAGE_KEYS.books);
+    if (rawV2) {
+      return JSON.parse(rawV2) as Book[];
+    }
+    const rawLegacy = localStorage.getItem(STORAGE_KEYS.legacyBooks);
+    if (rawLegacy) {
+      const legacy = JSON.parse(rawLegacy) as Book[];
+      localStorage.removeItem(STORAGE_KEYS.legacyBooks);
+      return legacy.filter((b) => !LEGACY_DEFAULT_BOOK_IDS.has(b.id));
+    }
+  } catch {
+    // Ignore storage parse failures
+  }
+  return INITIAL_BOOKS;
+}
+
+function loadInitialFollowedAuthors(): FollowedAuthor[] {
+  try {
+    const rawV2 = localStorage.getItem(STORAGE_KEYS.authors);
+    if (rawV2) {
+      return JSON.parse(rawV2) as FollowedAuthor[];
+    }
+    const rawLegacy = localStorage.getItem(STORAGE_KEYS.legacyAuthors);
+    if (rawLegacy) {
+      const legacy = JSON.parse(rawLegacy) as FollowedAuthor[];
+      localStorage.removeItem(STORAGE_KEYS.legacyAuthors);
+      return legacy.filter((a) => !LEGACY_DEFAULT_AUTHOR_IDS.has(a.id));
+    }
+  } catch {
+    // Ignore storage parse failures
+  }
+  return INITIAL_FOLLOWED_AUTHORS;
+}
+
+function loadInitialReleases(): ReleaseBook[] {
+  try {
+    const rawV2 = localStorage.getItem(STORAGE_KEYS.releases);
+    if (rawV2) {
+      return JSON.parse(rawV2) as ReleaseBook[];
+    }
+    const rawLegacy = localStorage.getItem(STORAGE_KEYS.legacyReleases);
+    if (rawLegacy) {
+      const legacy = JSON.parse(rawLegacy) as ReleaseBook[];
+      localStorage.removeItem(STORAGE_KEYS.legacyReleases);
+      return legacy.filter((r) => !LEGACY_DEFAULT_RELEASE_IDS.has(r.id));
+    }
+  } catch {
+    // Ignore storage parse failures
+  }
+  return [];
+}
 
 function loadJson<T>(key: string, fallback: T): T {
   try {
@@ -47,24 +140,112 @@ function loadJson<T>(key: string, fallback: T): T {
   }
 }
 
+const URL_TOKEN_PARAMS = ['token', 'github_token', 'gh_token'] as const;
+
+function persistGitHubToken(token: string): void {
+  try {
+    const trimmed = token.trim();
+    sessionStorage.removeItem(STORAGE_KEYS.githubToken);
+    if (!trimmed) {
+      localStorage.removeItem(STORAGE_KEYS.githubToken);
+      return;
+    }
+    localStorage.setItem(STORAGE_KEYS.githubToken, trimmed);
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+function readGitHubTokenFromUrl(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const url = new URL(window.location.href);
+    let foundToken: string | null = null;
+
+    for (const key of URL_TOKEN_PARAMS) {
+      const val = url.searchParams.get(key);
+      if (val && val.trim()) {
+        foundToken = val.trim();
+        break;
+      }
+    }
+
+    if (!foundToken && url.hash.length > 1) {
+      const hashParams = new URLSearchParams(url.hash.slice(1));
+      for (const key of URL_TOKEN_PARAMS) {
+        const val = hashParams.get(key);
+        if (val && val.trim()) {
+          foundToken = val.trim();
+          break;
+        }
+      }
+    }
+
+    if (foundToken) {
+      persistGitHubToken(foundToken);
+      return foundToken;
+    }
+  } catch {
+    // Ignore URL parsing errors
+  }
+  return null;
+}
+
+function loadInitialGitHubToken(): { token: string; loadedFromUrl: boolean } {
+  const fromUrl = readGitHubTokenFromUrl();
+  if (fromUrl) {
+    return { token: fromUrl, loadedFromUrl: true };
+  }
+  try {
+    const stored =
+      localStorage.getItem(STORAGE_KEYS.githubToken) ||
+      sessionStorage.getItem(STORAGE_KEYS.githubToken) ||
+      '';
+    if (stored) {
+      persistGitHubToken(stored);
+    }
+    return { token: stored, loadedFromUrl: false };
+  } catch {
+    return { token: '', loadedFromUrl: false };
+  }
+}
+
 export default function App() {
+  const initialTokenBoot = useMemo(() => loadInitialGitHubToken(), []);
   const [activeTab, setActiveTab] = useState<ActiveTab>('releases');
-  const [books, setBooks] = useState<Book[]>(() => loadJson(STORAGE_KEYS.books, INITIAL_BOOKS));
+  const [books, setBooks] = useState<Book[]>(() => loadInitialBooks());
   const [followedAuthors, setFollowedAuthors] = useState<FollowedAuthor[]>(() =>
-    loadJson(STORAGE_KEYS.authors, INITIAL_FOLLOWED_AUTHORS)
+    loadInitialFollowedAuthors()
   );
-  const [releases, setReleases] = useState<ReleaseBook[]>(() =>
-    loadJson(STORAGE_KEYS.releases, [])
-  );
-  const [feedGeneratedAt, setFeedGeneratedAt] = useState<string | undefined>(() =>
-    loadJson<{ generatedAt?: string }>(STORAGE_KEYS.feedMeta, {}).generatedAt
-  );
-  const [githubConfig, setGithubConfig] = useState<GitHubSyncConfig>(() =>
-    loadJson(STORAGE_KEYS.github, DEFAULT_GITHUB_SYNC)
-  );
+  const [releases, setReleases] = useState<ReleaseBook[]>(() => loadInitialReleases());
+  const [feedGeneratedAt, setFeedGeneratedAt] = useState<string | undefined>(() => {
+    const stored = loadJson<{ generatedAt?: string }>(STORAGE_KEYS.feedMeta, {}).generatedAt;
+    return stored?.trim() ? stored : undefined;
+  });
+  const [githubToken, setGithubToken] = useState<string>(initialTokenBoot.token);
+  const [githubConfig, setGithubConfig] = useState<GitHubSyncConfig>(() => {
+    const stored = loadJson<Partial<GitHubSyncConfig>>(STORAGE_KEYS.github, {});
+    const hasToken = Boolean(initialTokenBoot.token);
+    return {
+      ...DEFAULT_GITHUB_SYNC,
+      ...stored,
+      repoOwner: stored.repoOwner?.trim() || DEFAULT_GITHUB_SYNC.repoOwner,
+      repoName: stored.repoName?.trim() || DEFAULT_GITHUB_SYNC.repoName,
+      branch: stored.branch?.trim() || DEFAULT_GITHUB_SYNC.branch,
+      autoBackupEnabled: hasToken
+        ? stored.autoBackupEnabled !== false
+        : DEFAULT_GITHUB_SYNC.autoBackupEnabled,
+      rememberToken: true,
+    };
+  });
+
+  const [backupStatus, setBackupStatus] = useState<GitHubBackupStatus>('idle');
+  const [backupError, setBackupError] = useState<string | null>(null);
+  const [isRestoringFromGitHub, setIsRestoringFromGitHub] = useState(false);
 
   const [showGoodreadsModal, setShowGoodreadsModal] = useState(false);
   const [editingBook, setEditingBook] = useState<Book | undefined>(undefined);
+  const [bookModalInitialQuery, setBookModalInitialQuery] = useState<string>('');
   const [showBookModal, setShowBookModal] = useState(false);
 
   const [isSyncingFeed, setIsSyncingFeed] = useState(false);
@@ -72,6 +253,21 @@ export default function App() {
   const [isCheckingLive, setIsCheckingLive] = useState(false);
   const [liveCheckMessage, setLiveCheckMessage] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const hasMountedRef = useRef(false);
+  const suppressNextBackupRef = useRef(false);
+  const backupInFlightRef = useRef(false);
+  const pendingBackupRef = useRef(false);
+  const latestDataRef = useRef({
+    books,
+    followedAuthors,
+    githubConfig,
+    githubToken,
+  });
+
+  useEffect(() => {
+    latestDataRef.current = { books, followedAuthors, githubConfig, githubToken };
+  }, [books, followedAuthors, githubConfig, githubToken]);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -96,6 +292,208 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.github, JSON.stringify(githubConfig));
   }, [githubConfig]);
+
+  // Execute a serialized GitHub backup commit; coalesces overlapping edits cleanly
+  const runGitHubBackup = useCallback(
+    async (options?: { manual?: boolean; overrideConfig?: GitHubSyncConfig; overrideToken?: string }) => {
+      const current = latestDataRef.current;
+      const cfg = options?.overrideConfig || current.githubConfig;
+      const token = options?.overrideToken !== undefined ? options.overrideToken : current.githubToken;
+
+      if (!cfg.repoOwner.trim() || !cfg.repoName.trim() || !token.trim()) {
+        if (options?.manual) {
+          const msg = 'Enter your GitHub repository and Personal Access Token before backing up.';
+          setBackupError(msg);
+          setBackupStatus('error');
+        }
+        return;
+      }
+
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        pendingBackupRef.current = true;
+        setBackupStatus('offline-queued');
+        setBackupError(null);
+        if (options?.manual) {
+          showToast('Offline — backup queued until you reconnect');
+        }
+        return;
+      }
+
+      if (backupInFlightRef.current) {
+        pendingBackupRef.current = true;
+        return;
+      }
+
+      backupInFlightRef.current = true;
+      setBackupStatus('backing-up');
+      setBackupError(null);
+
+      try {
+        const result = await pushAppStateToGitHub(
+          {
+            owner: cfg.repoOwner.trim(),
+            repo: cfg.repoName.trim(),
+            branch: cfg.branch.trim() || 'main',
+            token: token.trim(),
+          },
+          current.books,
+          current.followedAuthors,
+          {
+            stateFilePath: cfg.stateFilePath || 'data/folio-state.json',
+          }
+        );
+
+        setGithubConfig((prev) => ({
+          ...prev,
+          lastBackupAt: result.committedAt,
+          lastBackupCommitSha: result.stateCommitSha,
+        }));
+        setBackupStatus('backed-up');
+        if (options?.manual) {
+          showToast('Backed up library state to GitHub');
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'GitHub backup failed.';
+        setBackupError(msg);
+        setBackupStatus('error');
+        showToast('GitHub auto-backup failed — check Automation tab');
+      } finally {
+        backupInFlightRef.current = false;
+        if (pendingBackupRef.current) {
+          pendingBackupRef.current = false;
+          void runGitHubBackup({ manual: false });
+        }
+      }
+    },
+    [showToast]
+  );
+
+  // Debounced auto-backup whenever books or followed authors change via UI actions
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    if (suppressNextBackupRef.current) {
+      suppressNextBackupRef.current = false;
+      return;
+    }
+
+    if (
+      !githubConfig.autoBackupEnabled ||
+      !githubConfig.repoOwner.trim() ||
+      !githubConfig.repoName.trim() ||
+      !githubToken.trim()
+    ) {
+      return;
+    }
+
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      pendingBackupRef.current = true;
+      setBackupStatus('offline-queued');
+      return;
+    }
+
+    setBackupStatus('scheduled');
+    const timer = window.setTimeout(() => {
+      void runGitHubBackup({ manual: false });
+    }, 1400);
+
+    return () => window.clearTimeout(timer);
+    // Intentionally triggers only on user data mutations (books / followedAuthors)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [books, followedAuthors]);
+
+  // Flush queued GitHub backup automatically when connectivity returns
+  useEffect(() => {
+    const handleOnline = () => {
+      const current = latestDataRef.current;
+      if (
+        pendingBackupRef.current &&
+        current.githubConfig.autoBackupEnabled &&
+        current.githubToken.trim()
+      ) {
+        pendingBackupRef.current = false;
+        void runGitHubBackup({ manual: false });
+      }
+    };
+
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [runGitHubBackup]);
+
+  // Notify when a GitHub token was loaded from the URL parameter
+  useEffect(() => {
+    if (initialTokenBoot.loadedFromUrl) {
+      showToast('GitHub token saved from URL — auto-backup ready');
+    }
+  }, [initialTokenBoot.loadedFromUrl, showToast]);
+
+  const handleSaveGitHubBackupSettings = useCallback(
+    (nextConfig: GitHubSyncConfig, nextToken: string, triggerImmediateBackup = false) => {
+      const sanitizedConfig: GitHubSyncConfig = {
+        ...nextConfig,
+        rememberToken: true,
+      };
+      persistGitHubToken(nextToken);
+      setGithubToken(nextToken.trim());
+      setGithubConfig(sanitizedConfig);
+      setBackupError(null);
+      if (!nextToken.trim()) {
+        setBackupStatus('idle');
+      } else if (triggerImmediateBackup) {
+        void runGitHubBackup({
+          manual: true,
+          overrideConfig: sanitizedConfig,
+          overrideToken: nextToken.trim(),
+        });
+      }
+    },
+    [runGitHubBackup]
+  );
+
+  const handleClearGitHubToken = useCallback(() => {
+    persistGitHubToken('');
+    setGithubToken('');
+    setGithubConfig((prev) => ({ ...prev, autoBackupEnabled: false }));
+    setBackupStatus('idle');
+    setBackupError(null);
+    showToast('Cleared GitHub token from browser');
+  }, [showToast]);
+
+  const handleRestoreFromGitHub = useCallback(
+    async (overrideConfig?: GitHubSyncConfig, overrideToken?: string) => {
+      const current = latestDataRef.current;
+      const cfg = overrideConfig || current.githubConfig;
+      const token = overrideToken !== undefined ? overrideToken : current.githubToken;
+
+      setIsRestoringFromGitHub(true);
+      setBackupError(null);
+      try {
+        const remote = await pullAppStateFromGitHub(
+          {
+            owner: cfg.repoOwner.trim(),
+            repo: cfg.repoName.trim(),
+            branch: cfg.branch.trim() || 'main',
+            token: token.trim(),
+          },
+          cfg.stateFilePath || 'data/folio-state.json'
+        );
+        suppressNextBackupRef.current = true;
+        setBooks(remote.books);
+        setFollowedAuthors(remote.followedAuthors);
+        showToast(`Restored ${remote.books.length} books from GitHub`);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unable to restore backup from GitHub.';
+        setBackupError(msg);
+        showToast('Could not restore state from GitHub');
+      } finally {
+        setIsRestoringFromGitHub(false);
+      }
+    },
+    [showToast]
+  );
 
   // Merge releases deduplicated by normalized author + title
   const mergeReleases = useCallback((incoming: ReleaseBook[], replaceFeed = false) => {
@@ -122,10 +520,11 @@ export default function App() {
       try {
         const manifest = await fetchGitHubActionsFeed(customUrl);
         mergeReleases(manifest.releases || [], true);
-        setFeedGeneratedAt(manifest.generatedAt);
+        const nextGeneratedAt = manifest.generatedAt?.trim() ? manifest.generatedAt : undefined;
+        setFeedGeneratedAt(nextGeneratedAt);
         localStorage.setItem(
           STORAGE_KEYS.feedMeta,
-          JSON.stringify({ generatedAt: manifest.generatedAt })
+          JSON.stringify({ generatedAt: nextGeneratedAt })
         );
         if (!silent) {
           showToast(`Synced ${manifest.releases.length} releases from feed`);
@@ -406,15 +805,13 @@ export default function App() {
     }
   };
 
-  const handleDownloadAuthorsManifest = () => {
+  const handleDownloadStateFile = () => {
     const payload = {
+      schemaVersion: 1,
+      app: 'Folio',
       updatedAt: new Date().toISOString(),
-      authors: followedAuthors
-        .filter((a) => a.isFollowing)
-        .map((a) => ({
-          name: a.name,
-          ...(a.openLibraryKey ? { openLibraryKey: a.openLibraryKey } : {}),
-        })),
+      books,
+      followedAuthors,
     };
     const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], {
       type: 'application/json',
@@ -422,10 +819,10 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'followed-authors.json';
+    a.download = 'folio-state.json';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Downloaded followed-authors.json');
+    showToast('Downloaded folio-state.json');
   };
 
   const handleExportBackup = () => {
@@ -473,7 +870,13 @@ export default function App() {
     setFollowedAuthors(INITIAL_FOLLOWED_AUTHORS);
     setGithubConfig(DEFAULT_GITHUB_SYNC);
     void syncFeed(undefined, true);
-    showToast('Reset to starter library');
+    showToast('Cleared library data');
+  };
+
+  const openAddBookModal = (initialQuery = '') => {
+    setEditingBook(undefined);
+    setBookModalInitialQuery(initialQuery);
+    setShowBookModal(true);
   };
 
   const navItems: Array<{ id: ActiveTab; label: string; icon: typeof Calendar }> = [
@@ -546,6 +949,7 @@ export default function App() {
             isCheckingLive={isCheckingLive}
             liveCheckMessage={liveCheckMessage}
             onCheckLive={handleCheckLive}
+            onOpenAddBook={() => openAddBookModal('')}
             onAddReleaseToLibrary={handleAddReleaseToLibrary}
             onNavigateTab={setActiveTab}
           />
@@ -554,12 +958,10 @@ export default function App() {
         {activeTab === 'library' && (
           <LibraryView
             books={books}
-            onAddBook={() => {
-              setEditingBook(undefined);
-              setShowBookModal(true);
-            }}
+            onAddBook={(initialQuery) => openAddBookModal(initialQuery || '')}
             onEditBook={(book) => {
               setEditingBook(book);
+              setBookModalInitialQuery('');
               setShowBookModal(true);
             }}
             onDeleteBook={handleDeleteBook}
@@ -582,21 +984,29 @@ export default function App() {
               followAuthorsByName([name]);
               showToast(`Following ${name}`);
             }}
-            onDownloadAuthorsManifest={handleDownloadAuthorsManifest}
+            onDownloadStateFile={handleDownloadStateFile}
           />
         )}
 
         {activeTab === 'automation' && (
           <AutomationView
+            books={books}
             followedAuthors={followedAuthors}
             githubConfig={githubConfig}
+            githubToken={githubToken}
+            backupStatus={backupStatus}
+            backupError={backupError}
+            isRestoringFromGitHub={isRestoringFromGitHub}
             feedGeneratedAt={feedGeneratedAt}
             feedReleaseCount={releases.length}
             isSyncingFeed={isSyncingFeed}
             syncError={syncError}
-            onUpdateGithubConfig={setGithubConfig}
+            onSaveBackupSettings={handleSaveGitHubBackupSettings}
+            onClearToken={handleClearGitHubToken}
+            onBackupNow={() => void runGitHubBackup({ manual: true })}
+            onRestoreFromGitHub={(cfg, tok) => void handleRestoreFromGitHub(cfg, tok)}
             onSyncFeed={(url) => void syncFeed(url, false)}
-            onDownloadAuthorsManifest={handleDownloadAuthorsManifest}
+            onDownloadStateFile={handleDownloadStateFile}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
             onResetLibrary={handleResetLibrary}
@@ -642,9 +1052,12 @@ export default function App() {
       {showBookModal && (
         <AddEditBookModal
           initialBook={editingBook}
+          initialQuery={bookModalInitialQuery}
+          existingBooks={books}
           onClose={() => {
             setShowBookModal(false);
             setEditingBook(undefined);
+            setBookModalInitialQuery('');
           }}
           onSave={handleSaveBook}
         />
