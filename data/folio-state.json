@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:37:37.697Z",
+  "updatedAt": "2026-12-16T11:37:45.700Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17682,7 +17682,7 @@
     {
       "id": "elie-wiesel",
       "name": "Elie Wiesel",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -17958,7 +17958,7 @@
     {
       "id": "elin-hilderbrand",
       "name": "Elin Hilderbrand",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18054,7 +18054,7 @@
     {
       "id": "diane-chamberlain",
       "name": "Diane Chamberlain",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18384,7 +18384,7 @@
     {
       "id": "doreen-cronin",
       "name": "Doreen Cronin",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18954,7 +18954,7 @@
     {
       "id": "edith-pattou",
       "name": "Edith Pattou",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
