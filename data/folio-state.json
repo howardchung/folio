@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:34:53.827Z",
+  "updatedAt": "2026-12-16T11:34:57.822Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18900,7 +18900,7 @@
     {
       "id": "linda-holeman",
       "name": "Linda Holeman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
