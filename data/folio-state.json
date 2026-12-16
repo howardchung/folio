@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:26.916Z",
+  "updatedAt": "2026-12-16T11:48:31.103Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17628,7 +17628,7 @@
     {
       "id": "hannah-brown",
       "name": "Hannah Brown",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -17940,13 +17940,13 @@
     {
       "id": "frank-herbert",
       "name": "Frank Herbert",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
       "id": "j-r-r-tolkien",
       "name": "J.R.R. Tolkien",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
