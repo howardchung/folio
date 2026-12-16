@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:59.266Z",
+  "updatedAt": "2026-12-16T11:36:06.313Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18186,7 +18186,7 @@
     {
       "id": "e-b-white",
       "name": "E.B. White",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18882,7 +18882,7 @@
     {
       "id": "doug-cooney",
       "name": "Doug Cooney",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
