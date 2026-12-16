@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:19.212Z",
+  "updatedAt": "2026-12-16T11:47:24.617Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18402,7 +18402,7 @@
     {
       "id": "nicholas-sparks",
       "name": "Nicholas Sparks",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18498,7 +18498,7 @@
     {
       "id": "nic-stone",
       "name": "Nic Stone",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18684,7 +18684,7 @@
     {
       "id": "nicola-yoon",
       "name": "Nicola Yoon",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
