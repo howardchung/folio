@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:34:57.822Z",
+  "updatedAt": "2026-12-16T11:35:02.348Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18540,7 +18540,7 @@
     {
       "id": "lisa-yee",
       "name": "Lisa Yee",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18672,7 +18672,7 @@
     {
       "id": "marie-rutkoski",
       "name": "Marie Rutkoski",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18828,7 +18828,7 @@
     {
       "id": "lois-lowry",
       "name": "Lois Lowry",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
