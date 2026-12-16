@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:14.511Z",
+  "updatedAt": "2026-12-16T11:48:18.607Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17934,7 +17934,7 @@
     {
       "id": "ursula-k-le-guin",
       "name": "Ursula K. Le Guin",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18336,7 +18336,7 @@
     {
       "id": "umberto-eco",
       "name": "Umberto Eco",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18660,7 +18660,7 @@
     {
       "id": "william-golding",
       "name": "William Golding",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18948,7 +18948,7 @@
     {
       "id": "william-goldman",
       "name": "William Goldman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
