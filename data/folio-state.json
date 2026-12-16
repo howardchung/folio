@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:46:53.843Z",
+  "updatedAt": "2026-12-16T11:46:57.703Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18468,7 +18468,7 @@
     {
       "id": "malcolm-gladwell",
       "name": "Malcolm Gladwell",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18774,7 +18774,7 @@
     {
       "id": "malcolm-bosse",
       "name": "Malcolm Bosse",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18786,7 +18786,7 @@
     {
       "id": "margaret-peterson-haddix",
       "name": "Margaret Peterson Haddix",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
