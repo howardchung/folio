@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:37:52.072Z",
+  "updatedAt": "2026-12-16T11:37:57.467Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17976,7 +17976,7 @@
     {
       "id": "fred-adams",
       "name": "Fred Adams",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18246,7 +18246,7 @@
     {
       "id": "gabriel-garcia-marquez",
       "name": "Gabriel García Márquez",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18330,7 +18330,7 @@
     {
       "id": "f-scott-fitzgerald",
       "name": "F. Scott Fitzgerald",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18972,7 +18972,7 @@
     {
       "id": "erin-morgenstern",
       "name": "Erin Morgenstern",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
