@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:36:47.587Z",
+  "updatedAt": "2026-12-16T11:36:52.109Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17868,7 +17868,7 @@
     {
       "id": "ali-wong",
       "name": "Ali Wong",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18216,7 +18216,7 @@
     {
       "id": "amanda-bouchet",
       "name": "Amanda Bouchet",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
