@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:37:29.275Z",
+  "updatedAt": "2026-12-16T11:37:33.369Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18210,7 +18210,7 @@
     {
       "id": "cormac-mccarthy",
       "name": "Cormac McCarthy",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18360,7 +18360,7 @@
     {
       "id": "christopher-paul-curtis",
       "name": "Christopher Paul Curtis",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18630,7 +18630,7 @@
     {
       "id": "claudia-gray",
       "name": "Claudia Gray",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18756,7 +18756,7 @@
     {
       "id": "claire-north",
       "name": "Claire North",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
