@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:46:41.360Z",
+  "updatedAt": "2026-12-16T11:46:45.726Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18456,7 +18456,7 @@
     {
       "id": "laurie-halse-anderson",
       "name": "Laurie Halse Anderson",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18840,7 +18840,7 @@
     {
       "id": "linda-sue-park",
       "name": "Linda Sue Park",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
