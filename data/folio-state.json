@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:15.238Z",
+  "updatedAt": "2026-12-16T11:35:25.946Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18012,7 +18012,7 @@
     {
       "id": "ruth-stiles-gannett",
       "name": "Ruth Stiles Gannett",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
