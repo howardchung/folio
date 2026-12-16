@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:11.330Z",
+  "updatedAt": "2026-12-16T11:47:19.212Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18198,7 +18198,7 @@
     {
       "id": "neil-gaiman",
       "name": "Neil Gaiman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18852,7 +18852,7 @@
     {
       "id": "miranda-kenneally",
       "name": "Miranda Kenneally",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
