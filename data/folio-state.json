@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:55.001Z",
+  "updatedAt": "2026-12-16T11:35:59.266Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18834,7 +18834,7 @@
     {
       "id": "avi",
       "name": "Avi",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
