@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:33.437Z",
+  "updatedAt": "2026-12-16T11:47:37.433Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18222,7 +18222,7 @@
     {
       "id": "rebecca-stead",
       "name": "Rebecca Stead",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18720,7 +18720,7 @@
     {
       "id": "rebecca-skloot",
       "name": "Rebecca Skloot",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
