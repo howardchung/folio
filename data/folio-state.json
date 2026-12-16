@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:41.537Z",
+  "updatedAt": "2026-12-16T11:47:45.739Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17640,7 +17640,7 @@
     {
       "id": "richard-p-feynman",
       "name": "Richard P. Feynman",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -17982,7 +17982,7 @@
     {
       "id": "richard-adams",
       "name": "Richard Adams",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
