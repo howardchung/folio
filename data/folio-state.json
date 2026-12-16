@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:44.813Z",
+  "updatedAt": "2026-12-16T11:48:48.809Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17496,7 +17496,7 @@
     {
       "id": "virginia-evans",
       "name": "Virginia Evans",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
