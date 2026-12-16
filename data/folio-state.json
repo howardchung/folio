@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:40.113Z",
+  "updatedAt": "2026-12-16T11:48:44.813Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17406,7 +17406,7 @@
     {
       "id": "rachel-harrison",
       "name": "Rachel Harrison",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
