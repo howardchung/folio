@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:57.926Z",
+  "updatedAt": "2026-12-16T11:48:02.227Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17652,7 +17652,7 @@
     {
       "id": "shelby-van-pelt",
       "name": "Shelby Van Pelt",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18312,7 +18312,7 @@
     {
       "id": "stephanie-garber",
       "name": "Stephanie Garber",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
