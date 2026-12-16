@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:58.978Z",
+  "updatedAt": "2026-12-16T11:39:03.027Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17880,7 +17880,7 @@
     {
       "id": "katherine-center",
       "name": "Katherine Center",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18348,7 +18348,7 @@
     {
       "id": "katherine-paterson",
       "name": "Katherine Paterson",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
