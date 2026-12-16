@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:39:28.291Z",
+  "updatedAt": "2026-12-16T11:39:32.362Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17922,7 +17922,7 @@
     {
       "id": "kin-platt",
       "name": "Kin Platt",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
