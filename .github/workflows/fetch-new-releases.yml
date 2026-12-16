@@ -2,9 +2,14 @@ name: Fetch New Author Releases
 
 on:
   schedule:
-    # Run weekly on Mondays at 06:00 UTC
-    - cron: '0 6 * * 1'
+    # Run daily at 06:00 UTC (each run checks a staggered slice of followed authors)
+    - cron: '0 6 * * *'
   workflow_dispatch:
+    inputs:
+      batch_size:
+        description: 'Optional override for how many authors to check in this run'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -25,9 +30,12 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch latest and upcoming books for followed authors
+      - name: Fetch latest and upcoming books for next staggered batch of authors
         env:
           GOOGLE_BOOKS_API_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
+          REFRESH_CYCLE_DAYS: '7'
+          MAX_AUTHORS_PER_RUN: '50'
+          BATCH_SIZE: ${{ inputs.batch_size }}
         run: node scripts/fetch-new-releases.mjs
 
       - name: Commit updated release feed

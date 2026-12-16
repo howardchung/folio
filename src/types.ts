@@ -66,6 +66,8 @@ export interface ReleaseFeedManifest {
   generatedAt: string;
   workflow?: string;
   authorsChecked: number;
+  totalFollowedAuthors?: number;
+  authorLastChecked?: Record<string, string>;
   releases: ReleaseBook[];
 }
 

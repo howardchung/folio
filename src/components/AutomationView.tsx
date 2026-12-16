@@ -4,11 +4,9 @@ import {
   CloudUpload,
   Copy,
   Download,
-  ExternalLink,
   Eye,
   EyeOff,
   Loader2,
-  Play,
   RotateCcw,
   Trash2,
   Upload,
@@ -27,8 +25,6 @@ interface AutomationViewProps {
   isRestoringFromGitHub: boolean;
   feedGeneratedAt?: string;
   feedReleaseCount: number;
-  isTriggeringWorkflow: boolean;
-  workflowStatusMessage: { type: 'ok' | 'error'; text: string; actionsUrl?: string } | null;
   onSaveBackupSettings: (
     config: GitHubSyncConfig,
     token: string,
@@ -37,7 +33,6 @@ interface AutomationViewProps {
   onClearToken: () => void;
   onBackupNow: () => void;
   onRestoreFromGitHub: (config: GitHubSyncConfig, token: string) => void;
-  onTriggerReleasesWorkflow: (config: GitHubSyncConfig, token: string) => void;
   onDownloadStateFile: () => void;
   onExportBackup: () => void;
   onImportBackup: (file: File) => void;
@@ -48,9 +43,14 @@ const WORKFLOW_SNIPPET = `name: Fetch New Author Releases
 
 on:
   schedule:
-    # Run weekly on Mondays at 06:00 UTC
-    - cron: '0 6 * * 1'
+    # Run daily at 06:00 UTC (staggered batch per run)
+    - cron: '0 6 * * *'
   workflow_dispatch:
+    inputs:
+      batch_size:
+        description: 'Optional override for authors to check'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -67,9 +67,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Fetch latest and upcoming books
+      - name: Fetch next staggered batch of authors
         env:
           GOOGLE_BOOKS_API_KEY: \${{ secrets.GOOGLE_BOOKS_API_KEY }}
+          REFRESH_CYCLE_DAYS: '7'
+          MAX_AUTHORS_PER_RUN: '50'
+          BATCH_SIZE: \${{ inputs.batch_size }}
         run: node scripts/fetch-new-releases.mjs
       - name: Commit updated release feed
         run: |
@@ -106,13 +109,10 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
   isRestoringFromGitHub,
   feedGeneratedAt,
   feedReleaseCount,
-  isTriggeringWorkflow,
-  workflowStatusMessage,
   onSaveBackupSettings,
   onClearToken,
   onBackupNow,
   onRestoreFromGitHub,
-  onTriggerReleasesWorkflow,
   onDownloadStateFile,
   onExportBackup,
   onImportBackup,
@@ -275,7 +275,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
           GitHub Sync &amp; Automation
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#4B5565] leading-relaxed">
-          Connect a GitHub repository and Personal Access Token to automatically commit your library state on every UI change and keep your weekly GitHub Actions release fetcher in sync.
+          Connect a GitHub repository and Personal Access Token to automatically commit your library state on every UI change and run your staggered daily GitHub Actions release fetcher.
         </p>
       </section>
 
@@ -396,7 +396,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
                     </div>
                   </div>
                   <p className="mt-1 text-[11px] text-[#6B7280]">
-                    Use a fine-grained PAT with <span className="font-mono text-[#11161F]">Contents</span> &amp; <span className="font-mono text-[#11161F]">Actions: Read and write</span>, or pass it via <span className="font-mono text-[#11161F]">?token=...</span>. Saved only in this browser and never committed.
+                    Use a fine-grained PAT with <span className="font-mono text-[#11161F]">Contents: Read and write</span>, or pass it via <span className="font-mono text-[#11161F]">?token=...</span>. Saved only in this browser and never committed.
                   </p>
                 </div>
 
@@ -501,58 +501,17 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
               </p>
             )}
 
-            {/* Release Refresh Workflow Strip */}
-            <div className="pt-4 border-t border-[#EEF1F5] flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-[#6B7280] font-mono tabular-nums">
-                Release feed: {feedReleaseCount} titles loaded
-                {feedGeneratedAt
-                  ? ` · Updated ${new Date(feedGeneratedAt).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}`
-                  : ''}
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  onTriggerReleasesWorkflow(buildDraftConfig(autoBackupEnabled), tokenInput.trim())
-                }
-                disabled={!hasRepoAndToken || isTriggeringWorkflow}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-lg border border-[#D4DCE8] bg-white text-xs font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-40 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {isTriggeringWorkflow ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4E89]" />
-                ) : (
-                  <Play className="w-3.5 h-3.5 text-[#1D4E89]" />
-                )}
-                {isTriggeringWorkflow ? 'Triggering Workflow...' : 'Run Release Refresh'}
-              </button>
+            {/* Release Feed Summary Strip */}
+            <div className="pt-4 border-t border-[#EEF1F5] text-xs text-[#6B7280] font-mono tabular-nums">
+              Release feed: {feedReleaseCount} titles loaded
+              {feedGeneratedAt
+                ? ` · Updated ${new Date(feedGeneratedAt).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}`
+                : ''}
             </div>
-
-            {workflowStatusMessage && (
-              <div
-                role={workflowStatusMessage.type === 'error' ? 'alert' : 'status'}
-                className={`text-xs rounded-lg px-3.5 py-2.5 border flex flex-wrap items-center justify-between gap-2 ${
-                  workflowStatusMessage.type === 'ok'
-                    ? 'text-[#15803D] bg-emerald-50/70 border-emerald-200'
-                    : 'text-red-700 bg-red-50 border-red-200'
-                }`}
-              >
-                <span>{workflowStatusMessage.text}</span>
-                {workflowStatusMessage.actionsUrl && (
-                  <a
-                    href={workflowStatusMessage.actionsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium underline hover:no-underline whitespace-nowrap"
-                  >
-                    View Actions
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
-            )}
           </section>
 
           {/* App State Snapshot Export */}

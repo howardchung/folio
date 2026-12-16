@@ -4,8 +4,6 @@ import {
   BookmarkPlus,
   Calendar,
   ExternalLink,
-  Loader2,
-  Play,
   Search,
 } from 'lucide-react';
 import { Book, ReleaseBook } from '../types';
@@ -19,9 +17,6 @@ interface ReleasesViewProps {
   followedAuthorIds: Set<string>;
   followedAuthorCount: number;
   feedGeneratedAt?: string;
-  canTriggerWorkflow: boolean;
-  isTriggeringWorkflow: boolean;
-  onTriggerReleasesWorkflow: () => void;
   onOpenAddBook: () => void;
   onAddReleaseToLibrary: (release: ReleaseBook) => void;
   onNavigateTab: (tab: 'library' | 'authors' | 'automation') => void;
@@ -33,9 +28,6 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
   followedAuthorIds,
   followedAuthorCount,
   feedGeneratedAt,
-  canTriggerWorkflow,
-  isTriggeringWorkflow,
-  onTriggerReleasesWorkflow,
   onOpenAddBook,
   onAddReleaseToLibrary,
   onNavigateTab,
@@ -132,24 +124,6 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
             >
               <Search className="w-4 h-4" />
               <span>Search &amp; Add Book</span>
-            </button>
-            <button
-              type="button"
-              onClick={onTriggerReleasesWorkflow}
-              disabled={!canTriggerWorkflow || isTriggeringWorkflow}
-              title={
-                canTriggerWorkflow
-                  ? 'Trigger GitHub Actions workflow to refresh releases'
-                  : 'Connect a GitHub token in Sync to trigger the workflow'
-              }
-              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-lg border border-[#D4DCE8] bg-white text-sm font-medium text-[#11161F] hover:bg-[#F0F3F8] disabled:opacity-45 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              {isTriggeringWorkflow ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#1D4E89]" />
-              ) : (
-                <Play className="w-4 h-4 text-[#1D4E89]" />
-              )}
-              <span>{isTriggeringWorkflow ? 'Triggering...' : 'Refresh Releases'}</span>
             </button>
           </div>
         </div>

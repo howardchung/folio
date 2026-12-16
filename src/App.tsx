@@ -22,11 +22,7 @@ import {
   normalizeAuthorId,
 } from './data/initialData';
 import { fetchGitHubActionsFeed } from './utils/bookApi';
-import {
-  pullAppStateFromGitHub,
-  pushAppStateToGitHub,
-  triggerReleasesWorkflow,
-} from './utils/githubBackup';
+import { pullAppStateFromGitHub, pushAppStateToGitHub } from './utils/githubBackup';
 import { ReleasesView } from './components/ReleasesView';
 import { LibraryView } from './components/LibraryView';
 import { AuthorsView } from './components/AuthorsView';
@@ -252,12 +248,6 @@ export default function App() {
   const [bookModalInitialQuery, setBookModalInitialQuery] = useState<string>('');
   const [showBookModal, setShowBookModal] = useState(false);
 
-  const [isTriggeringWorkflow, setIsTriggeringWorkflow] = useState(false);
-  const [workflowStatusMessage, setWorkflowStatusMessage] = useState<{
-    type: 'ok' | 'error';
-    text: string;
-    actionsUrl?: string;
-  } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const hasMountedRef = useRef(false);
@@ -535,46 +525,6 @@ export default function App() {
       }
     },
     [mergeReleases]
-  );
-
-  // Trigger GitHub Actions workflow (`fetch-new-releases.yml`) via workflow_dispatch
-  const handleTriggerReleasesWorkflow = useCallback(
-    async (overrideConfig?: GitHubSyncConfig, overrideToken?: string) => {
-      const cfg = overrideConfig || latestDataRef.current.githubConfig;
-      const token =
-        overrideToken !== undefined ? overrideToken : latestDataRef.current.githubToken;
-
-      if (!token.trim()) {
-        const msg = 'Add a GitHub Personal Access Token in Sync to run the release workflow.';
-        setWorkflowStatusMessage({ type: 'error', text: msg });
-        showToast(msg);
-        return;
-      }
-
-      setIsTriggeringWorkflow(true);
-      setWorkflowStatusMessage(null);
-      try {
-        const { actionsUrl } = await triggerReleasesWorkflow({
-          owner: cfg.repoOwner,
-          repo: cfg.repoName,
-          branch: cfg.branch || 'main',
-          token,
-        });
-        setWorkflowStatusMessage({
-          type: 'ok',
-          text: `Triggered release refresh workflow on ${cfg.repoOwner}/${cfg.repoName} (${cfg.branch || 'main'}).`,
-          actionsUrl,
-        });
-        showToast('GitHub release refresh workflow triggered');
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Unable to trigger GitHub workflow.';
-        setWorkflowStatusMessage({ type: 'error', text: msg });
-        showToast(msg);
-      } finally {
-        setIsTriggeringWorkflow(false);
-      }
-    },
-    [showToast]
   );
 
   // Initial load of the GitHub Actions release feed
@@ -956,13 +906,6 @@ export default function App() {
             followedAuthorIds={followedAuthorIds}
             followedAuthorCount={followedAuthorIds.size}
             feedGeneratedAt={feedGeneratedAt}
-            canTriggerWorkflow={Boolean(
-              githubConfig.repoOwner.trim() &&
-                githubConfig.repoName.trim() &&
-                githubToken.trim()
-            )}
-            isTriggeringWorkflow={isTriggeringWorkflow}
-            onTriggerReleasesWorkflow={() => void handleTriggerReleasesWorkflow()}
             onOpenAddBook={() => openAddBookModal('')}
             onAddReleaseToLibrary={handleAddReleaseToLibrary}
             onNavigateTab={setActiveTab}
@@ -1013,15 +956,10 @@ export default function App() {
             isRestoringFromGitHub={isRestoringFromGitHub}
             feedGeneratedAt={feedGeneratedAt}
             feedReleaseCount={releases.length}
-            isTriggeringWorkflow={isTriggeringWorkflow}
-            workflowStatusMessage={workflowStatusMessage}
             onSaveBackupSettings={handleSaveGitHubBackupSettings}
             onClearToken={handleClearGitHubToken}
             onBackupNow={() => void runGitHubBackup({ manual: true })}
             onRestoreFromGitHub={(cfg, tok) => void handleRestoreFromGitHub(cfg, tok)}
-            onTriggerReleasesWorkflow={(cfg, tok) =>
-              void handleTriggerReleasesWorkflow(cfg, tok)
-            }
             onDownloadStateFile={handleDownloadStateFile}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}

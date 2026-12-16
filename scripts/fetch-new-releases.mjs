@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Automated author release fetcher executed by GitHub Actions
+ * Automated staggered author release fetcher executed by GitHub Actions
  * (.github/workflows/fetch-new-releases.yml).
  *
- * Reads:  data/folio-state.json (uses followedAuthors where isFollowing !== false)
- * Writes: public/data/releases.json
+ * Reads:  data/folio-state.json (followedAuthors where isFollowing !== false)
+ *         public/data/releases.json (existing feed + per-author last-checked timestamps)
+ * Writes: public/data/releases.json (merged incremental release feed)
  *
- * Queries Google Books API (with optional GOOGLE_BOOKS_API_KEY) and
- * Open Library Search API to discover upcoming and recent books by
- * every followed author, normalizes release dates, deduplicates editions,
- * and outputs a clean JSON manifest consumed by the Folio PWA.
+ * Each daily run checks a staggered slice of followed authors—prioritizing
+ * never-checked authors first, then the oldest-checked authors—so large
+ * libraries rotate cleanly without hitting API rate limits or job timeouts.
  */
 
 import fs from 'node:fs/promises';
@@ -21,8 +21,29 @@ const API_KEY = process.env.GOOGLE_BOOKS_API_KEY || '';
 const CURRENT_YEAR = new Date().getUTCFullYear();
 const MIN_YEAR = CURRENT_YEAR - 1;
 
+const REFRESH_CYCLE_DAYS = Math.max(
+  1,
+  Number.parseInt(process.env.REFRESH_CYCLE_DAYS || '7', 10) || 7
+);
+const MAX_AUTHORS_PER_RUN = Math.max(
+  1,
+  Number.parseInt(process.env.MAX_AUTHORS_PER_RUN || '50', 10) || 50
+);
+const EXPLICIT_BATCH_SIZE = Number.parseInt(process.env.BATCH_SIZE || '', 10);
+
+let googleBooksRateLimited = false;
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function normalizeAuthorId(name) {
+  return String(name || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 function normalizeDate(raw) {
@@ -45,16 +66,20 @@ function normalizeDate(raw) {
 }
 
 function normalizeTitleKey(author, title) {
-  const cleanTitle = title
+  const cleanTitle = String(title || '')
     .toLowerCase()
     .replace(/\([^)]*\)/g, '')
     .replace(/:.*$/, '')
     .replace(/[^a-z0-9]+/g, '');
-  const cleanAuthor = author.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const cleanAuthor = normalizeAuthorId(author);
   return `${cleanAuthor}::${cleanTitle}`;
 }
 
 async function fetchFromGoogleBooks(authorName) {
+  if (googleBooksRateLimited) {
+    return { ok: false, items: [] };
+  }
+
   const params = new URLSearchParams({
     q: `inauthor:"${authorName}"`,
     orderBy: 'newest',
@@ -67,9 +92,14 @@ async function fetchFromGoogleBooks(authorName) {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'FolioReleaseTracker/1.0 (GitHub Actions)' },
   });
+  if (res.status === 429) {
+    googleBooksRateLimited = true;
+    console.warn('Google Books rate limit (429) reached; continuing remaining authors with Open Library only.');
+    return { ok: false, items: [] };
+  }
   if (!res.ok) {
     console.warn(`Google Books returned ${res.status} for ${authorName}`);
-    return [];
+    return { ok: false, items: [] };
   }
 
   const data = await res.json();
@@ -113,7 +143,7 @@ async function fetchFromGoogleBooks(authorName) {
     });
   }
 
-  return items;
+  return { ok: true, items };
 }
 
 async function fetchFromOpenLibrary(authorName) {
@@ -126,7 +156,7 @@ async function fetchFromOpenLibrary(authorName) {
   });
   if (!res.ok) {
     console.warn(`Open Library returned ${res.status} for ${authorName}`);
-    return [];
+    return { ok: false, items: [] };
   }
 
   const data = await res.json();
@@ -177,52 +207,150 @@ async function fetchFromOpenLibrary(authorName) {
     });
   }
 
-  return items;
+  return { ok: true, items };
+}
+
+function mergeReleaseEntry(map, book) {
+  const key = normalizeTitleKey(book.author, book.title);
+  const existing = map.get(key);
+  if (!existing) {
+    map.set(key, book);
+    return;
+  }
+
+  const rank = { day: 3, month: 2, year: 1 };
+  const existingRank = rank[existing.releaseDatePrecision] || 0;
+  const incomingRank = rank[book.releaseDatePrecision] || 0;
+  if (incomingRank > existingRank || (!existing.description && book.description)) {
+    map.set(key, {
+      ...existing,
+      ...book,
+      coverUrl: book.coverUrl || existing.coverUrl,
+      description: book.description || existing.description,
+    });
+  }
+}
+
+async function loadExistingManifest() {
+  try {
+    const raw = await fs.readFile(OUTPUT_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return {
+      releases: Array.isArray(parsed.releases) ? parsed.releases : [],
+      authorLastChecked:
+        parsed.authorLastChecked && typeof parsed.authorLastChecked === 'object'
+          ? parsed.authorLastChecked
+          : {},
+    };
+  } catch {
+    return { releases: [], authorLastChecked: {} };
+  }
 }
 
 async function main() {
   const rawState = await fs.readFile(STATE_PATH, 'utf8');
   const parsed = JSON.parse(rawState);
   const rawAuthors = Array.isArray(parsed.followedAuthors) ? parsed.followedAuthors : [];
-  const authors = rawAuthors.filter((entry) => {
-    if (typeof entry === 'string') return entry.trim().length > 0;
-    return entry && typeof entry.name === 'string' && entry.name.trim().length > 0 && entry.isFollowing !== false;
-  });
 
-  const deduped = new Map();
-
-  for (const entry of authors) {
-    const name = typeof entry === 'string' ? entry : entry.name;
-    if (!name) continue;
-
-    console.log(`Checking releases for: ${name}`);
-    const [gbBooks, olBooks] = await Promise.all([
-      fetchFromGoogleBooks(name).catch(() => []),
-      fetchFromOpenLibrary(name).catch(() => []),
-    ]);
-
-    for (const book of [...gbBooks, ...olBooks]) {
-      const key = normalizeTitleKey(book.author, book.title);
-      const existing = deduped.get(key);
-      if (!existing) {
-        deduped.set(key, book);
-      } else {
-        // Prefer entries with more precise release dates and richer metadata
-        const rank = { day: 3, month: 2, year: 1 };
-        const existingRank = rank[existing.releaseDatePrecision] || 0;
-        const incomingRank = rank[book.releaseDatePrecision] || 0;
-        if (incomingRank > existingRank || (!existing.description && book.description)) {
-          deduped.set(key, {
-            ...existing,
-            ...book,
-            coverUrl: book.coverUrl || existing.coverUrl,
-            description: book.description || existing.description,
-          });
-        }
+  // Deduplicate active followed authors by normalized ID
+  const activeAuthorsMap = new Map();
+  for (const entry of rawAuthors) {
+    if (typeof entry === 'string') {
+      const name = entry.trim();
+      const id = normalizeAuthorId(name);
+      if (id && !activeAuthorsMap.has(id)) {
+        activeAuthorsMap.set(id, { id, name });
+      }
+      continue;
+    }
+    if (
+      entry &&
+      typeof entry.name === 'string' &&
+      entry.name.trim().length > 0 &&
+      entry.isFollowing !== false
+    ) {
+      const name = entry.name.trim();
+      const id = normalizeAuthorId(entry.id || name);
+      if (id && !activeAuthorsMap.has(id)) {
+        activeAuthorsMap.set(id, { id, name });
       }
     }
+  }
 
-    await sleep(350);
+  const activeAuthors = Array.from(activeAuthorsMap.values());
+  const activeAuthorIds = new Set(activeAuthors.map((a) => a.id));
+
+  const existing = await loadExistingManifest();
+
+  // Prune last-checked timestamps for authors no longer followed
+  const nextAuthorLastChecked = {};
+  for (const [id, ts] of Object.entries(existing.authorLastChecked)) {
+    if (activeAuthorIds.has(id) && typeof ts === 'string') {
+      nextAuthorLastChecked[id] = ts;
+    }
+  }
+
+  // Pick the next staggered batch: never-checked first, then least-recently checked
+  const sortedAuthors = [...activeAuthors].sort((a, b) => {
+    const tsA = nextAuthorLastChecked[a.id] || '';
+    const tsB = nextAuthorLastChecked[b.id] || '';
+    if (tsA !== tsB) return tsA.localeCompare(tsB);
+    return a.id.localeCompare(b.id);
+  });
+
+  const autoBatchSize =
+    activeAuthors.length === 0
+      ? 0
+      : Math.min(
+          MAX_AUTHORS_PER_RUN,
+          Math.max(1, Math.ceil(activeAuthors.length / REFRESH_CYCLE_DAYS))
+        );
+  const batchSize =
+    Number.isFinite(EXPLICIT_BATCH_SIZE) && EXPLICIT_BATCH_SIZE > 0
+      ? Math.min(activeAuthors.length, EXPLICIT_BATCH_SIZE)
+      : Math.min(activeAuthors.length, autoBatchSize);
+
+  const batch = sortedAuthors.slice(0, batchSize);
+  console.log(
+    `Selected staggered batch of ${batch.length} / ${activeAuthors.length} followed authors (cycle=${REFRESH_CYCLE_DAYS}d, cap=${MAX_AUTHORS_PER_RUN}).`
+  );
+
+  // Track which checked authors fetched cleanly so we only replace their prior releases on success
+  const successfullyCheckedIds = new Set();
+  const freshlyFetched = [];
+
+  for (const author of batch) {
+    console.log(`Checking releases for: ${author.name}`);
+    const [gbRes, olRes] = await Promise.all([
+      fetchFromGoogleBooks(author.name).catch(() => ({ ok: false, items: [] })),
+      fetchFromOpenLibrary(author.name).catch(() => ({ ok: false, items: [] })),
+    ]);
+
+    if (gbRes.ok || olRes.ok) {
+      successfullyCheckedIds.add(author.id);
+      freshlyFetched.push(...gbRes.items, ...olRes.items);
+      nextAuthorLastChecked[author.id] = new Date().toISOString();
+    }
+
+    await sleep(450);
+  }
+
+  // Merge: keep valid existing releases for active authors NOT replaced in this run,
+  // drop releases from unfollowed authors or older than MIN_YEAR, then add fresh batch results.
+  const deduped = new Map();
+
+  for (const rel of existing.releases) {
+    if (!rel?.author || !rel?.title || !rel?.releaseDate) continue;
+    const relAuthorId = normalizeAuthorId(rel.author);
+    if (!activeAuthorIds.has(relAuthorId)) continue;
+    if (successfullyCheckedIds.has(relAuthorId)) continue;
+    const year = Number.parseInt(String(rel.releaseDate).slice(0, 4), 10);
+    if (!Number.isNaN(year) && year < MIN_YEAR) continue;
+    mergeReleaseEntry(deduped, rel);
+  }
+
+  for (const book of freshlyFetched) {
+    mergeReleaseEntry(deduped, book);
   }
 
   const releases = Array.from(deduped.values()).sort((a, b) =>
@@ -232,13 +360,17 @@ async function main() {
   const manifest = {
     generatedAt: new Date().toISOString(),
     workflow: '.github/workflows/fetch-new-releases.yml',
-    authorsChecked: authors.length,
+    authorsChecked: successfullyCheckedIds.size,
+    totalFollowedAuthors: activeAuthors.length,
+    authorLastChecked: nextAuthorLastChecked,
     releases,
   };
 
   await fs.mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
-  console.log(`Wrote ${releases.length} releases across ${authors.length} authors to ${OUTPUT_PATH}`);
+  console.log(
+    `Wrote ${releases.length} total releases (refreshed ${successfullyCheckedIds.size}/${activeAuthors.length} authors) to ${OUTPUT_PATH}`
+  );
 }
 
 main().catch((err) => {
