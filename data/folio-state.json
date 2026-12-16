@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:35:02.348Z",
+  "updatedAt": "2026-12-16T11:35:06.800Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18522,7 +18522,7 @@
     {
       "id": "n-k-jemisin",
       "name": "N.K. Jemisin",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18690,7 +18690,7 @@
     {
       "id": "nancy-farmer",
       "name": "Nancy Farmer",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
