@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:02.227Z",
+  "updatedAt": "2026-12-16T11:48:06.518Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17538,7 +17538,7 @@
     {
       "id": "steven-d-levitt",
       "name": "Steven D. Levitt",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -17712,7 +17712,7 @@
     {
       "id": "steven-rowley",
       "name": "Steven Rowley",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18042,7 +18042,7 @@
     {
       "id": "stephen-king",
       "name": "Stephen King",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
