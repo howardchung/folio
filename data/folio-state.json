@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:36:52.109Z",
+  "updatedAt": "2026-12-16T11:36:56.299Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17994,7 +17994,7 @@
     {
       "id": "angie-kim",
       "name": "Angie Kim",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18492,7 +18492,7 @@
     {
       "id": "angie-thomas",
       "name": "Angie Thomas",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
