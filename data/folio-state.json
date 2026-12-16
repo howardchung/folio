@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:10.616Z",
+  "updatedAt": "2026-12-16T11:48:14.511Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17760,7 +17760,7 @@
     {
       "id": "t-j-klune",
       "name": "T.J. Klune",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -17832,7 +17832,7 @@
     {
       "id": "terry-pratchett",
       "name": "Terry Pratchett",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -17874,7 +17874,7 @@
     {
       "id": "tara-westover",
       "name": "Tara Westover",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
