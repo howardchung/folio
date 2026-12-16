@@ -2,11 +2,8 @@ name: Fetch New Author Releases
 
 on:
   schedule:
-    # Run daily at 06:00 UTC
-    - cron: '0 6 * * *'
-  push:
-    paths:
-      - 'data/folio-state.json'
+    # Run weekly on Mondays at 06:00 UTC
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 permissions:

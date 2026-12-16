@@ -47,10 +47,8 @@ const WORKFLOW_SNIPPET = `name: Fetch New Author Releases
 
 on:
   schedule:
-    - cron: '0 6 * * *'
-  push:
-    paths:
-      - 'data/folio-state.json'
+    # Run weekly on Mondays at 06:00 UTC
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -271,7 +269,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
           GitHub Sync &amp; Automation
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#4B5565] leading-relaxed">
-          Connect a GitHub repository and Personal Access Token to automatically commit your library state on every UI change and keep your daily GitHub Actions release fetcher in sync.
+          Connect a GitHub repository and Personal Access Token to automatically commit your library state on every UI change and keep your weekly GitHub Actions release fetcher in sync.
         </p>
       </section>
 
