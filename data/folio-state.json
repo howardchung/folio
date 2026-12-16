@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:36:25.885Z",
+  "updatedAt": "2026-12-16T11:36:29.578Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18060,7 +18060,7 @@
     {
       "id": "mary-robinette-kowal",
       "name": "Mary Robinette Kowal",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18204,7 +18204,7 @@
     {
       "id": "ridley-pearson",
       "name": "Ridley Pearson",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
