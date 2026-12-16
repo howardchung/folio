@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:34:49.547Z",
+  "updatedAt": "2026-12-16T11:34:53.827Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18036,7 +18036,7 @@
     {
       "id": "josiah-bancroft",
       "name": "Josiah Bancroft",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
