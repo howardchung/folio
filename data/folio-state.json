@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:24.617Z",
+  "updatedAt": "2026-12-16T11:47:28.860Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -17748,7 +17748,7 @@
     {
       "id": "patrick-weekes",
       "name": "Patrick Weekes",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -17862,7 +17862,7 @@
     {
       "id": "paul-kalanithi",
       "name": "Paul Kalanithi",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
