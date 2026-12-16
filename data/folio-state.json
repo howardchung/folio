@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:47:53.926Z",
+  "updatedAt": "2026-12-16T11:47:57.926Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18114,7 +18114,7 @@
     {
       "id": "scott-o-dell",
       "name": "Scott O'Dell",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18588,7 +18588,7 @@
     {
       "id": "sarah-tolcser",
       "name": "Sarah Tolcser",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
