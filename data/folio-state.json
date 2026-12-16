@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:38:42.599Z",
+  "updatedAt": "2026-12-16T11:38:46.999Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18138,7 +18138,7 @@
     {
       "id": "john-steinbeck",
       "name": "John Steinbeck",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18636,7 +18636,7 @@
     {
       "id": "jessica-shattuck",
       "name": "Jessica Shattuck",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
