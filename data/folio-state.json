@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:20:57.412Z",
+  "updatedAt": "2026-12-16T11:21:03.518Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18750,7 +18750,7 @@
     {
       "id": "jessica-khoury",
       "name": "Jessica Khoury",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
