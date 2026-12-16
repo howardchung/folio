@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:13:16.313Z",
+  "updatedAt": "2026-12-16T11:20:57.412Z",
   "books": [
     {
       "id": "gr-234746583",
@@ -18150,7 +18150,7 @@
     {
       "id": "kenneth-oppel",
       "name": "Kenneth Oppel",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
@@ -18504,7 +18504,7 @@
     {
       "id": "peter-v-brett",
       "name": "Peter V. Brett",
-      "isFollowing": true,
+      "isFollowing": false,
       "followedAt": "2026-12-16"
     },
     {
