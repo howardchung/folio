@@ -1,7 +1,20 @@
 {
-  "generatedAt": "2026-12-16T11:50:11.595Z",
+  "generatedAt": "2026-12-17T11:59:57.503Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
-  "authorsChecked": 66,
+  "authorsChecked": 10,
+  "totalFollowedAuthors": 66,
+  "authorLastChecked": {
+    "amor-towles": "2026-12-17T11:59:50.931Z",
+    "andy-weir": "2026-12-17T11:59:51.503Z",
+    "anthony-doerr": "2026-12-17T11:59:52.052Z",
+    "audrey-niffenegger": "2026-12-17T11:59:52.712Z",
+    "ben-mezrich": "2026-12-17T11:59:54.125Z",
+    "bill-bryson": "2026-12-17T11:59:54.688Z",
+    "blake-crouch": "2026-12-17T11:59:55.337Z",
+    "brandon-mull": "2026-12-17T11:59:55.905Z",
+    "brandon-sanderson": "2026-12-17T11:59:56.482Z",
+    "celeste-ng": "2026-12-17T11:59:57.052Z"
+  },
   "releases": [
     {
       "id": "gha-ol-worksOL45968508W",
@@ -12,7 +25,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968508W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
       "id": "gha-ol-worksOL45968338W",
@@ -23,7 +36,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968338W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
       "id": "gha-ol-worksOL45968505W",
@@ -34,7 +47,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968505W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
       "id": "gha-ol-worksOL45968340W",
@@ -45,7 +58,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968340W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
       "id": "gha-ol-worksOL45968504W",
@@ -56,7 +69,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968504W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
       "id": "gha-ol-worksOL46122786W",
@@ -122,6 +135,21 @@
       "sourceUrl": "https://openlibrary.org/works/OL44849920W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:40.998Z"
+    },
+    {
+      "id": "gha-ol-worksOL21745884W",
+      "title": "Project Hail Mary",
+      "author": "Andy Weir",
+      "releaseDate": "2026-12-09",
+      "releaseDatePrecision": "day",
+      "publisher": "Yilin Press",
+      "format": "Print / Edition",
+      "pages": 496,
+      "isbn13": "9780593135211",
+      "coverUrl": "https://covers.openlibrary.org/b/id/11200092-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL21745884W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:51.503Z"
     },
     {
       "id": "gha-ol-worksOL45968266W",
@@ -369,7 +397,7 @@
       "isbn13": "9780593745878",
       "sourceUrl": "https://openlibrary.org/works/OL45394032W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
       "id": "gha-ol-worksOL46698995W",
@@ -413,7 +441,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15237276-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45746319W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
       "id": "gha-ol-worksOL45602926W",
@@ -687,21 +715,6 @@
       "fetchedAt": "2026-12-16T11:49:38.999Z"
     },
     {
-      "id": "gha-ol-worksOL45859691W",
-      "title": "Checkmate",
-      "author": "Ben Mezrich",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Macmillan Business",
-      "format": "Print / Edition",
-      "pages": 304,
-      "isbn13": "9781035070459",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15243374-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45859691W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:39.945Z"
-    },
-    {
       "id": "gha-ol-worksOL45031306W",
       "title": "La fuerza de pocos",
       "author": "James Islington",
@@ -885,19 +898,6 @@
       "fetchedAt": "2026-12-16T11:49:48.452Z"
     },
     {
-      "id": "gha-ol-worksOL45153906W",
-      "title": "The Fires of December",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Dragonsteel, LLC",
-      "format": "Print / Edition",
-      "isbn13": "9781938570636",
-      "sourceUrl": "https://openlibrary.org/works/OL45153906W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:48.894Z"
-    },
-    {
       "id": "gha-ol-worksOL46808758W",
       "title": "Una corte de amonia rota",
       "author": "Sarah J. Maas",
@@ -1038,20 +1038,6 @@
       "fetchedAt": "2026-12-16T11:49:56.474Z"
     },
     {
-      "id": "gha-ol-worksOL45151414W",
-      "title": "Dark Matter",
-      "author": "Blake Crouch",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Random House Publishing Group",
-      "format": "Print / Edition",
-      "pages": 384,
-      "isbn13": "9798217298976",
-      "sourceUrl": "https://openlibrary.org/works/OL45151414W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:02.320Z"
-    },
-    {
       "id": "gha-ol-worksOL45032313W",
       "title": "Weight of Angels",
       "author": "John Boyne",
@@ -1134,6 +1120,48 @@
       "fetchedAt": "2026-12-16T11:50:05.809Z"
     },
     {
+      "id": "gha-ol-worksOL45859691W",
+      "title": "Checkmate",
+      "author": "Ben Mezrich",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Macmillan Business",
+      "format": "Print / Edition",
+      "pages": 304,
+      "isbn13": "9781035070459",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15243374-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45859691W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:54.125Z"
+    },
+    {
+      "id": "gha-ol-worksOL45151414W",
+      "title": "Dark Matter",
+      "author": "Blake Crouch",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Random House Publishing Group",
+      "format": "Print / Edition",
+      "pages": 384,
+      "isbn13": "9798217298976",
+      "sourceUrl": "https://openlibrary.org/works/OL45151414W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:55.337Z"
+    },
+    {
+      "id": "gha-ol-worksOL45153906W",
+      "title": "The Fires of December",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Dragonsteel, LLC",
+      "format": "Print / Edition",
+      "isbn13": "9781938570636",
+      "sourceUrl": "https://openlibrary.org/works/OL45153906W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:56.482Z"
+    },
+    {
       "id": "gha-ol-worksOL37564113W",
       "title": "Empire of the Damned",
       "author": "Jay Kristoff",
@@ -1147,21 +1175,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL37564113W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:42.964Z"
-    },
-    {
-      "id": "gha-ol-worksOL21745884W",
-      "title": "Project Hail Mary",
-      "author": "Andy Weir",
-      "releaseDate": "2025-12-04",
-      "releaseDatePrecision": "day",
-      "publisher": "RHK",
-      "format": "Print / Edition",
-      "pages": 496,
-      "isbn13": "9781473582583",
-      "coverUrl": "https://covers.openlibrary.org/b/id/11200092-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL21745884W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:56.006Z"
     },
     {
       "id": "gha-ol-worksOL44429608W",
@@ -1453,34 +1466,6 @@
       "fetchedAt": "2026-12-16T11:50:06.753Z"
     },
     {
-      "id": "gha-ol-worksOL44580921W",
-      "title": "Short History of Nearly Everything",
-      "author": "Bill Bryson",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Diversified Publishing",
-      "format": "Print / Edition",
-      "pages": 880,
-      "isbn13": "9798217287925",
-      "sourceUrl": "https://openlibrary.org/works/OL44580921W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:37.434Z"
-    },
-    {
-      "id": "gha-ol-worksOL44553079W",
-      "title": "Short History of Nearly Everything 2. 0",
-      "author": "Bill Bryson",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Transworld Publishers Limited",
-      "format": "Print / Edition",
-      "pages": 656,
-      "isbn13": "9781529966817",
-      "sourceUrl": "https://openlibrary.org/works/OL44553079W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:37.435Z"
-    },
-    {
       "id": "gha-ol-worksOL42451423W",
       "title": "Farilane",
       "author": "Michael J. Sullivan",
@@ -1537,35 +1522,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL37627253W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:38.503Z"
-    },
-    {
-      "id": "gha-ol-worksOL42427358W",
-      "title": "The Gorgon's Fury",
-      "author": "Brandon Mull",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Deseret Book Company",
-      "format": "Print / Edition",
-      "pages": 256,
-      "isbn13": "9788383192703",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15139121-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL42427358W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:39.479Z"
-    },
-    {
-      "id": "gha-ol-worksOL34051449W",
-      "title": "Mistress and the Key",
-      "author": "Ben Mezrich",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Grand Central Publishing",
-      "format": "Print / Edition",
-      "pages": 304,
-      "isbn13": "9781538754689",
-      "sourceUrl": "https://openlibrary.org/works/OL34051449W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:39.945Z"
     },
     {
       "id": "gha-ol-worksOL42552905W",
@@ -2757,35 +2713,6 @@
       "fetchedAt": "2026-12-16T11:50:08.169Z"
     },
     {
-      "id": "gha-ol-worksOL42541167W",
-      "title": "Best American Short Stories 2025",
-      "author": "Celeste Ng",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "HarperCollins Publishers",
-      "format": "Print / Edition",
-      "pages": 320,
-      "isbn13": "9780063399815",
-      "sourceUrl": "https://openlibrary.org/works/OL42541167W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:08.639Z"
-    },
-    {
-      "id": "gha-ol-worksOL25454831W",
-      "title": "Fourteen Days",
-      "author": "Celeste Ng",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "HarperCollins Publishers",
-      "format": "Print / Edition",
-      "pages": 384,
-      "isbn13": "9781473597877",
-      "coverUrl": "https://covers.openlibrary.org/b/id/12521946-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL25454831W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:08.639Z"
-    },
-    {
       "id": "gha-ol-worksOL44560079W",
       "title": "Magician of Tiger Castle",
       "author": "Louis Sachar",
@@ -2842,7 +2769,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15274964-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL42410494W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:11.076Z"
+      "fetchedAt": "2026-12-17T11:59:50.931Z"
     },
     {
       "id": "gha-ol-worksOL37568445W",
@@ -2857,7 +2784,93 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/14602757-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL37568445W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:11.076Z"
+      "fetchedAt": "2026-12-17T11:59:50.931Z"
+    },
+    {
+      "id": "gha-ol-worksOL34051449W",
+      "title": "Mistress and the Key",
+      "author": "Ben Mezrich",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Grand Central Publishing",
+      "format": "Print / Edition",
+      "pages": 304,
+      "isbn13": "9781538754689",
+      "sourceUrl": "https://openlibrary.org/works/OL34051449W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:54.125Z"
+    },
+    {
+      "id": "gha-ol-worksOL44580921W",
+      "title": "Short History of Nearly Everything",
+      "author": "Bill Bryson",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Diversified Publishing",
+      "format": "Print / Edition",
+      "pages": 880,
+      "isbn13": "9798217287925",
+      "sourceUrl": "https://openlibrary.org/works/OL44580921W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:54.688Z"
+    },
+    {
+      "id": "gha-ol-worksOL44553079W",
+      "title": "Short History of Nearly Everything 2. 0",
+      "author": "Bill Bryson",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Transworld Publishers Limited",
+      "format": "Print / Edition",
+      "pages": 656,
+      "isbn13": "9781529966817",
+      "sourceUrl": "https://openlibrary.org/works/OL44553079W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:54.688Z"
+    },
+    {
+      "id": "gha-ol-worksOL42427358W",
+      "title": "The Gorgon's Fury",
+      "author": "Brandon Mull",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Deseret Book Company",
+      "format": "Print / Edition",
+      "pages": 256,
+      "isbn13": "9788383192703",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15139121-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42427358W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:55.905Z"
+    },
+    {
+      "id": "gha-ol-worksOL42541167W",
+      "title": "Best American Short Stories 2025",
+      "author": "Celeste Ng",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "HarperCollins Publishers",
+      "format": "Print / Edition",
+      "pages": 320,
+      "isbn13": "9780063399815",
+      "sourceUrl": "https://openlibrary.org/works/OL42541167W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:57.052Z"
+    },
+    {
+      "id": "gha-ol-worksOL25454831W",
+      "title": "Fourteen Days",
+      "author": "Celeste Ng",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "HarperCollins Publishers",
+      "format": "Print / Edition",
+      "pages": 384,
+      "isbn13": "9781473597877",
+      "coverUrl": "https://covers.openlibrary.org/b/id/12521946-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL25454831W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-17T11:59:57.052Z"
     }
   ]
 }
