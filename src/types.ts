@@ -17,6 +17,7 @@ export interface Book {
   shelves: string[];
   notes?: string;
   coverUrl?: string;
+  sourceUrl?: string;
   source: 'manual' | 'goodreads' | 'openlibrary' | 'release';
 }
 

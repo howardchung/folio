@@ -530,6 +530,18 @@ export const ReleasesView: React.FC<ReleasesViewProps> = ({
                             Add to Library
                           </button>
                         )}
+
+                        {release.sourceUrl && (
+                          <a
+                            href={release.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 min-h-[40px] px-2 text-xs text-[#6B7280] hover:text-[#11161F] transition-colors whitespace-nowrap"
+                          >
+                            Details
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
                       </div>
                     </article>
                   );

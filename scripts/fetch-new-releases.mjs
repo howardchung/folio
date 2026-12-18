@@ -70,6 +70,8 @@ function normalizeTitleKey(author, title) {
     .toLowerCase()
     .replace(/\([^)]*\)/g, '')
     .replace(/:.*$/, '')
+    .trim()
+    .replace(/^(?:the|an?)\s+/, '')
     .replace(/[^a-z0-9]+/g, '');
   const cleanAuthor = normalizeAuthorId(author);
   return `${cleanAuthor}::${cleanTitle}`;
@@ -85,6 +87,7 @@ async function fetchFromGoogleBooks(authorName) {
     orderBy: 'newest',
     maxResults: '10',
     printType: 'books',
+    langRestrict: 'en',
   });
   if (API_KEY) params.set('key', API_KEY);
 
@@ -109,6 +112,9 @@ async function fetchFromGoogleBooks(authorName) {
   for (const vol of data.items || []) {
     const info = vol.volumeInfo;
     if (!info?.title || !info.publishedDate) continue;
+    if (info.language && !String(info.language).toLowerCase().startsWith('en')) {
+      continue;
+    }
     const authorMatch = (info.authors || []).some((a) =>
       a.toLowerCase().includes(lastName)
     );
@@ -149,7 +155,7 @@ async function fetchFromGoogleBooks(authorName) {
 async function fetchFromOpenLibrary(authorName) {
   const url = `https://openlibrary.org/search.json?author=${encodeURIComponent(
     authorName
-  )}&sort=new&limit=8&fields=key,title,author_name,first_publish_year,publish_date,publisher,isbn,number_of_pages_median,cover_i`;
+  )}&language=eng&sort=new&limit=8&fields=key,title,author_name,first_publish_year,publish_date,publisher,isbn,number_of_pages_median,cover_i,language`;
 
   const res = await fetch(url, {
     headers: { 'User-Agent': 'FolioReleaseTracker/1.0 (GitHub Actions)' },
@@ -165,6 +171,8 @@ async function fetchFromOpenLibrary(authorName) {
 
   for (const doc of data.docs || []) {
     if (!doc.title) continue;
+    const languages = Array.isArray(doc.language) ? doc.language : [];
+    if (!languages.some((l) => String(l).toLowerCase() === 'eng')) continue;
     const authorMatch = (doc.author_name || []).some((a) =>
       a.toLowerCase().includes(lastName)
     );
@@ -221,12 +229,26 @@ function mergeReleaseEntry(map, book) {
   const rank = { day: 3, month: 2, year: 1 };
   const existingRank = rank[existing.releaseDatePrecision] || 0;
   const incomingRank = rank[book.releaseDatePrecision] || 0;
-  if (incomingRank > existingRank || (!existing.description && book.description)) {
+  const hasLeadingArticle = (t) => /^(?:the|an?)\s+/i.test(String(t || '').trim());
+  const preferIncoming =
+    incomingRank > existingRank ||
+    (incomingRank === existingRank &&
+      ((!existing.description && Boolean(book.description)) ||
+        (!existing.coverUrl && Boolean(book.coverUrl)) ||
+        (!hasLeadingArticle(existing.title) && hasLeadingArticle(book.title))));
+
+  if (preferIncoming) {
     map.set(key, {
       ...existing,
       ...book,
       coverUrl: book.coverUrl || existing.coverUrl,
       description: book.description || existing.description,
+    });
+  } else {
+    map.set(key, {
+      ...existing,
+      coverUrl: existing.coverUrl || book.coverUrl,
+      description: existing.description || book.description,
     });
   }
 }

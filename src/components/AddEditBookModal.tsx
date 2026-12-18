@@ -42,6 +42,7 @@ export const AddEditBookModal: React.FC<AddEditBookModalProps> = ({
   const [publisher, setPublisher] = useState(initialBook?.publisher || '');
   const [isbn13, setIsbn13] = useState(initialBook?.isbn13 || '');
   const [coverUrl, setCoverUrl] = useState(initialBook?.coverUrl || '');
+  const [sourceUrl, setSourceUrl] = useState(initialBook?.sourceUrl || '');
   const [notes, setNotes] = useState(initialBook?.notes || '');
   const [followAuthor, setFollowAuthor] = useState(!isEditing);
 
@@ -148,6 +149,7 @@ export const AddEditBookModal: React.FC<AddEditBookModalProps> = ({
       shelves: [],
       notes: item.description,
       coverUrl: item.coverUrl,
+      sourceUrl: item.sourceUrl,
       source: 'openlibrary',
     };
 
@@ -162,6 +164,7 @@ export const AddEditBookModal: React.FC<AddEditBookModalProps> = ({
     setPublisher(item.publisher || '');
     setIsbn13(item.isbn13 || '');
     setCoverUrl(item.coverUrl || '');
+    setSourceUrl(item.sourceUrl || '');
     setNotes(item.description || '');
     setMode('manual');
   };
@@ -187,6 +190,7 @@ export const AddEditBookModal: React.FC<AddEditBookModalProps> = ({
       shelves: initialBook?.shelves || [],
       notes: notes.trim() || undefined,
       coverUrl: coverUrl.trim() || undefined,
+      sourceUrl: sourceUrl.trim() || undefined,
       source: initialBook?.source || (coverUrl ? 'openlibrary' : 'manual'),
     };
 

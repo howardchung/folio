@@ -10,6 +10,7 @@ export interface OpenLibrarySearchItem {
   publisher?: string;
   description?: string;
   coverUrl?: string;
+  sourceUrl?: string;
   source: 'openlibrary' | 'google-books';
 }
 
@@ -70,6 +71,7 @@ export async function searchOpenLibraryBooks(
           : isbn13
             ? `https://covers.openlibrary.org/b/isbn/${isbn13}-M.jpg?default=false`
             : undefined,
+        sourceUrl: `https://openlibrary.org${d.key}`,
         source: 'openlibrary' as const,
       };
     });
@@ -99,6 +101,7 @@ async function searchGoogleBooks(
         publisher?: string;
         pageCount?: number;
         description?: string;
+        infoLink?: string;
         imageLinks?: { thumbnail?: string; smallThumbnail?: string };
         industryIdentifiers?: Array<{ type: string; identifier: string }>;
       };
@@ -124,6 +127,7 @@ async function searchGoogleBooks(
           ? info.description.slice(0, 180).trim() + (info.description.length > 180 ? '…' : '')
           : undefined,
         coverUrl: rawThumb ? rawThumb.replace(/^http:\/\//, 'https://') : undefined,
+        sourceUrl: info.infoLink,
         source: 'google-books' as const,
       };
     });
@@ -175,6 +179,7 @@ export async function searchBooksCatalog(
         publisher: existing.publisher || item.publisher,
         description: existing.description || item.description,
         coverUrl: existing.coverUrl || item.coverUrl,
+        sourceUrl: existing.sourceUrl || item.sourceUrl,
       });
     }
   }
@@ -233,7 +238,7 @@ export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<Re
   await Promise.all(
     uniqueAuthors.map(async (author) => {
       try {
-        const gbUrl = `https://www.googleapis.com/books/v1/volumes?q=inauthor:${encodeURIComponent(`"${author}"`)}&orderBy=newest&maxResults=6&printType=books`;
+        const gbUrl = `https://www.googleapis.com/books/v1/volumes?q=inauthor:${encodeURIComponent(`"${author}"`)}&orderBy=newest&maxResults=6&printType=books&langRestrict=en`;
         const res = await fetch(gbUrl);
         if (!res.ok) return;
         const json = (await res.json()) as {
@@ -242,6 +247,7 @@ export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<Re
             volumeInfo?: {
               title?: string;
               authors?: string[];
+              language?: string;
               publishedDate?: string;
               publisher?: string;
               pageCount?: number;
@@ -256,6 +262,7 @@ export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<Re
         for (const item of json.items || []) {
           const info = item.volumeInfo;
           if (!info?.title || !info.publishedDate) continue;
+          if (info.language && !info.language.toLowerCase().startsWith('en')) continue;
 
           // Ensure author matches reasonably closely
           const matchedAuthor = (info.authors || []).some((a) =>
@@ -269,7 +276,14 @@ export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<Re
           const year = Number.parseInt(normDate.date.slice(0, 4), 10);
           if (year < minYear) continue;
 
-          const dedupeKey = `${author.toLowerCase()}::${info.title.toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
+          const normalizedTitle = info.title
+            .toLowerCase()
+            .replace(/\([^)]*\)/g, '')
+            .replace(/:.*$/, '')
+            .trim()
+            .replace(/^(?:the|an?)\s+/, '')
+            .replace(/[^a-z0-9]+/g, '');
+          const dedupeKey = `${author.toLowerCase()}::${normalizedTitle}`;
           if (seenKeys.has(dedupeKey)) continue;
           seenKeys.add(dedupeKey);
 

@@ -1750,20 +1750,6 @@
       "fetchedAt": "2026-12-16T11:49:51.773Z"
     },
     {
-      "id": "gha-ol-worksOL42550411W",
-      "title": "Devils",
-      "author": "Joe Abercrombie",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Doherty Associates, LLC, Tom",
-      "format": "Print / Edition",
-      "pages": 576,
-      "isbn13": "9781250880062",
-      "sourceUrl": "https://openlibrary.org/works/OL42550411W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:53.193Z"
-    },
-    {
       "id": "gha-ol-worksOL42610553W",
       "title": "Los diablos",
       "author": "Joe Abercrombie",
@@ -2072,20 +2058,6 @@
       "fetchedAt": "2026-12-16T11:49:55.093Z"
     },
     {
-      "id": "gha-ol-worksOL45611144W",
-      "title": "Familiar",
-      "author": "Leigh Bardugo",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Flatiron Books",
-      "format": "Print / Edition",
-      "pages": 400,
-      "isbn13": "9781250884275",
-      "sourceUrl": "https://openlibrary.org/works/OL45611144W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:55.552Z"
-    },
-    {
       "id": "gha-ol-worksOL37568402W",
       "title": "The Familiar",
       "author": "Leigh Bardugo",
@@ -2095,10 +2067,10 @@
       "format": "Print / Edition",
       "pages": 400,
       "isbn13": "9798885798594",
-      "coverUrl": "https://covers.openlibrary.org/b/id/14605764-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL37568402W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:55.552Z"
+      "fetchedAt": "2026-12-16T11:49:55.552Z",
+      "coverUrl": "https://covers.openlibrary.org/b/id/14605764-M.jpg"
     },
     {
       "id": "gha-ol-worksOL29050559W",
@@ -2300,20 +2272,6 @@
       "fetchedAt": "2026-12-16T11:50:03.794Z"
     },
     {
-      "id": "gha-ol-worksOL42446412W",
-      "title": "Elements",
-      "author": "John Boyne",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Holt & Company, Henry",
-      "format": "Print / Edition",
-      "pages": 496,
-      "isbn13": "9780857528872",
-      "sourceUrl": "https://openlibrary.org/works/OL42446412W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:03.794Z"
-    },
-    {
       "id": "gha-ol-worksOL44321703W",
       "title": "The Elements",
       "author": "John Boyne",
@@ -2323,10 +2281,10 @@
       "format": "Print / Edition",
       "pages": 496,
       "isbn13": "9781250410368",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15155396-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL44321703W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:03.794Z"
+      "fetchedAt": "2026-12-16T11:50:03.794Z",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15155396-M.jpg"
     },
     {
       "id": "gha-ol-worksOL45837235W",
@@ -2399,20 +2357,6 @@
       "fetchedAt": "2026-12-16T11:50:06.753Z"
     },
     {
-      "id": "gha-ol-worksOL42393525W",
-      "title": "Dark Mirror",
-      "author": "Samantha Shannon",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Bloomsbury Publishing Plc",
-      "format": "Print / Edition",
-      "pages": 576,
-      "isbn13": "9781408879443",
-      "sourceUrl": "https://openlibrary.org/works/OL42393525W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:06.753Z"
-    },
-    {
       "id": "gha-ol-worksOL42396730W",
       "title": "Among the Burning Flowers",
       "author": "Samantha Shannon",
@@ -2442,20 +2386,6 @@
       "fetchedAt": "2026-12-16T11:50:08.169Z"
     },
     {
-      "id": "gha-ol-worksOL44560079W",
-      "title": "Magician of Tiger Castle",
-      "author": "Louis Sachar",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Welbeck Publishing Group Ltd.",
-      "format": "Print / Edition",
-      "pages": 352,
-      "isbn13": "9781035426591",
-      "sourceUrl": "https://openlibrary.org/works/OL44560079W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:09.089Z"
-    },
-    {
       "id": "gha-ol-worksOL43847501W",
       "title": "The magician of Tiger Castle",
       "author": "Louis Sachar",
@@ -2465,10 +2395,10 @@
       "format": "Print / Edition",
       "pages": 320,
       "isbn13": "9780593952306",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15111881-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL43847501W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:09.089Z"
+      "fetchedAt": "2026-12-16T11:50:09.089Z",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15111881-M.jpg"
     },
     {
       "id": "gha-ol-worksOL42410494W",

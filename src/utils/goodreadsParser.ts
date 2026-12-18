@@ -229,6 +229,9 @@ export function parseGoodreadsCsv(csvText: string): GoodreadsParseResult {
       shelves,
       notes: iReview >= 0 ? (cells[iReview] || '').trim() || undefined : undefined,
       coverUrl,
+      sourceUrl: /^\d+$/.test(bookIdRaw)
+        ? `https://www.goodreads.com/book/show/${bookIdRaw}`
+        : undefined,
       source: 'goodreads',
     });
 

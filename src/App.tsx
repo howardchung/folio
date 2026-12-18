@@ -858,6 +858,7 @@ export default function App() {
       shelves: ['upcoming-release'],
       notes: release.description,
       coverUrl: release.coverUrl,
+      sourceUrl: release.sourceUrl,
       source: 'release',
     };
     setBooks((prev) => [newBook, ...prev]);

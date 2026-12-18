@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Pencil, Plus, Search, Star, Trash2, Upload } from 'lucide-react';
+import { ExternalLink, Pencil, Plus, Search, Star, Trash2, Upload } from 'lucide-react';
 import { Book, BookStatus } from '../types';
 import { formatReleaseDate } from '../data/initialData';
 import { BookCover } from './BookCover';
@@ -19,6 +19,19 @@ const STATUS_LABELS: Record<BookStatus, string> = {
   'currently-reading': 'Reading',
   'to-read': 'Want to Read',
 };
+
+function getBookDetailsUrl(book: Book): string {
+  if (book.sourceUrl) return book.sourceUrl;
+  const goodreadsMatch = book.source === 'goodreads' ? book.id.match(/^gr-(\d+)$/) : null;
+  if (goodreadsMatch) {
+    return `https://www.goodreads.com/book/show/${goodreadsMatch[1]}`;
+  }
+  const isbn = book.isbn13 || book.isbn;
+  if (isbn) {
+    return `https://openlibrary.org/isbn/${encodeURIComponent(isbn)}`;
+  }
+  return `https://openlibrary.org/search?q=${encodeURIComponent(`${book.title} ${book.author}`)}`;
+}
 
 export const LibraryView: React.FC<LibraryViewProps> = ({
   books,
@@ -330,6 +343,17 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                     <option value="currently-reading">Reading</option>
                     <option value="to-read">Want to Read</option>
                   </select>
+
+                  <a
+                    href={getBookDetailsUrl(book)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View details for ${book.title}`}
+                    className="inline-flex items-center gap-1 min-h-[36px] px-2 rounded-lg text-xs text-[#6B7280] hover:bg-[#EEF1F5] hover:text-[#11161F] transition-colors whitespace-nowrap"
+                  >
+                    Details
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
 
                   <button
                     type="button"
