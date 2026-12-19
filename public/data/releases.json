@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-19T11:10:13.294Z",
+  "generatedAt": "2026-12-19T22:47:30.170Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
-  "authorsChecked": 10,
+  "authorsChecked": 3,
   "totalFollowedAuthors": 66,
   "authorLastChecked": {
     "amor-towles": "2026-12-17T11:59:50.931Z",
@@ -33,7 +33,10 @@
     "jennifer-niven": "2026-12-19T11:10:11.095Z",
     "jim-butcher": "2026-12-19T11:10:11.639Z",
     "jodi-picoult": "2026-12-19T11:10:12.190Z",
-    "joe-abercrombie": "2026-12-19T11:10:12.842Z"
+    "joe-abercrombie": "2026-12-19T11:10:12.842Z",
+    "john-boyne": "2026-12-19T22:47:26.849Z",
+    "john-green": "2026-12-19T22:47:28.496Z",
+    "jonathan-stroud": "2026-12-19T22:47:29.718Z"
   },
   "releases": [
     {
@@ -282,21 +285,6 @@
       "fetchedAt": "2026-12-16T11:49:48.452Z"
     },
     {
-      "id": "gha-ol-worksOL45345712W",
-      "title": "Hollywood, Ending",
-      "author": "John Green",
-      "releaseDate": "2026-09-22",
-      "releaseDatePrecision": "day",
-      "publisher": "Penguin Young Readers Group",
-      "format": "Print / Edition",
-      "pages": 330,
-      "isbn13": "9780141346069",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15266240-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45345712W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.973Z"
-    },
-    {
       "id": "gha-ol-worksOL45034146W",
       "title": "Traps and Specters",
       "author": "Matt Dinniman",
@@ -310,6 +298,21 @@
       "sourceUrl": "https://openlibrary.org/works/OL45034146W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:43.415Z"
+    },
+    {
+      "id": "gha-ol-worksOL45345712W",
+      "title": "Hollywood, Ending",
+      "author": "John Green",
+      "releaseDate": "2026-09-22",
+      "releaseDatePrecision": "day",
+      "publisher": "Penguin Young Readers Group",
+      "format": "Print / Edition",
+      "pages": 330,
+      "isbn13": "9780141346069",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15266240-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45345712W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
     },
     {
       "id": "gha-ol-worksOL45345753W",
@@ -514,6 +517,21 @@
       "fetchedAt": "2026-12-16T11:49:59.389Z"
     },
     {
+      "id": "gha-ol-worksOL42401064W",
+      "title": "Everything Is Tuberculosis",
+      "author": "John Green",
+      "releaseDate": "2026-03-19",
+      "releaseDatePrecision": "day",
+      "publisher": "Ebury Publishing",
+      "format": "Print / Edition",
+      "pages": 208,
+      "isbn13": "9781529961423",
+      "coverUrl": "https://covers.openlibrary.org/b/id/14853332-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42401064W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
+    },
+    {
       "id": "gha-ol-worksOL42397860W",
       "title": "Katabasis",
       "author": "R.F. Kuang",
@@ -639,33 +657,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL46067295W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:38.999Z"
-    },
-    {
-      "id": "gha-ol-worksOL46096855W",
-      "title": "Pierre Eugène du Simitière",
-      "author": "John Green",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Temple University Press",
-      "format": "Print / Edition",
-      "pages": 140,
-      "isbn13": "9781439929353",
-      "sourceUrl": "https://openlibrary.org/works/OL46096855W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.973Z"
-    },
-    {
-      "id": "gha-ol-worksOL45986494W",
-      "title": "InvestiGators",
-      "author": "John Green",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Macmillan Publishers New Zealand Ltd",
-      "format": "Print / Edition",
-      "isbn13": "9781035068180",
-      "sourceUrl": "https://openlibrary.org/works/OL45986494W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.973Z"
     },
     {
       "id": "gha-ol-worksOL45616157W",
@@ -820,34 +811,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL26443093W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:56.474Z"
-    },
-    {
-      "id": "gha-ol-worksOL45032313W",
-      "title": "Weight of Angels",
-      "author": "John Boyne",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Transworld Publishers Limited",
-      "format": "Print / Edition",
-      "pages": 624,
-      "isbn13": "9781420539776",
-      "sourceUrl": "https://openlibrary.org/works/OL45032313W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:03.794Z"
-    },
-    {
-      "id": "gha-ol-worksOL46022487W",
-      "title": "Les éléments",
-      "author": "John Boyne",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Éditions Libra diffusio",
-      "format": "Print / Edition",
-      "pages": 722,
-      "isbn13": "9782379324154",
-      "sourceUrl": "https://openlibrary.org/works/OL46022487W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:03.794Z"
     },
     {
       "id": "gha-ol-worksOL45787718W",
@@ -1055,6 +1018,34 @@
       "sourceUrl": "https://openlibrary.org/works/OL45033701W",
       "source": "github-actions",
       "fetchedAt": "2026-12-19T11:10:12.190Z"
+    },
+    {
+      "id": "gha-ol-worksOL45032313W",
+      "title": "Weight of Angels",
+      "author": "John Boyne",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Transworld Publishers Limited",
+      "format": "Print / Edition",
+      "pages": 624,
+      "isbn13": "9781420539776",
+      "sourceUrl": "https://openlibrary.org/works/OL45032313W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:26.675Z"
+    },
+    {
+      "id": "gha-ol-worksOL46096855W",
+      "title": "Pierre Eugène du Simitière",
+      "author": "John Green",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Temple University Press",
+      "format": "Print / Edition",
+      "pages": 140,
+      "isbn13": "9781439929353",
+      "sourceUrl": "https://openlibrary.org/works/OL46096855W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
     },
     {
       "id": "gha-ol-worksOL37564113W",
@@ -1404,61 +1395,6 @@
       "fetchedAt": "2026-12-16T11:49:38.503Z"
     },
     {
-      "id": "gha-ol-worksOL42552905W",
-      "title": "Everything Is Tuberculosis 8-Copy FD with Riser (Unsigned)",
-      "author": "John Green",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Penguin Young Readers Group",
-      "format": "Print / Edition",
-      "isbn13": "9780525490210",
-      "sourceUrl": "https://openlibrary.org/works/OL42552905W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.973Z"
-    },
-    {
-      "id": "gha-ol-worksOL42540279W",
-      "title": "Agents of S. U. I. T. : Wild Ghost Chase",
-      "author": "John Green",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Pan Macmillan",
-      "format": "Print / Edition",
-      "pages": 208,
-      "isbn13": "9781035063239",
-      "sourceUrl": "https://openlibrary.org/works/OL42540279W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.973Z"
-    },
-    {
-      "id": "gha-ol-worksOL42436806W",
-      "title": "Phineas and Ferb Classic Comics Collection Vol. 4",
-      "author": "John Green",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Mad Cave Studios",
-      "format": "Print / Edition",
-      "pages": 96,
-      "isbn13": "9781545819623",
-      "sourceUrl": "https://openlibrary.org/works/OL42436806W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.973Z"
-    },
-    {
-      "id": "gha-ol-worksOL44578396W",
-      "title": "Phineas and Ferb Classic Comics Collection 3 in 1 Vol. 1",
-      "author": "John Green",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Mad Cave Studios",
-      "format": "Print / Edition",
-      "pages": 272,
-      "isbn13": "9781545818428",
-      "sourceUrl": "https://openlibrary.org/works/OL44578396W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.973Z"
-    },
-    {
       "id": "gha-ol-worksOL46130261W",
       "title": "El juicio final de Carl",
       "author": "Matt Dinniman",
@@ -1575,20 +1511,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL42544987W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:49.863Z"
-    },
-    {
-      "id": "gha-ol-worksOL42407828W",
-      "title": "Legendary Scarlett and Browne",
-      "author": "Jonathan Stroud",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Random House Children's Books",
-      "format": "Print / Edition",
-      "pages": 424,
-      "isbn13": "9781529514377",
-      "sourceUrl": "https://openlibrary.org/works/OL42407828W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:51.773Z"
     },
     {
       "id": "gha-ol-worksOL37568402W",
@@ -1761,35 +1683,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL38117557W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:50:03.321Z"
-    },
-    {
-      "id": "gha-ol-worksOL42543494W",
-      "title": "Air",
-      "author": "John Boyne",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Transworld Publishers Limited",
-      "format": "Print / Edition",
-      "pages": 176,
-      "isbn13": "9780857529855",
-      "sourceUrl": "https://openlibrary.org/works/OL42543494W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:03.794Z"
-    },
-    {
-      "id": "gha-ol-worksOL44321703W",
-      "title": "The Elements",
-      "author": "John Boyne",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Henry Holt and Company",
-      "format": "Print / Edition",
-      "pages": 496,
-      "isbn13": "9781250410368",
-      "sourceUrl": "https://openlibrary.org/works/OL44321703W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:03.794Z",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15155396-M.jpg"
     },
     {
       "id": "gha-ol-worksOL45837235W",
@@ -2509,6 +2402,119 @@
       "sourceUrl": "https://openlibrary.org/works/OL42402844W",
       "source": "github-actions",
       "fetchedAt": "2026-12-19T11:10:12.190Z"
+    },
+    {
+      "id": "gha-ol-worksOL42543494W",
+      "title": "Air",
+      "author": "John Boyne",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Transworld Publishers Limited",
+      "format": "Print / Edition",
+      "pages": 176,
+      "isbn13": "9780857529855",
+      "sourceUrl": "https://openlibrary.org/works/OL42543494W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:26.675Z"
+    },
+    {
+      "id": "gha-ol-worksOL44321703W",
+      "title": "The Elements",
+      "author": "John Boyne",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Henry Holt and Company",
+      "format": "Print / Edition",
+      "pages": 496,
+      "isbn13": "9781250410368",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15155396-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL44321703W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:26.675Z"
+    },
+    {
+      "id": "gha-ol-worksOL42552905W",
+      "title": "Everything Is Tuberculosis 8-Copy FD with Riser (Unsigned)",
+      "author": "John Green",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Penguin Young Readers Group",
+      "format": "Print / Edition",
+      "isbn13": "9780525490210",
+      "sourceUrl": "https://openlibrary.org/works/OL42552905W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
+    },
+    {
+      "id": "gha-ol-worksOL42540279W",
+      "title": "Agents of S. U. I. T. : Wild Ghost Chase",
+      "author": "John Green",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Pan Macmillan",
+      "format": "Print / Edition",
+      "pages": 208,
+      "isbn13": "9781035063239",
+      "sourceUrl": "https://openlibrary.org/works/OL42540279W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
+    },
+    {
+      "id": "gha-ol-worksOL42436806W",
+      "title": "Phineas and Ferb Classic Comics Collection Vol. 4",
+      "author": "John Green",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Mad Cave Studios",
+      "format": "Print / Edition",
+      "pages": 96,
+      "isbn13": "9781545819623",
+      "sourceUrl": "https://openlibrary.org/works/OL42436806W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
+    },
+    {
+      "id": "gha-ol-worksOL44578396W",
+      "title": "Phineas and Ferb Classic Comics Collection 3 in 1 Vol. 1",
+      "author": "John Green",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Mad Cave Studios",
+      "format": "Print / Edition",
+      "pages": 272,
+      "isbn13": "9781545818428",
+      "sourceUrl": "https://openlibrary.org/works/OL44578396W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
+    },
+    {
+      "id": "gha-ol-worksOL42415085W",
+      "title": "InvestiGators",
+      "author": "John Green",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Pan Macmillan",
+      "format": "Print / Edition",
+      "pages": 208,
+      "isbn13": "9781250223227",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15271321-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42415085W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:27.536Z"
+    },
+    {
+      "id": "gha-ol-worksOL42407828W",
+      "title": "Legendary Scarlett and Browne",
+      "author": "Jonathan Stroud",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Random House Children's Books",
+      "format": "Print / Edition",
+      "pages": 424,
+      "isbn13": "9781529514377",
+      "sourceUrl": "https://openlibrary.org/works/OL42407828W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-19T22:47:29.084Z"
     }
   ]
 }
