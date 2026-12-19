@@ -7,7 +7,7 @@
  *         public/data/releases.json (existing feed + per-author last-checked timestamps)
  * Writes: public/data/releases.json (merged incremental release feed)
  *
- * Each daily run checks a staggered slice of followed authors—prioritizing
+ * Each hourly run checks 1 of 24 staggered batches of followed authors—prioritizing
  * never-checked authors first, then the oldest-checked authors—so large
  * libraries rotate cleanly without hitting API rate limits or job timeouts.
  */
@@ -21,9 +21,9 @@ const API_KEY = process.env.GOOGLE_BOOKS_API_KEY || '';
 const CURRENT_YEAR = new Date().getUTCFullYear();
 const MIN_YEAR = CURRENT_YEAR - 1;
 
-const REFRESH_CYCLE_DAYS = Math.max(
+const BATCH_COUNT = Math.max(
   1,
-  Number.parseInt(process.env.REFRESH_CYCLE_DAYS || '7', 10) || 7
+  Number.parseInt(process.env.BATCH_COUNT || '24', 10) || 24
 );
 const MAX_AUTHORS_PER_RUN = Math.max(
   1,
@@ -325,7 +325,7 @@ async function main() {
       ? 0
       : Math.min(
           MAX_AUTHORS_PER_RUN,
-          Math.max(1, Math.ceil(activeAuthors.length / REFRESH_CYCLE_DAYS))
+          Math.max(1, Math.ceil(activeAuthors.length / BATCH_COUNT))
         );
   const batchSize =
     Number.isFinite(EXPLICIT_BATCH_SIZE) && EXPLICIT_BATCH_SIZE > 0
@@ -334,7 +334,7 @@ async function main() {
 
   const batch = sortedAuthors.slice(0, batchSize);
   console.log(
-    `Selected staggered batch of ${batch.length} / ${activeAuthors.length} followed authors (cycle=${REFRESH_CYCLE_DAYS}d, cap=${MAX_AUTHORS_PER_RUN}).`
+    `Selected staggered batch of ${batch.length} / ${activeAuthors.length} followed authors (batches=${BATCH_COUNT}, cap=${MAX_AUTHORS_PER_RUN}).`
   );
 
   // Track which checked authors fetched cleanly so we only replace their prior releases on success

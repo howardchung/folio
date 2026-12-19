@@ -43,8 +43,8 @@ const WORKFLOW_SNIPPET = `name: Fetch New Author Releases
 
 on:
   schedule:
-    # Run daily at 06:00 UTC (staggered batch per run)
-    - cron: '0 6 * * *'
+    # Run every hour (1 of 24 staggered batches per run)
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       batch_size:
@@ -70,7 +70,7 @@ jobs:
       - name: Fetch next staggered batch of authors
         env:
           GOOGLE_BOOKS_API_KEY: \${{ secrets.GOOGLE_BOOKS_API_KEY }}
-          REFRESH_CYCLE_DAYS: '7'
+          BATCH_COUNT: '24'
           MAX_AUTHORS_PER_RUN: '50'
           BATCH_SIZE: \${{ inputs.batch_size }}
         run: node scripts/fetch-new-releases.mjs
@@ -275,7 +275,7 @@ export const AutomationView: React.FC<AutomationViewProps> = ({
           GitHub Sync &amp; Automation
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#4B5565] leading-relaxed">
-          Connect a GitHub repository and Personal Access Token to automatically commit your library state on every UI change and run your staggered daily GitHub Actions release fetcher.
+          Connect a GitHub repository and Personal Access Token to automatically commit your library state on every UI change and run your staggered hourly GitHub Actions release fetcher.
         </p>
       </section>
 
