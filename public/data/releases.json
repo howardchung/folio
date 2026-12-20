@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T07:38:15.190Z",
+  "generatedAt": "2026-12-20T14:05:34.419Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
   "authorsChecked": 3,
   "totalFollowedAuthors": 66,
@@ -42,7 +42,10 @@
     "kristin-hannah": "2026-12-20T01:41:28.928Z",
     "leigh-bardugo": "2026-12-20T07:38:12.582Z",
     "louis-sachar": "2026-12-20T07:38:13.716Z",
-    "m-l-wang": "2026-12-20T07:38:14.738Z"
+    "m-l-wang": "2026-12-20T07:38:14.738Z",
+    "marianne-curley": "2026-12-20T14:05:32.051Z",
+    "marissa-meyer": "2026-12-20T14:05:33.048Z",
+    "markus-zusak": "2026-12-20T14:05:33.968Z"
   },
   "releases": [
     {
@@ -494,7 +497,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15211544-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45144336W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:59.389Z"
+      "fetchedAt": "2026-12-20T14:05:32.596Z"
     },
     {
       "id": "gha-ol-worksOL42401064W",
@@ -1438,51 +1441,6 @@
       "fetchedAt": "2026-12-16T11:49:56.474Z"
     },
     {
-      "id": "gha-ol-worksOL43499265W",
-      "title": "We could be magic",
-      "author": "Marissa Meyer",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Feiwel and Friends",
-      "format": "Print / Edition",
-      "pages": 255,
-      "isbn13": "9781250806871",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15093921-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL43499265W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:59.389Z"
-    },
-    {
-      "id": "gha-ol-worksOL42423535W",
-      "title": "The Happy Writer",
-      "author": "Marissa Meyer",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Feiwel & Friends",
-      "format": "Print / Edition",
-      "pages": 409,
-      "isbn13": "9781250320933",
-      "coverUrl": "https://covers.openlibrary.org/b/id/14854065-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL42423535W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:59.389Z"
-    },
-    {
-      "id": "gha-ol-worksOL42439464W",
-      "title": "The House Saphir",
-      "author": "Marissa Meyer",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Faber & Faber, Limited",
-      "format": "Print / Edition",
-      "pages": 432,
-      "isbn13": "9780571396986",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15157270-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL42439464W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:59.389Z"
-    },
-    {
       "id": "gha-ol-worksOL42414165W",
       "title": "Book to Be Announced 25",
       "author": "V.E. Schwab",
@@ -1563,21 +1521,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL44578038W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:50:00.849Z"
-    },
-    {
-      "id": "gha-ol-worksOL38117557W",
-      "title": "Three Wild Dogs (and the Truth)",
-      "author": "Markus Zusak",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Pan Macmillan",
-      "format": "Print / Edition",
-      "pages": 232,
-      "isbn13": "9780063426078",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15268483-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL38117557W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:03.321Z"
     },
     {
       "id": "gha-ol-worksOL45837235W",
@@ -2467,6 +2410,51 @@
       "sourceUrl": "https://openlibrary.org/works/OL44560079W",
       "source": "github-actions",
       "fetchedAt": "2026-12-20T07:38:13.161Z"
+    },
+    {
+      "id": "gha-ol-worksOL42423535W",
+      "title": "The Happy Writer",
+      "author": "Marissa Meyer",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Feiwel & Friends",
+      "format": "Print / Edition",
+      "pages": 409,
+      "isbn13": "9781250320933",
+      "coverUrl": "https://covers.openlibrary.org/b/id/14854065-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42423535W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T14:05:32.596Z"
+    },
+    {
+      "id": "gha-ol-worksOL42439464W",
+      "title": "The House Saphir",
+      "author": "Marissa Meyer",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Faber & Faber, Limited",
+      "format": "Print / Edition",
+      "pages": 432,
+      "isbn13": "9780571396986",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15157270-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42439464W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T14:05:32.596Z"
+    },
+    {
+      "id": "gha-ol-worksOL38117557W",
+      "title": "Three Wild Dogs (and the Truth)",
+      "author": "Markus Zusak",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Pan Macmillan",
+      "format": "Print / Edition",
+      "pages": 232,
+      "isbn13": "9780063426078",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15268483-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL38117557W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T14:05:33.611Z"
     }
   ]
 }
