@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T19:04:39.527Z",
+  "generatedAt": "2026-12-20T23:05:05.766Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
   "authorsChecked": 3,
   "totalFollowedAuthors": 66,
@@ -48,7 +48,10 @@
     "markus-zusak": "2026-12-20T14:05:33.968Z",
     "mary-hoffman": "2026-12-20T19:04:36.838Z",
     "mary-roach": "2026-12-20T19:04:38.038Z",
-    "matt-dinniman": "2026-12-20T19:04:39.075Z"
+    "matt-dinniman": "2026-12-20T19:04:39.075Z",
+    "michael-j-sullivan": "2026-12-20T23:05:03.144Z",
+    "min-jin-lee": "2026-12-20T23:05:04.549Z",
+    "neal-shusterman": "2026-12-20T23:05:05.316Z"
   },
   "releases": [
     {
@@ -122,19 +125,6 @@
       "fetchedAt": "2026-12-19T11:10:12.842Z"
     },
     {
-      "id": "gha-ol-worksOL45967280W",
-      "title": "Blythin Castle",
-      "author": "Michael J. Sullivan",
-      "releaseDate": "2027-04-10",
-      "releaseDatePrecision": "day",
-      "publisher": "Riyria Enterprises, LLC",
-      "format": "Print / Edition",
-      "isbn13": "9781966662099",
-      "sourceUrl": "https://openlibrary.org/works/OL45967280W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:38.013Z"
-    },
-    {
       "id": "gha-ol-worksOL45132595W",
       "title": "A Court of Forgotten Melody",
       "author": "Sarah J. Maas",
@@ -176,7 +166,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15441920-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45968266W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:38.503Z"
+      "fetchedAt": "2026-12-20T23:05:05.168Z"
     },
     {
       "id": "gha-ol-worksOL44660264W",
@@ -267,21 +257,6 @@
       "fetchedAt": "2026-12-16T11:49:38.999Z"
     },
     {
-      "id": "gha-ol-worksOL45341740W",
-      "title": "American Hagwon",
-      "author": "Min Jin Lee",
-      "releaseDate": "2026-09-29",
-      "releaseDatePrecision": "day",
-      "publisher": "Cardinal",
-      "format": "Print / Edition",
-      "pages": 644,
-      "isbn13": "9781538752036",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15264441-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45341740W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:41.470Z"
-    },
-    {
       "id": "gha-ol-worksOL45954475W",
       "title": "The Blood of Olympus The Graphic Novel",
       "author": "Rick Riordan",
@@ -295,6 +270,21 @@
       "sourceUrl": "https://openlibrary.org/works/OL45954475W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:48.452Z"
+    },
+    {
+      "id": "gha-ol-worksOL45341740W",
+      "title": "American Hagwon",
+      "author": "Min Jin Lee",
+      "releaseDate": "2026-09-29",
+      "releaseDatePrecision": "day",
+      "publisher": "Cardinal",
+      "format": "Print / Edition",
+      "pages": 644,
+      "isbn13": "9781538752036",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15264441-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45341740W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T23:05:04.548Z"
     },
     {
       "id": "gha-ol-worksOL45345712W",
@@ -1162,7 +1152,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15155327-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL42457418W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:38.013Z"
+      "fetchedAt": "2026-12-20T23:05:03.003Z"
     },
     {
       "id": "gha-ol-worksOL31088394W",
@@ -1281,64 +1271,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL45341617W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:50:06.753Z"
-    },
-    {
-      "id": "gha-ol-worksOL42451423W",
-      "title": "Farilane",
-      "author": "Michael J. Sullivan",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Riyria Enterprises, LLC",
-      "format": "Print / Edition",
-      "isbn13": "9781943363964",
-      "sourceUrl": "https://openlibrary.org/works/OL42451423W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:38.013Z"
-    },
-    {
-      "id": "gha-ol-worksOL42561515W",
-      "title": "MindWorks",
-      "author": "Neal Shusterman",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Simon & Schuster Books For Young Readers",
-      "format": "Print / Edition",
-      "pages": 592,
-      "isbn13": "9781665939799",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15174985-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL42561515W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:38.503Z"
-    },
-    {
-      "id": "gha-ol-worksOL37888897W",
-      "title": "All Better Now",
-      "author": "Neal Shusterman",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Walker Books, Limited",
-      "format": "Print / Edition",
-      "pages": 523,
-      "isbn13": "9781534432772",
-      "coverUrl": "https://covers.openlibrary.org/b/id/14840430-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL37888897W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:38.503Z"
-    },
-    {
-      "id": "gha-ol-worksOL37627253W",
-      "title": "Shock the Monkey",
-      "author": "Neal Shusterman",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Little, Brown Books for Young Readers",
-      "format": "Print / Edition",
-      "pages": 479,
-      "isbn13": "9780759555297",
-      "coverUrl": "https://covers.openlibrary.org/b/id/14663622-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL37627253W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:38.503Z"
     },
     {
       "id": "gha-ol-worksOL44048503W",
@@ -2459,6 +2391,79 @@
       "sourceUrl": "https://openlibrary.org/works/OL42455454W",
       "source": "github-actions",
       "fetchedAt": "2026-12-20T19:04:39.075Z"
+    },
+    {
+      "id": "gha-ol-worksOL42451423W",
+      "title": "Farilane",
+      "author": "Michael J. Sullivan",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Riyria Enterprises, LLC",
+      "format": "Print / Edition",
+      "isbn13": "9781943363964",
+      "sourceUrl": "https://openlibrary.org/works/OL42451423W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T23:05:03.003Z"
+    },
+    {
+      "id": "gha-ol-worksOL17762217W",
+      "title": "Pachinko",
+      "author": "Min Jin Lee",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Hachette Audio",
+      "format": "Print / Edition",
+      "pages": 560,
+      "isbn13": "9788970129822",
+      "coverUrl": "https://covers.openlibrary.org/b/id/8044605-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL17762217W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T23:05:04.549Z"
+    },
+    {
+      "id": "gha-ol-worksOL42561515W",
+      "title": "MindWorks",
+      "author": "Neal Shusterman",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Simon & Schuster Books For Young Readers",
+      "format": "Print / Edition",
+      "pages": 592,
+      "isbn13": "9781665939799",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15174985-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42561515W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T23:05:05.168Z"
+    },
+    {
+      "id": "gha-ol-worksOL37888897W",
+      "title": "All Better Now",
+      "author": "Neal Shusterman",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Walker Books, Limited",
+      "format": "Print / Edition",
+      "pages": 523,
+      "isbn13": "9781534432772",
+      "coverUrl": "https://covers.openlibrary.org/b/id/14840430-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL37888897W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T23:05:05.168Z"
+    },
+    {
+      "id": "gha-ol-worksOL37627253W",
+      "title": "Shock the Monkey",
+      "author": "Neal Shusterman",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Little, Brown Books for Young Readers",
+      "format": "Print / Edition",
+      "pages": 479,
+      "isbn13": "9780759555297",
+      "coverUrl": "https://covers.openlibrary.org/b/id/14663622-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL37627253W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T23:05:05.168Z"
     }
   ]
 }
