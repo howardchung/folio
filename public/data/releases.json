@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:05:34.419Z",
+  "generatedAt": "2026-12-20T19:04:39.527Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
   "authorsChecked": 3,
   "totalFollowedAuthors": 66,
@@ -45,7 +45,10 @@
     "m-l-wang": "2026-12-20T07:38:14.738Z",
     "marianne-curley": "2026-12-20T14:05:32.051Z",
     "marissa-meyer": "2026-12-20T14:05:33.048Z",
-    "markus-zusak": "2026-12-20T14:05:33.968Z"
+    "markus-zusak": "2026-12-20T14:05:33.968Z",
+    "mary-hoffman": "2026-12-20T19:04:36.838Z",
+    "mary-roach": "2026-12-20T19:04:38.038Z",
+    "matt-dinniman": "2026-12-20T19:04:39.075Z"
   },
   "releases": [
     {
@@ -188,7 +191,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15260319-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL44660264W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
     },
     {
       "id": "gha-ol-worksOL42409614W",
@@ -294,21 +297,6 @@
       "fetchedAt": "2026-12-16T11:49:48.452Z"
     },
     {
-      "id": "gha-ol-worksOL45034146W",
-      "title": "Traps and Specters",
-      "author": "Matt Dinniman",
-      "releaseDate": "2026-09-22",
-      "releaseDatePrecision": "day",
-      "publisher": "Shortwave Media",
-      "format": "Print / Edition",
-      "pages": 332,
-      "isbn13": "9798897320066",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15201248-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45034146W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
-    },
-    {
       "id": "gha-ol-worksOL45345712W",
       "title": "Hollywood, Ending",
       "author": "John Green",
@@ -322,6 +310,21 @@
       "sourceUrl": "https://openlibrary.org/works/OL45345712W",
       "source": "github-actions",
       "fetchedAt": "2026-12-19T22:47:27.536Z"
+    },
+    {
+      "id": "gha-ol-worksOL45034146W",
+      "title": "Traps and Specters",
+      "author": "Matt Dinniman",
+      "releaseDate": "2026-09-22",
+      "releaseDatePrecision": "day",
+      "publisher": "Shortwave Media",
+      "format": "Print / Edition",
+      "pages": 332,
+      "isbn13": "9798897320066",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15201248-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45034146W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
     },
     {
       "id": "gha-ol-worksOL45345753W",
@@ -410,6 +413,21 @@
       "fetchedAt": "2026-12-16T11:50:09.564Z"
     },
     {
+      "id": "gha-ol-worksOL24848193W",
+      "title": "Carl’s Doomsday Scenario",
+      "author": "Matt Dinniman",
+      "releaseDate": "2026-06-24",
+      "releaseDatePrecision": "day",
+      "publisher": "Independently published",
+      "format": "Print / Edition",
+      "pages": 384,
+      "isbn13": "9798588333764",
+      "coverUrl": "https://covers.openlibrary.org/b/id/11702962-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL24848193W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
+    },
+    {
       "id": "gha-ol-worksOL45746319W",
       "title": "Songs of the Dead",
       "author": "Brandon Sanderson",
@@ -448,26 +466,11 @@
       "publisher": "Ace Books",
       "format": "Print / Edition",
       "pages": 704,
-      "isbn13": "9798217190065",
+      "isbn13": "9780241836880",
       "coverUrl": "https://covers.openlibrary.org/b/id/15769650-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL44344307W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
-    },
-    {
-      "id": "gha-ol-worksOL45331520W",
-      "title": "Dungeon Crawler Carl",
-      "author": "Matt Dinniman",
-      "releaseDate": "2026-05-19",
-      "releaseDatePrecision": "day",
-      "publisher": "Vault Comics",
-      "format": "Print / Edition",
-      "pages": 320,
-      "isbn13": "9781638493655",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15218325-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45331520W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
     },
     {
       "id": "gha-ol-worksOL45021883W",
@@ -640,35 +643,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL46067295W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:38.999Z"
-    },
-    {
-      "id": "gha-ol-worksOL45616157W",
-      "title": "Mascarada Del Carnicero / the Butcher's Masquerade",
-      "author": "Matt Dinniman",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Ediciones B",
-      "format": "Print / Edition",
-      "pages": 744,
-      "isbn13": "9788410466388",
-      "sourceUrl": "https://openlibrary.org/works/OL45616157W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
-    },
-    {
-      "id": "gha-ol-worksOL46125810W",
-      "title": "El ojo de la novia frenopática",
-      "author": "Matt Dinniman",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Nova",
-      "format": "Print / Edition",
-      "pages": 832,
-      "isbn13": "9788410466470",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15268857-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46125810W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
     },
     {
       "id": "gha-ol-worksOL45921391W",
@@ -1031,6 +1005,51 @@
       "fetchedAt": "2026-12-20T01:41:28.557Z"
     },
     {
+      "id": "gha-ol-worksOL41914127W",
+      "title": "This Inevitable Ruin",
+      "author": "Matt Dinniman",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Independently published",
+      "format": "Print / Edition",
+      "pages": 880,
+      "isbn13": "9798344591230",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15142977-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL41914127W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
+    },
+    {
+      "id": "gha-ol-worksOL36748104W",
+      "title": "The Eye of the Bedlam Bride",
+      "author": "Matt Dinniman",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Independently published",
+      "format": "Print / Edition",
+      "pages": 832,
+      "isbn13": "9780241829899",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15258913-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL36748104W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
+    },
+    {
+      "id": "gha-ol-worksOL34721292W",
+      "title": "The Butcher’s Masquerade",
+      "author": "Matt Dinniman",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Ediciones B",
+      "format": "Print / Edition",
+      "pages": 726,
+      "isbn13": "9780241829820",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15258912-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL34721292W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
+    },
+    {
       "id": "gha-ol-worksOL37564113W",
       "title": "Empire of the Damned",
       "author": "Jay Kristoff",
@@ -1144,20 +1163,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL42457418W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:38.013Z"
-    },
-    {
-      "id": "gha-ol-worksOL46085792W",
-      "title": "Carl el Mazmorrero",
-      "author": "Matt Dinniman",
-      "releaseDate": "2025-07-10",
-      "releaseDatePrecision": "day",
-      "publisher": "Nova",
-      "format": "Print / Edition",
-      "isbn13": "9788410466135",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15262786-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46085792W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
     },
     {
       "id": "gha-ol-worksOL31088394W",
@@ -1334,66 +1339,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL37627253W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:38.503Z"
-    },
-    {
-      "id": "gha-ol-worksOL46130261W",
-      "title": "El juicio final de Carl",
-      "author": "Matt Dinniman",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Nova",
-      "format": "Print / Edition",
-      "pages": 384,
-      "isbn13": "9788410466081",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15269082-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46130261W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:43.415Z"
-    },
-    {
-      "id": "gha-ol-worksOL42456326W",
-      "title": "Seven for a Secret",
-      "author": "Mary Roach",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Hyperion, an imprint of Buena Vista Books",
-      "format": "Print / Edition",
-      "pages": 320,
-      "isbn13": "9781368114608",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15130164-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL42456326W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:45.415Z"
-    },
-    {
-      "id": "gha-ol-worksOL42560428W",
-      "title": "Replaceable You",
-      "author": "Mary Roach",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Oneworld Publications",
-      "format": "Print / Edition",
-      "pages": 272,
-      "isbn13": "9781324050629",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15216861-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL42560428W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:45.415Z"
-    },
-    {
-      "id": "gha-ol-worksOL42430030W",
-      "title": "We Are the Match",
-      "author": "Mary Roach",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Montlake",
-      "format": "Print / Edition",
-      "pages": 278,
-      "isbn13": "9781662529429",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15228236-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL42430030W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:45.415Z"
     },
     {
       "id": "gha-ol-worksOL44048503W",
@@ -2455,6 +2400,65 @@
       "sourceUrl": "https://openlibrary.org/works/OL38117557W",
       "source": "github-actions",
       "fetchedAt": "2026-12-20T14:05:33.611Z"
+    },
+    {
+      "id": "gha-ol-worksOL42456326W",
+      "title": "Seven for a Secret",
+      "author": "Mary Roach",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Hyperion, an imprint of Buena Vista Books",
+      "format": "Print / Edition",
+      "pages": 320,
+      "isbn13": "9781368114608",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15130164-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42456326W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:37.758Z"
+    },
+    {
+      "id": "gha-ol-worksOL42560428W",
+      "title": "Replaceable You",
+      "author": "Mary Roach",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Oneworld Publications",
+      "format": "Print / Edition",
+      "pages": 272,
+      "isbn13": "9781324050629",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15216861-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42560428W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:37.758Z"
+    },
+    {
+      "id": "gha-ol-worksOL42430030W",
+      "title": "We Are the Match",
+      "author": "Mary Roach",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Montlake",
+      "format": "Print / Edition",
+      "pages": 278,
+      "isbn13": "9781662529429",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15228236-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42430030W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:37.758Z"
+    },
+    {
+      "id": "gha-ol-worksOL42455454W",
+      "title": "Grimoire",
+      "author": "Matt Dinniman",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Grim Oak Press",
+      "format": "Print / Edition",
+      "isbn13": "9781965800096",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15148540-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42455454W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T19:04:39.075Z"
     }
   ]
 }
