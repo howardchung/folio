@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T01:41:29.378Z",
+  "generatedAt": "2026-12-20T07:38:15.190Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
   "authorsChecked": 3,
   "totalFollowedAuthors": 66,
@@ -39,7 +39,10 @@
     "jonathan-stroud": "2026-12-19T22:47:29.718Z",
     "ken-follett": "2026-12-20T01:41:27.058Z",
     "kristin-cashore": "2026-12-20T01:41:28.029Z",
-    "kristin-hannah": "2026-12-20T01:41:28.928Z"
+    "kristin-hannah": "2026-12-20T01:41:28.928Z",
+    "leigh-bardugo": "2026-12-20T07:38:12.582Z",
+    "louis-sachar": "2026-12-20T07:38:13.716Z",
+    "m-l-wang": "2026-12-20T07:38:14.738Z"
   },
   "releases": [
     {
@@ -330,7 +333,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15273181-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45345753W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:55.552Z"
+      "fetchedAt": "2026-12-20T07:38:12.489Z"
     },
     {
       "id": "gha-ol-worksOL45941651W",
@@ -419,19 +422,6 @@
       "fetchedAt": "2026-12-17T11:59:56.482Z"
     },
     {
-      "id": "gha-ol-worksOL45602926W",
-      "title": "Destiny's Edge",
-      "author": "M.L. Wang",
-      "releaseDate": "2026-06-09",
-      "releaseDatePrecision": "day",
-      "publisher": "Self-Published",
-      "format": "Print / Edition",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15230604-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45602926W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:47.396Z"
-    },
-    {
       "id": "gha-ol-worksOL45588910W",
       "title": "Better Pets",
       "author": "Leigh Bardugo",
@@ -444,7 +434,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15228768-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45588910W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:55.552Z"
+      "fetchedAt": "2026-12-20T07:38:12.489Z"
     },
     {
       "id": "gha-ol-worksOL44344307W",
@@ -1124,19 +1114,6 @@
       "fetchedAt": "2026-12-18T11:42:27.901Z"
     },
     {
-      "id": "gha-ol-worksOL45938311W",
-      "title": "The Invisible Parade",
-      "author": "Leigh Bardugo",
-      "releaseDate": "2025-08-26",
-      "releaseDatePrecision": "day",
-      "publisher": "Hachette Children's Group",
-      "format": "Print / Edition",
-      "isbn13": "9781510112988",
-      "sourceUrl": "https://openlibrary.org/works/OL45938311W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:55.552Z"
-    },
-    {
       "id": "gha-ol-worksOL44353650W",
       "title": "Eye of the Needle",
       "author": "Ken Follett",
@@ -1446,21 +1423,6 @@
       "fetchedAt": "2026-12-16T11:49:46.430Z"
     },
     {
-      "id": "gha-ol-worksOL37568402W",
-      "title": "The Familiar",
-      "author": "Leigh Bardugo",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Flatiron Books",
-      "format": "Print / Edition",
-      "pages": 400,
-      "isbn13": "9798885798594",
-      "sourceUrl": "https://openlibrary.org/works/OL37568402W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:55.552Z",
-      "coverUrl": "https://covers.openlibrary.org/b/id/14605764-M.jpg"
-    },
-    {
       "id": "gha-ol-worksOL29050559W",
       "title": "Yellowface",
       "author": "R.F. Kuang",
@@ -1701,21 +1663,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL42396730W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:50:06.753Z"
-    },
-    {
-      "id": "gha-ol-worksOL43847501W",
-      "title": "The magician of Tiger Castle",
-      "author": "Louis Sachar",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Ace",
-      "format": "Print / Edition",
-      "pages": 320,
-      "isbn13": "9780593952306",
-      "sourceUrl": "https://openlibrary.org/works/OL43847501W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:09.089Z",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15111881-M.jpg"
     },
     {
       "id": "gha-ol-worksOL42410494W",
@@ -2491,6 +2438,35 @@
       "sourceUrl": "https://openlibrary.org/works/OL42544987W",
       "source": "github-actions",
       "fetchedAt": "2026-12-20T01:41:28.557Z"
+    },
+    {
+      "id": "gha-ol-worksOL37568402W",
+      "title": "The Familiar",
+      "author": "Leigh Bardugo",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Flatiron Books",
+      "format": "Print / Edition",
+      "pages": 400,
+      "isbn13": "9798885798594",
+      "coverUrl": "https://covers.openlibrary.org/b/id/14605764-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL37568402W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T07:38:12.489Z"
+    },
+    {
+      "id": "gha-ol-worksOL44560079W",
+      "title": "Magician of Tiger Castle",
+      "author": "Louis Sachar",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Welbeck Publishing Group Ltd.",
+      "format": "Print / Edition",
+      "pages": 352,
+      "isbn13": "9781035426591",
+      "sourceUrl": "https://openlibrary.org/works/OL44560079W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T07:38:13.161Z"
     }
   ]
 }
