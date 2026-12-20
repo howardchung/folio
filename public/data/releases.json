@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T22:47:30.170Z",
+  "generatedAt": "2026-12-20T01:41:29.378Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
   "authorsChecked": 3,
   "totalFollowedAuthors": 66,
@@ -36,7 +36,10 @@
     "joe-abercrombie": "2026-12-19T11:10:12.842Z",
     "john-boyne": "2026-12-19T22:47:26.849Z",
     "john-green": "2026-12-19T22:47:28.496Z",
-    "jonathan-stroud": "2026-12-19T22:47:29.718Z"
+    "jonathan-stroud": "2026-12-19T22:47:29.718Z",
+    "ken-follett": "2026-12-20T01:41:27.058Z",
+    "kristin-cashore": "2026-12-20T01:41:28.029Z",
+    "kristin-hannah": "2026-12-20T01:41:28.928Z"
   },
   "releases": [
     {
@@ -474,19 +477,6 @@
       "fetchedAt": "2026-12-16T11:49:43.415Z"
     },
     {
-      "id": "gha-ol-worksOL45342749W",
-      "title": "Circle of Days",
-      "author": "Ken Follett",
-      "releaseDate": "2026-05-07",
-      "releaseDatePrecision": "day",
-      "publisher": "Hachette Aotearoa New Zealand",
-      "format": "Print / Edition",
-      "isbn13": "9781529442380",
-      "sourceUrl": "https://openlibrary.org/works/OL45342749W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:44.946Z"
-    },
-    {
       "id": "gha-ol-worksOL45021883W",
       "title": "Out Law",
       "author": "Jim Butcher",
@@ -772,32 +762,6 @@
       "fetchedAt": "2026-12-16T11:49:49.356Z"
     },
     {
-      "id": "gha-ol-worksOL45910080W",
-      "title": "Canine Osteoarthritis and Chronic Pain",
-      "author": "Kristin Hannah",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Wiley & Sons, Incorporated, John",
-      "format": "Print / Edition",
-      "isbn13": "9781394283217",
-      "sourceUrl": "https://openlibrary.org/works/OL45910080W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:49.863Z"
-    },
-    {
-      "id": "gha-ol-worksOL46107772W",
-      "title": "Christians's Secret of a Happy Life",
-      "author": "Kristin Hannah",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "William Thomas Irvin",
-      "format": "Print / Edition",
-      "isbn13": "9798997708030",
-      "sourceUrl": "https://openlibrary.org/works/OL46107772W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:49.863Z"
-    },
-    {
       "id": "gha-ol-worksOL26443093W",
       "title": "Babel",
       "author": "R.F. Kuang",
@@ -1048,6 +1012,32 @@
       "fetchedAt": "2026-12-19T22:47:27.536Z"
     },
     {
+      "id": "gha-ol-worksOL45910080W",
+      "title": "Canine Osteoarthritis and Chronic Pain",
+      "author": "Kristin Hannah",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Wiley & Sons, Incorporated, John",
+      "format": "Print / Edition",
+      "isbn13": "9781394283217",
+      "sourceUrl": "https://openlibrary.org/works/OL45910080W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T01:41:28.557Z"
+    },
+    {
+      "id": "gha-ol-worksOL46107772W",
+      "title": "Christians's Secret of a Happy Life",
+      "author": "Kristin Hannah",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "William Thomas Irvin",
+      "format": "Print / Edition",
+      "isbn13": "9798997708030",
+      "sourceUrl": "https://openlibrary.org/works/OL46107772W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T01:41:28.557Z"
+    },
+    {
       "id": "gha-ol-worksOL37564113W",
       "title": "Empire of the Damned",
       "author": "Jay Kristoff",
@@ -1061,20 +1051,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL37564113W",
       "source": "github-actions",
       "fetchedAt": "2026-12-19T11:10:09.527Z"
-    },
-    {
-      "id": "gha-ol-worksOL44429608W",
-      "title": "Les Piliers De La Terre",
-      "author": "Ken Follett",
-      "releaseDate": "2025-11-19",
-      "releaseDatePrecision": "day",
-      "publisher": "Glénat",
-      "format": "Print / Edition",
-      "isbn13": "9782344070024",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15146157-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL44429608W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:44.946Z"
     },
     {
       "id": "gha-ol-worksOL46019641W",
@@ -1116,21 +1092,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL44503562W",
       "source": "github-actions",
       "fetchedAt": "2026-12-18T11:42:27.901Z"
-    },
-    {
-      "id": "gha-ol-worksOL44253738W",
-      "title": "Stonehenge",
-      "author": "Ken Follett",
-      "releaseDate": "2025-09-23",
-      "releaseDatePrecision": "day",
-      "publisher": "Lübbe",
-      "format": "Print / Edition",
-      "pages": 672,
-      "isbn13": "9783757701239",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15133177-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL44253738W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:44.946Z"
     },
     {
       "id": "gha-ol-worksOL44071772W",
@@ -1187,7 +1148,7 @@
       "isbn13": "9781035080182",
       "sourceUrl": "https://openlibrary.org/works/OL44353650W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:44.946Z"
+      "fetchedAt": "2026-12-20T01:41:26.890Z"
     },
     {
       "id": "gha-ol-worksOL42457418W",
@@ -1483,34 +1444,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL42983060W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:49:46.430Z"
-    },
-    {
-      "id": "gha-ol-worksOL42411904W",
-      "title": "Nightingale",
-      "author": "Kristin Hannah",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Pan Macmillan",
-      "format": "Print / Edition",
-      "pages": 464,
-      "isbn13": "9781035063338",
-      "sourceUrl": "https://openlibrary.org/works/OL42411904W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:49.863Z"
-    },
-    {
-      "id": "gha-ol-worksOL42544987W",
-      "title": "Summer Island",
-      "author": "Kristin Hannah",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Pan Macmillan",
-      "format": "Print / Edition",
-      "pages": 448,
-      "isbn13": "9781035045945",
-      "sourceUrl": "https://openlibrary.org/works/OL42544987W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:49.863Z"
     },
     {
       "id": "gha-ol-worksOL37568402W",
@@ -2515,6 +2448,49 @@
       "sourceUrl": "https://openlibrary.org/works/OL42407828W",
       "source": "github-actions",
       "fetchedAt": "2026-12-19T22:47:29.084Z"
+    },
+    {
+      "id": "gha-ol-worksOL42395428W",
+      "title": "Circle of Days",
+      "author": "Ken Follett",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Quercus",
+      "format": "Print / Edition",
+      "pages": 700,
+      "isbn13": "9781538772775",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15156827-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL42395428W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T01:41:26.890Z"
+    },
+    {
+      "id": "gha-ol-worksOL42411904W",
+      "title": "Nightingale",
+      "author": "Kristin Hannah",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Pan Macmillan",
+      "format": "Print / Edition",
+      "pages": 464,
+      "isbn13": "9781035063338",
+      "sourceUrl": "https://openlibrary.org/works/OL42411904W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T01:41:28.557Z"
+    },
+    {
+      "id": "gha-ol-worksOL42544987W",
+      "title": "Summer Island",
+      "author": "Kristin Hannah",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "Pan Macmillan",
+      "format": "Print / Edition",
+      "pages": 448,
+      "isbn13": "9781035045945",
+      "sourceUrl": "https://openlibrary.org/works/OL42544987W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-20T01:41:28.557Z"
     }
   ]
 }
