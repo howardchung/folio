@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:05:05.766Z",
+  "generatedAt": "2026-12-21T04:07:26.422Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
   "authorsChecked": 3,
   "totalFollowedAuthors": 66,
@@ -51,7 +51,10 @@
     "matt-dinniman": "2026-12-20T19:04:39.075Z",
     "michael-j-sullivan": "2026-12-20T23:05:03.144Z",
     "min-jin-lee": "2026-12-20T23:05:04.549Z",
-    "neal-shusterman": "2026-12-20T23:05:05.316Z"
+    "neal-shusterman": "2026-12-20T23:05:05.316Z",
+    "neal-stephenson": "2026-12-21T04:07:23.942Z",
+    "patrick-rothfuss": "2026-12-21T04:07:24.973Z",
+    "pierce-brown": "2026-12-21T04:07:25.970Z"
   },
   "releases": [
     {
@@ -225,7 +228,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15265760-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL27477286W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:05.345Z"
+      "fetchedAt": "2026-12-21T04:07:23.604Z"
     },
     {
       "id": "gha-ol-worksOL46111653W",
@@ -648,20 +651,6 @@
       "fetchedAt": "2026-12-16T11:49:46.896Z"
     },
     {
-      "id": "gha-ol-worksOL46574628W",
-      "title": "Red Rising (Artist Edition)",
-      "author": "Pierce Brown",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Lit Escalates",
-      "format": "Print / Edition",
-      "pages": 315,
-      "coverUrl": "https://covers.openlibrary.org/b/id/15285317-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46574628W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:49:47.940Z"
-    },
-    {
       "id": "gha-ol-worksOL45607440W",
       "title": "The Wild Zone",
       "author": "Rick Riordan",
@@ -1040,6 +1029,20 @@
       "fetchedAt": "2026-12-20T19:04:39.075Z"
     },
     {
+      "id": "gha-ol-worksOL46574628W",
+      "title": "Red Rising (Artist Edition)",
+      "author": "Pierce Brown",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Lit Escalates",
+      "format": "Print / Edition",
+      "pages": 315,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15285317-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46574628W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-21T04:07:25.784Z"
+    },
+    {
       "id": "gha-ol-worksOL37564113W",
       "title": "Empire of the Damned",
       "author": "Jay Kristoff",
@@ -1398,21 +1401,6 @@
       "sourceUrl": "https://openlibrary.org/works/OL44578038W",
       "source": "github-actions",
       "fetchedAt": "2026-12-16T11:50:00.849Z"
-    },
-    {
-      "id": "gha-ol-worksOL45837235W",
-      "title": "Anathem",
-      "author": "Neal Stephenson",
-      "releaseDate": "2025",
-      "releaseDatePrecision": "year",
-      "publisher": "Paladin",
-      "format": "Print / Edition",
-      "pages": 960,
-      "isbn13": "9786069611012",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15242494-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45837235W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-16T11:50:05.345Z"
     },
     {
       "id": "gha-ol-worksOL42426723W",
@@ -2464,6 +2452,21 @@
       "sourceUrl": "https://openlibrary.org/works/OL37627253W",
       "source": "github-actions",
       "fetchedAt": "2026-12-20T23:05:05.168Z"
+    },
+    {
+      "id": "gha-ol-worksOL25225536W",
+      "title": "Polostan",
+      "author": "Neal Stephenson",
+      "releaseDate": "2025",
+      "releaseDatePrecision": "year",
+      "publisher": "HarperCollins Publishers",
+      "format": "Print / Edition",
+      "pages": 460,
+      "isbn13": "9780008262624",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15087684-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL25225536W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-21T04:07:23.604Z"
     }
   ]
 }
