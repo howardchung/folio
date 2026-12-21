@@ -43,8 +43,8 @@ const WORKFLOW_SNIPPET = `name: Fetch New Author Releases
 
 on:
   schedule:
-    # Run every hour (1 of 24 staggered batches per run)
-    - cron: '0 * * * *'
+    # Run hourly at an off-peak minute to avoid top-of-the-hour cron contention
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       batch_size:
@@ -71,7 +71,8 @@ jobs:
         env:
           GOOGLE_BOOKS_API_KEY: \${{ secrets.GOOGLE_BOOKS_API_KEY }}
           BATCH_COUNT: '24'
-          MAX_AUTHORS_PER_RUN: '50'
+          REFRESH_INTERVAL_HOURS: '24'
+          MAX_AUTHORS_PER_RUN: '10'
           BATCH_SIZE: \${{ inputs.batch_size }}
         run: node scripts/fetch-new-releases.mjs
       - name: Commit updated release feed

@@ -227,6 +227,13 @@ export default function App() {
     const stored = loadJson<{ generatedAt?: string }>(STORAGE_KEYS.feedMeta, {}).generatedAt;
     return stored?.trim() ? stored : undefined;
   });
+  const [authorLastChecked, setAuthorLastChecked] = useState<Record<string, string>>(() => {
+    const stored = loadJson<{ authorLastChecked?: Record<string, string> }>(
+      STORAGE_KEYS.feedMeta,
+      {}
+    ).authorLastChecked;
+    return stored && typeof stored === 'object' ? stored : {};
+  });
   const [githubToken, setGithubToken] = useState<string>(initialTokenBoot.token);
   const [githubConfig, setGithubConfig] = useState<GitHubSyncConfig>(() => {
     const stored = loadJson<Partial<GitHubSyncConfig>>(STORAGE_KEYS.github, {});
@@ -535,13 +542,25 @@ export default function App() {
         cfg.customFeedUrl?.trim() ||
         `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/public/data/releases.json`;
 
-      const applyManifest = (manifest: { generatedAt?: string; releases?: ReleaseBook[] }) => {
+      const applyManifest = (manifest: {
+        generatedAt?: string;
+        authorLastChecked?: Record<string, string>;
+        releases?: ReleaseBook[];
+      }) => {
         mergeReleases(manifest.releases || [], true);
         const nextGeneratedAt = manifest.generatedAt?.trim() ? manifest.generatedAt : undefined;
+        const nextAuthorLastChecked =
+          manifest.authorLastChecked && typeof manifest.authorLastChecked === 'object'
+            ? manifest.authorLastChecked
+            : {};
         setFeedGeneratedAt(nextGeneratedAt);
+        setAuthorLastChecked(nextAuthorLastChecked);
         localStorage.setItem(
           STORAGE_KEYS.feedMeta,
-          JSON.stringify({ generatedAt: nextGeneratedAt })
+          JSON.stringify({
+            generatedAt: nextGeneratedAt,
+            authorLastChecked: nextAuthorLastChecked,
+          })
         );
       };
 
@@ -1032,6 +1051,7 @@ export default function App() {
           <AuthorsView
             authorSummaries={authorSummaries}
             releases={releases}
+            authorLastChecked={authorLastChecked}
             onToggleFollow={handleToggleFollow}
             onFollowMultiple={(names) => {
               followAuthorsByName(names);

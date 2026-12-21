@@ -8,8 +8,9 @@
  * Writes: public/data/releases.json (merged incremental release feed)
  *
  * Each hourly run checks 1 of 24 staggered batches of followed authors—prioritizing
- * never-checked authors first, then the oldest-checked authors—so large
- * libraries rotate cleanly without hitting API rate limits or job timeouts.
+ * never-checked authors first, then the oldest-checked authors—and automatically
+ * scales up (up to MAX_AUTHORS_PER_RUN) to catch up on any authors overdue past
+ * REFRESH_INTERVAL_HOURS if GitHub Actions drops scheduled runs.
  */
 
 import fs from 'node:fs/promises';
@@ -27,7 +28,11 @@ const BATCH_COUNT = Math.max(
 );
 const MAX_AUTHORS_PER_RUN = Math.max(
   1,
-  Number.parseInt(process.env.MAX_AUTHORS_PER_RUN || '50', 10) || 50
+  Number.parseInt(process.env.MAX_AUTHORS_PER_RUN || '10', 10) || 10
+);
+const REFRESH_INTERVAL_HOURS = Math.max(
+  1,
+  Number.parseInt(process.env.REFRESH_INTERVAL_HOURS || '24', 10) || 24
 );
 const EXPLICIT_BATCH_SIZE = Number.parseInt(process.env.BATCH_SIZE || '', 10);
 
@@ -320,13 +325,23 @@ async function main() {
     return a.id.localeCompare(b.id);
   });
 
+  const staleCutoffMs = Date.now() - REFRESH_INTERVAL_HOURS * 60 * 60 * 1000;
+  const overdueCount = sortedAuthors.reduce((count, author) => {
+    const ts = nextAuthorLastChecked[author.id];
+    if (!ts) return count + 1;
+    const parsedMs = Date.parse(ts);
+    if (Number.isNaN(parsedMs) || parsedMs <= staleCutoffMs) return count + 1;
+    return count;
+  }, 0);
+
+  const minBatchSize =
+    activeAuthors.length === 0
+      ? 0
+      : Math.max(1, Math.ceil(activeAuthors.length / BATCH_COUNT));
   const autoBatchSize =
     activeAuthors.length === 0
       ? 0
-      : Math.min(
-          MAX_AUTHORS_PER_RUN,
-          Math.max(1, Math.ceil(activeAuthors.length / BATCH_COUNT))
-        );
+      : Math.min(MAX_AUTHORS_PER_RUN, Math.max(minBatchSize, overdueCount));
   const batchSize =
     Number.isFinite(EXPLICIT_BATCH_SIZE) && EXPLICIT_BATCH_SIZE > 0
       ? Math.min(activeAuthors.length, EXPLICIT_BATCH_SIZE)
@@ -334,7 +349,7 @@ async function main() {
 
   const batch = sortedAuthors.slice(0, batchSize);
   console.log(
-    `Selected staggered batch of ${batch.length} / ${activeAuthors.length} followed authors (batches=${BATCH_COUNT}, cap=${MAX_AUTHORS_PER_RUN}).`
+    `Selected staggered batch of ${batch.length} / ${activeAuthors.length} followed authors (overdue=${overdueCount}, refreshIntervalHours=${REFRESH_INTERVAL_HOURS}, batches=${BATCH_COUNT}, cap=${MAX_AUTHORS_PER_RUN}).`
   );
 
   // Track which checked authors fetched cleanly so we only replace their prior releases on success

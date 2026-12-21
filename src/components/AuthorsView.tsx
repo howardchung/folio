@@ -15,15 +15,29 @@ import { formatReleaseDate, getReleaseTiming, normalizeAuthorId } from '../data/
 interface AuthorsViewProps {
   authorSummaries: AuthorSummary[];
   releases: ReleaseBook[];
+  authorLastChecked: Record<string, string>;
   onToggleFollow: (authorName: string) => void;
   onFollowMultiple: (authorNames: string[]) => void;
   onAddCustomAuthor: (authorName: string) => void;
   onDownloadStateFile: () => void;
 }
 
+function formatLastChecked(iso?: string): string | null {
+  if (!iso) return null;
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return null;
+  return dt.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 export const AuthorsView: React.FC<AuthorsViewProps> = ({
   authorSummaries,
   releases,
+  authorLastChecked,
   onToggleFollow,
   onFollowMultiple,
   onAddCustomAuthor,
@@ -200,6 +214,8 @@ export const AuthorsView: React.FC<AuthorsViewProps> = ({
             const upcomingRelease = authorReleases
               .filter((r) => getReleaseTiming(r.releaseDate).isUpcoming)
               .sort((a, b) => a.releaseDate.localeCompare(b.releaseDate))[0];
+            const lastCheckedIso = authorLastChecked[author.id];
+            const formattedLastChecked = formatLastChecked(lastCheckedIso);
             const isExpanded = expandedAuthorId === author.id;
 
             return (
@@ -240,6 +256,21 @@ export const AuthorsView: React.FC<AuthorsViewProps> = ({
                           </span>
                         </>
                       )}
+                      {formattedLastChecked ? (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span
+                            title={`Last release check: ${new Date(lastCheckedIso).toLocaleString()}`}
+                          >
+                            Updated {formattedLastChecked}
+                          </span>
+                        </>
+                      ) : author.isFollowing ? (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>Not checked yet</span>
+                        </>
+                      ) : null}
                     </div>
                   </div>
 
