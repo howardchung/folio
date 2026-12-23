@@ -229,16 +229,22 @@ export async function fetchGitHubActionsFeed(customUrl?: string): Promise<Releas
  */
 export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<ReleaseBook[]> {
   const uniqueAuthors = Array.from(new Set(authorNames.map((a) => a.trim()).filter(Boolean))).slice(0, 12);
-  const currentYear = new Date().getFullYear();
-  const minYear = currentYear - 2;
-  const fetchedAt = new Date().toISOString();
+  const now = new Date();
+  const targetYear = now.getUTCFullYear();
+  const targetMonth = now.getUTCMonth() - 3;
+  const lastDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  const cutoff = new Date(Date.UTC(targetYear, targetMonth, Math.min(now.getUTCDate(), lastDay)));
+  const cutoffDate = cutoff.toISOString().slice(0, 10);
+  const cutoffMonth = cutoff.toISOString().slice(0, 7);
+  const cutoffYear = cutoff.getUTCFullYear();
+  const fetchedAt = now.toISOString();
   const results: ReleaseBook[] = [];
   const seenKeys = new Set<string>();
 
   await Promise.all(
     uniqueAuthors.map(async (author) => {
       try {
-        const gbUrl = `https://www.googleapis.com/books/v1/volumes?q=inauthor:${encodeURIComponent(`"${author}"`)}&orderBy=newest&maxResults=6&printType=books&langRestrict=en`;
+        const gbUrl = `https://www.googleapis.com/books/v1/volumes?q=inauthor:${encodeURIComponent(`"${author}"`)}&orderBy=newest&maxResults=40&printType=books&langRestrict=en`;
         const res = await fetch(gbUrl);
         if (!res.ok) return;
         const json = (await res.json()) as {
@@ -273,8 +279,13 @@ export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<Re
           const normDate = normalizePublishedDate(info.publishedDate);
           if (!normDate) continue;
 
-          const year = Number.parseInt(normDate.date.slice(0, 4), 10);
-          if (year < minYear) continue;
+          const isWithinCutoff =
+            normDate.precision === 'day'
+              ? normDate.date >= cutoffDate
+              : normDate.precision === 'month'
+                ? normDate.date >= cutoffMonth
+                : Number.parseInt(normDate.date.slice(0, 4), 10) >= cutoffYear;
+          if (!isWithinCutoff) continue;
 
           const normalizedTitle = info.title
             .toLowerCase()

@@ -19,8 +19,50 @@ import path from 'node:path';
 const STATE_PATH = path.resolve(process.cwd(), 'data/folio-state.json');
 const OUTPUT_PATH = path.resolve(process.cwd(), 'public/data/releases.json');
 const API_KEY = process.env.GOOGLE_BOOKS_API_KEY || '';
-const CURRENT_YEAR = new Date().getUTCFullYear();
-const MIN_YEAR = CURRENT_YEAR - 1;
+const LOOKBACK_MONTHS = Math.max(
+  1,
+  Number.parseInt(process.env.LOOKBACK_MONTHS || '3', 10) || 3
+);
+const GOOGLE_BOOKS_MAX_RESULTS = 40;
+const OPEN_LIBRARY_LIMIT = 40;
+
+function getLookbackCutoff(months) {
+  const now = new Date();
+  const targetYear = now.getUTCFullYear();
+  const targetMonth = now.getUTCMonth() - months;
+  const lastDayOfTargetMonth = new Date(
+    Date.UTC(targetYear, targetMonth + 1, 0)
+  ).getUTCDate();
+  const clampedDay = Math.min(now.getUTCDate(), lastDayOfTargetMonth);
+  const cutoff = new Date(Date.UTC(targetYear, targetMonth, clampedDay));
+  return {
+    isoDate: cutoff.toISOString().slice(0, 10),
+    isoMonth: cutoff.toISOString().slice(0, 7),
+    year: cutoff.getUTCFullYear(),
+  };
+}
+
+const LOOKBACK_CUTOFF = getLookbackCutoff(LOOKBACK_MONTHS);
+
+function isWithinLookback(dateStr, precision) {
+  if (!dateStr || typeof dateStr !== 'string') return false;
+  const trimmed = dateStr.trim();
+  const resolvedPrecision =
+    precision ||
+    (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+      ? 'day'
+      : /^\d{4}-\d{2}$/.test(trimmed)
+        ? 'month'
+        : 'year');
+  if (resolvedPrecision === 'day') {
+    return trimmed.slice(0, 10) >= LOOKBACK_CUTOFF.isoDate;
+  }
+  if (resolvedPrecision === 'month') {
+    return trimmed.slice(0, 7) >= LOOKBACK_CUTOFF.isoMonth;
+  }
+  const year = Number.parseInt(trimmed.slice(0, 4), 10);
+  return !Number.isNaN(year) && year >= LOOKBACK_CUTOFF.year;
+}
 
 const BATCH_COUNT = Math.max(
   1,
@@ -90,7 +132,7 @@ async function fetchFromGoogleBooks(authorName) {
   const params = new URLSearchParams({
     q: `inauthor:"${authorName}"`,
     orderBy: 'newest',
-    maxResults: '10',
+    maxResults: String(GOOGLE_BOOKS_MAX_RESULTS),
     printType: 'books',
     langRestrict: 'en',
   });
@@ -128,8 +170,7 @@ async function fetchFromGoogleBooks(authorName) {
     const norm = normalizeDate(info.publishedDate);
     if (!norm) continue;
 
-    const year = Number.parseInt(norm.date.slice(0, 4), 10);
-    if (year < MIN_YEAR) continue;
+    if (!isWithinLookback(norm.date, norm.precision)) continue;
 
     const isbn13 = info.industryIdentifiers?.find((i) => i.type === 'ISBN_13')?.identifier;
     const rawCover = info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail;
@@ -160,7 +201,7 @@ async function fetchFromGoogleBooks(authorName) {
 async function fetchFromOpenLibrary(authorName) {
   const url = `https://openlibrary.org/search.json?author=${encodeURIComponent(
     authorName
-  )}&language=eng&sort=new&limit=8&fields=key,title,author_name,first_publish_year,publish_date,publisher,isbn,number_of_pages_median,cover_i,language`;
+  )}&language=eng&sort=new&limit=${OPEN_LIBRARY_LIMIT}&fields=key,title,author_name,first_publish_year,publish_date,publisher,isbn,number_of_pages_median,cover_i,language`;
 
   const res = await fetch(url, {
     headers: { 'User-Agent': 'FolioReleaseTracker/1.0 (GitHub Actions)' },
@@ -187,15 +228,18 @@ async function fetchFromOpenLibrary(authorName) {
     let bestDate = null;
     for (const raw of candidateDates) {
       const parsed = normalizeDate(raw);
-      if (parsed) {
-        const yr = Number.parseInt(parsed.date.slice(0, 4), 10);
-        if (yr >= MIN_YEAR && (!bestDate || parsed.date > bestDate.date)) {
+      if (parsed && isWithinLookback(parsed.date, parsed.precision)) {
+        if (!bestDate || parsed.date > bestDate.date) {
           bestDate = parsed;
         }
       }
     }
 
-    if (!bestDate && doc.first_publish_year && doc.first_publish_year >= MIN_YEAR) {
+    if (
+      !bestDate &&
+      doc.first_publish_year &&
+      isWithinLookback(String(doc.first_publish_year), 'year')
+    ) {
       bestDate = { date: String(doc.first_publish_year), precision: 'year' };
     }
     if (!bestDate) continue;
@@ -373,7 +417,7 @@ async function main() {
   }
 
   // Merge: keep valid existing releases for active authors NOT replaced in this run,
-  // drop releases from unfollowed authors or older than MIN_YEAR, then add fresh batch results.
+  // drop releases from unfollowed authors or older than LOOKBACK_MONTHS, then add fresh batch results.
   const deduped = new Map();
 
   for (const rel of existing.releases) {
@@ -381,8 +425,7 @@ async function main() {
     const relAuthorId = normalizeAuthorId(rel.author);
     if (!activeAuthorIds.has(relAuthorId)) continue;
     if (successfullyCheckedIds.has(relAuthorId)) continue;
-    const year = Number.parseInt(String(rel.releaseDate).slice(0, 4), 10);
-    if (!Number.isNaN(year) && year < MIN_YEAR) continue;
+    if (!isWithinLookback(String(rel.releaseDate), rel.releaseDatePrecision)) continue;
     mergeReleaseEntry(deduped, rel);
   }
 
