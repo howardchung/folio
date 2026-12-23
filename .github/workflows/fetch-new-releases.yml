@@ -35,7 +35,7 @@ jobs:
           GOOGLE_BOOKS_API_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
           BATCH_COUNT: '24'
           REFRESH_INTERVAL_HOURS: '24'
-          MAX_AUTHORS_PER_RUN: '10'
+          MAX_AUTHORS_PER_RUN: '20'
           BATCH_SIZE: ${{ inputs.batch_size }}
         run: node scripts/fetch-new-releases.mjs
 

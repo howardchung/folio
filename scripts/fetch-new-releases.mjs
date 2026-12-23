@@ -70,7 +70,7 @@ const BATCH_COUNT = Math.max(
 );
 const MAX_AUTHORS_PER_RUN = Math.max(
   1,
-  Number.parseInt(process.env.MAX_AUTHORS_PER_RUN || '10', 10) || 10
+  Number.parseInt(process.env.MAX_AUTHORS_PER_RUN || '20', 10) || 20
 );
 const REFRESH_INTERVAL_HOURS = Math.max(
   1,
