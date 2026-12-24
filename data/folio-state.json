@@ -1,8 +1,24 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-16T11:48:48.809Z",
+  "updatedAt": "2026-12-24T21:33:09.980Z",
   "books": [
+    {
+      "id": "bk-rel-gha-ol-worksOL45967280W",
+      "title": "Blythin Castle",
+      "author": "Michael J. Sullivan",
+      "status": "to-read",
+      "rating": 0,
+      "dateAdded": "2026-12-24",
+      "yearPublished": 2027,
+      "isbn13": "9781966662099",
+      "publisher": "Riyria Enterprises, LLC",
+      "shelves": [
+        "upcoming-release"
+      ],
+      "sourceUrl": "https://openlibrary.org/works/OL45967280W",
+      "source": "release"
+    },
     {
       "id": "gr-234746583",
       "title": "Kiss Slay Replay",
