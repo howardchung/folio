@@ -124,13 +124,47 @@ function normalizeTitleKey(author, title) {
   return `${cleanAuthor}::${cleanTitle}`;
 }
 
+function normalizeNameTokens(name) {
+  return String(name || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function matchesAuthorName(candidate, targetAuthor) {
+  const targetTokens = normalizeNameTokens(targetAuthor);
+  const candTokens = normalizeNameTokens(candidate);
+  if (targetTokens.length === 0 || candTokens.length === 0) return false;
+
+  const targetLast = targetTokens[targetTokens.length - 1];
+  if (!candTokens.includes(targetLast)) return false;
+
+  if (targetTokens.length === 1) return true;
+
+  const targetFirst = targetTokens[0];
+  const otherCandTokens = candTokens.filter((t) => t !== targetLast);
+  if (otherCandTokens.length === 0) return false;
+
+  return otherCandTokens.some((t) =>
+    targetFirst.length === 1
+      ? t.startsWith(targetFirst)
+      : t === targetFirst || (t.length === 1 && targetFirst.startsWith(t))
+  );
+}
+
 async function fetchFromGoogleBooks(authorName) {
   if (googleBooksRateLimited) {
     return { ok: false, items: [] };
   }
 
+  // Note: Google Books breaks `orderBy=newest` when `inauthor:` is quoted, returning
+  // 0 or ancient unrelated volumes. Keep it unquoted and verify the author client-side.
   const params = new URLSearchParams({
-    q: `inauthor:"${authorName}"`,
+    q: `inauthor:${authorName}`,
     orderBy: 'newest',
     maxResults: String(GOOGLE_BOOKS_MAX_RESULTS),
     printType: 'books',
@@ -153,7 +187,6 @@ async function fetchFromGoogleBooks(authorName) {
   }
 
   const data = await res.json();
-  const lastName = authorName.toLowerCase().split(/\s+/).slice(-1)[0];
   const items = [];
 
   for (const vol of data.items || []) {
@@ -163,7 +196,7 @@ async function fetchFromGoogleBooks(authorName) {
       continue;
     }
     const authorMatch = (info.authors || []).some((a) =>
-      a.toLowerCase().includes(lastName)
+      matchesAuthorName(a, authorName)
     );
     if (!authorMatch) continue;
 
@@ -199,9 +232,11 @@ async function fetchFromGoogleBooks(authorName) {
 }
 
 async function fetchFromOpenLibrary(authorName) {
+  // Omit `language=eng` from the query because upcoming/pre-release Open Library works
+  // often have an empty `language` array; filter out explicitly non-English docs below.
   const url = `https://openlibrary.org/search.json?author=${encodeURIComponent(
     authorName
-  )}&language=eng&sort=new&limit=${OPEN_LIBRARY_LIMIT}&fields=key,title,author_name,first_publish_year,publish_date,publisher,isbn,number_of_pages_median,cover_i,language`;
+  )}&sort=new&limit=${OPEN_LIBRARY_LIMIT}&fields=key,title,author_name,first_publish_year,publish_date,publisher,isbn,number_of_pages_median,cover_i,language`;
 
   const res = await fetch(url, {
     headers: { 'User-Agent': 'FolioReleaseTracker/1.0 (GitHub Actions)' },
@@ -212,15 +247,19 @@ async function fetchFromOpenLibrary(authorName) {
   }
 
   const data = await res.json();
-  const lastName = authorName.toLowerCase().split(/\s+/).slice(-1)[0];
   const items = [];
 
   for (const doc of data.docs || []) {
     if (!doc.title) continue;
     const languages = Array.isArray(doc.language) ? doc.language : [];
-    if (!languages.some((l) => String(l).toLowerCase() === 'eng')) continue;
+    if (
+      languages.length > 0 &&
+      !languages.some((l) => String(l).toLowerCase() === 'eng')
+    ) {
+      continue;
+    }
     const authorMatch = (doc.author_name || []).some((a) =>
-      a.toLowerCase().includes(lastName)
+      matchesAuthorName(a, authorName)
     );
     if (!authorMatch) continue;
 

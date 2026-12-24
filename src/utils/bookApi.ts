@@ -223,6 +223,38 @@ export async function fetchGitHubActionsFeed(customUrl?: string): Promise<Releas
   return (await res.json()) as ReleaseFeedManifest;
 }
 
+function normalizeAuthorTokens(name: string): string[] {
+  return name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function matchesAuthorName(candidate: string, targetAuthor: string): boolean {
+  const targetTokens = normalizeAuthorTokens(targetAuthor);
+  const candTokens = normalizeAuthorTokens(candidate);
+  if (targetTokens.length === 0 || candTokens.length === 0) return false;
+
+  const targetLast = targetTokens[targetTokens.length - 1];
+  if (!candTokens.includes(targetLast)) return false;
+
+  if (targetTokens.length === 1) return true;
+
+  const targetFirst = targetTokens[0];
+  const otherCandTokens = candTokens.filter((t) => t !== targetLast);
+  if (otherCandTokens.length === 0) return false;
+
+  return otherCandTokens.some((t) =>
+    targetFirst.length === 1
+      ? t.startsWith(targetFirst)
+      : t === targetFirst || (t.length === 1 && targetFirst.startsWith(t))
+  );
+}
+
 /**
  * Live browser fallback that queries Google Books & Open Library for recent/upcoming
  * titles by the user's followed authors on demand.
@@ -244,7 +276,7 @@ export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<Re
   await Promise.all(
     uniqueAuthors.map(async (author) => {
       try {
-        const gbUrl = `https://www.googleapis.com/books/v1/volumes?q=inauthor:${encodeURIComponent(`"${author}"`)}&orderBy=newest&maxResults=40&printType=books&langRestrict=en`;
+        const gbUrl = `https://www.googleapis.com/books/v1/volumes?q=inauthor:${encodeURIComponent(author)}&orderBy=newest&maxResults=40&printType=books&langRestrict=en`;
         const res = await fetch(gbUrl);
         if (!res.ok) return;
         const json = (await res.json()) as {
@@ -272,7 +304,7 @@ export async function fetchLiveAuthorReleases(authorNames: string[]): Promise<Re
 
           // Ensure author matches reasonably closely
           const matchedAuthor = (info.authors || []).some((a) =>
-            a.toLowerCase().includes(author.toLowerCase().split(' ').slice(-1)[0])
+            matchesAuthorName(a, author)
           );
           if (!matchedAuthor) continue;
 
