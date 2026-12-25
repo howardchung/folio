@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-25T06:03:59.038Z",
+  "updatedAt": "2026-12-25T06:30:33.727Z",
   "books": [
+    {
+      "id": "bk-rel-gha-ol-worksOL45966961W",
+      "title": "Mirror Mirror",
+      "author": "Jim Butcher",
+      "status": "to-read",
+      "rating": 0,
+      "dateAdded": "2026-12-25",
+      "yearPublished": 2027,
+      "shelves": [
+        "upcoming-release"
+      ],
+      "sourceUrl": "https://openlibrary.org/works/OL45966961W",
+      "source": "release"
+    },
     {
       "id": "bk-rel-gha-gb-2_wOEgAAQBAJ",
       "title": "The Deep and Secret Things",
