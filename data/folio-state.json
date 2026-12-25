@@ -1,8 +1,26 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-24T21:33:09.980Z",
+  "updatedAt": "2026-12-25T06:03:21.778Z",
   "books": [
+    {
+      "id": "bk-rel-gha-gb-rjMAEgAAQBAJ",
+      "title": "Untitled PWAC",
+      "author": "Jay Kristoff",
+      "status": "to-read",
+      "rating": 0,
+      "dateAdded": "2026-12-25",
+      "yearPublished": 2027,
+      "isbn13": "9781250333780",
+      "publisher": "St. Martin's Press",
+      "shelves": [
+        "upcoming-release"
+      ],
+      "notes": "Untitled PWAC by Anonymous PWAC is a forthcoming title from St. Martin's Press.",
+      "coverUrl": "https://books.google.com/books/content?id=rjMAEgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=rjMAEgAAQBAJ&dq=inauthor:Jay+Kristoff&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "release"
+    },
     {
       "id": "bk-rel-gha-ol-worksOL45967280W",
       "title": "Blythin Castle",
