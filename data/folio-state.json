@@ -1,8 +1,25 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-25T06:03:21.778Z",
+  "updatedAt": "2026-12-25T06:03:32.260Z",
   "books": [
+    {
+      "id": "bk-rel-gha-gb-psaf0gEACAAJ",
+      "title": "Forbidden Mountain",
+      "author": "Brandon Mull",
+      "status": "to-read",
+      "rating": 0,
+      "dateAdded": "2026-12-25",
+      "yearPublished": 2027,
+      "isbn13": "9798295210365",
+      "publisher": "Yearling",
+      "shelves": [
+        "upcoming-release"
+      ],
+      "notes": "Every Anoran child dreams of the day they will enter the sacred bonding hut and match with a guardian--a spiritual guide who grants magically enhanced abilities. A lucky few will bond with Advocates, who promise greatness and glory. Others…",
+      "sourceUrl": "http://books.google.com/books?id=psaf0gEACAAJ&dq=inauthor:Brandon+Mull&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "release"
+    },
     {
       "id": "bk-rel-gha-gb-rjMAEgAAQBAJ",
       "title": "Untitled PWAC",
