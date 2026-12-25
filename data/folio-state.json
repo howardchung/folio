@@ -1,8 +1,26 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-25T06:03:32.260Z",
+  "updatedAt": "2026-12-25T06:03:59.038Z",
   "books": [
+    {
+      "id": "bk-rel-gha-gb-2_wOEgAAQBAJ",
+      "title": "The Deep and Secret Things",
+      "author": "Ken Follett",
+      "status": "to-read",
+      "rating": 0,
+      "dateAdded": "2026-12-25",
+      "yearPublished": 2027,
+      "isbn13": "9781538787038",
+      "publisher": "Hachette UK",
+      "shelves": [
+        "upcoming-release"
+      ],
+      "notes": "The next novel from New York Times bestselling author Ken Follett.",
+      "coverUrl": "https://books.google.com/books/content?id=2_wOEgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=2_wOEgAAQBAJ&dq=inauthor:Ken+Follett&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "release"
+    },
     {
       "id": "bk-rel-gha-gb-psaf0gEACAAJ",
       "title": "Forbidden Mountain",
