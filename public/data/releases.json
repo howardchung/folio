@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-25T06:34:20.372Z",
+  "generatedAt": "2026-12-25T14:56:24.636Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
-  "authorsChecked": 16,
+  "authorsChecked": 10,
   "totalFollowedAuthors": 66,
   "authorLastChecked": {
     "amor-towles": "2026-12-24T18:59:54.917Z",
@@ -49,16 +49,16 @@
     "mary-hoffman": "2026-12-25T06:34:18.062Z",
     "mary-roach": "2026-12-25T06:34:19.185Z",
     "matt-dinniman": "2026-12-25T06:34:19.920Z",
-    "michael-j-sullivan": "2026-12-24T11:45:15.794Z",
-    "min-jin-lee": "2026-12-24T11:45:16.615Z",
-    "neal-shusterman": "2026-12-24T11:45:17.440Z",
-    "neal-stephenson": "2026-12-24T11:45:18.325Z",
-    "patrick-rothfuss": "2026-12-24T11:45:19.215Z",
-    "pierce-brown": "2026-12-24T11:45:20.180Z",
-    "r-f-kuang": "2026-12-24T11:45:20.988Z",
-    "randall-munroe": "2026-12-24T11:45:21.784Z",
-    "rebecca-yarros": "2026-12-24T11:45:22.655Z",
-    "rick-riordan": "2026-12-24T11:45:23.685Z",
+    "michael-j-sullivan": "2026-12-25T14:56:14.926Z",
+    "min-jin-lee": "2026-12-25T14:56:15.900Z",
+    "neal-shusterman": "2026-12-25T14:56:16.800Z",
+    "neal-stephenson": "2026-12-25T14:56:17.820Z",
+    "patrick-rothfuss": "2026-12-25T14:56:18.710Z",
+    "pierce-brown": "2026-12-25T14:56:19.895Z",
+    "r-f-kuang": "2026-12-25T14:56:20.795Z",
+    "randall-munroe": "2026-12-25T14:56:21.806Z",
+    "rebecca-yarros": "2026-12-25T14:56:23.193Z",
+    "rick-riordan": "2026-12-25T14:56:24.186Z",
     "robert-galbraith": "2026-12-24T18:59:43.888Z",
     "robert-jackson-bennett": "2026-12-24T18:59:45.044Z",
     "samantha-shannon": "2026-12-24T18:59:46.167Z",
@@ -290,21 +290,6 @@
       "fetchedAt": "2026-12-25T06:34:19.920Z"
     },
     {
-      "id": "gha-gb-pnBF0gEACAAJ",
-      "title": "Katabasis (Collector's Edition)",
-      "author": "R.F. Kuang",
-      "releaseDate": "2027-04-13",
-      "releaseDatePrecision": "day",
-      "publisher": "Harper Voyager",
-      "format": "Hardcover / Edition",
-      "isbn13": "9780063568525",
-      "description": "R. F. Kuang's instant #1 New York Times bestselling novel is now available as a stunning Deluxe Collector's Edition featuring a foil-stamped faux-leather case, stenciled edges, patterned endpapers, bookmark ribbon, and intricate black-and-w…",
-      "coverUrl": "https://books.google.com/books/content?id=pnBF0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=pnBF0gEACAAJ&dq=inauthor:R.F.+Kuang&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:20.988Z"
-    },
-    {
       "id": "gha-gb-psaf0gEACAAJ",
       "title": "Forbidden Mountain",
       "author": "Brandon Mull",
@@ -319,6 +304,21 @@
       "fetchedAt": "2026-12-24T19:00:02.129Z"
     },
     {
+      "id": "gha-gb-pnBF0gEACAAJ",
+      "title": "Katabasis (Collector's Edition)",
+      "author": "R.F. Kuang",
+      "releaseDate": "2027-04-13",
+      "releaseDatePrecision": "day",
+      "publisher": "Harper Voyager",
+      "format": "Hardcover / Edition",
+      "isbn13": "9780063568525",
+      "description": "R. F. Kuang's instant #1 New York Times bestselling novel is now available as a stunning Deluxe Collector's Edition featuring a foil-stamped faux-leather case, stenciled edges, patterned endpapers, bookmark ribbon, and intricate black-and-w…",
+      "coverUrl": "https://books.google.com/books/content?id=pnBF0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=pnBF0gEACAAJ&dq=inauthor:R.F.+Kuang&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:20.795Z"
+    },
+    {
       "id": "gha-ol-worksOL45967280W",
       "title": "Blythin Castle",
       "author": "Michael J. Sullivan",
@@ -329,7 +329,7 @@
       "isbn13": "9781966662099",
       "sourceUrl": "https://openlibrary.org/works/OL45967280W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:15.793Z"
+      "fetchedAt": "2026-12-25T14:56:14.926Z"
     },
     {
       "id": "gha-gb-GPLz0QEACAAJ",
@@ -483,7 +483,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15441920-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45968266W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:17.251Z"
+      "fetchedAt": "2026-12-25T14:56:16.766Z"
     },
     {
       "id": "gha-ol-worksOL44660264W",
@@ -558,7 +558,7 @@
       "coverUrl": "https://books.google.com/books/content?id=M6cA0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=M6cA0gEACAAJ&dq=inauthor:Rebecca+Yarros&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:22.655Z"
+      "fetchedAt": "2026-12-25T14:56:22.683Z"
     },
     {
       "id": "gha-gb-o8InEgAAQBAJ",
@@ -633,21 +633,6 @@
       "fetchedAt": "2026-12-25T06:34:15.041Z"
     },
     {
-      "id": "gha-gb-AY3X0QEACAAJ",
-      "title": "The Best American Science and Nature Writing 2026",
-      "author": "Randall Munroe",
-      "releaseDate": "2026-10-20",
-      "releaseDatePrecision": "day",
-      "publisher": "Mariner Books",
-      "format": "Hardcover / Edition",
-      "isbn13": "9780063414259",
-      "description": "A collection of twenty pieces that represent the best science and nature writing published the previous year and explores our ever-changing world. The Best American series, launched in 1915, is the premier annual showcase for the country's…",
-      "coverUrl": "https://books.google.com/books/content?id=AY3X0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=AY3X0QEACAAJ&dq=inauthor:Randall+Munroe&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:21.783Z"
-    },
-    {
       "id": "gha-gb-mK-5EQAAQBAJ",
       "title": "Fight or Flight (Diary of a Wimpy Kid #21)",
       "author": "Jeff Kinney",
@@ -680,6 +665,21 @@
       "fetchedAt": "2026-12-24T23:38:22.457Z"
     },
     {
+      "id": "gha-gb-AY3X0QEACAAJ",
+      "title": "The Best American Science and Nature Writing 2026",
+      "author": "Randall Munroe",
+      "releaseDate": "2026-10-20",
+      "releaseDatePrecision": "day",
+      "publisher": "Mariner Books",
+      "format": "Hardcover / Edition",
+      "isbn13": "9780063414259",
+      "description": "A collection of twenty pieces that represent the best science and nature writing published the previous year and explores our ever-changing world. The Best American series, launched in 1915, is the premier annual showcase for the country's…",
+      "coverUrl": "https://books.google.com/books/content?id=AY3X0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=AY3X0QEACAAJ&dq=inauthor:Randall+Munroe&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:21.806Z"
+    },
+    {
       "id": "gha-ol-worksOL46111653W",
       "title": "Hunger Games T.5 : Lever de soleil sur la moisson",
       "author": "Suzanne Collins",
@@ -708,22 +708,6 @@
       "sourceUrl": "http://books.google.com/books?id=4eKeEQAAQBAJ&dq=inauthor:V.E.+Schwab&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
       "fetchedAt": "2026-12-24T18:59:52.963Z"
-    },
-    {
-      "id": "gha-gb-uaGvEQAAQBAJ",
-      "title": "D",
-      "author": "Neal Stephenson",
-      "releaseDate": "2026-10-13",
-      "releaseDatePrecision": "day",
-      "publisher": "HarperCollins",
-      "format": "Hardcover / Edition",
-      "pages": 467,
-      "isbn13": "9780062839756",
-      "description": "From Neal Stephenson, the #1 New York Times bestselling author of Polostan and Cryptonomicon, comes the second installment in his monumental Bomb Light series—a gripping tale set on the eve of World War II, as nations race to find and contr…",
-      "coverUrl": "https://books.google.com/books/content?id=uaGvEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
-      "sourceUrl": "https://play.google.com/store/books/details?id=uaGvEQAAQBAJ&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:18.325Z"
     },
     {
       "id": "gha-gb-94LtEQAAQBAJ",
@@ -757,6 +741,22 @@
       "fetchedAt": "2026-12-24T18:59:57.687Z"
     },
     {
+      "id": "gha-gb-uaGvEQAAQBAJ",
+      "title": "D",
+      "author": "Neal Stephenson",
+      "releaseDate": "2026-10-13",
+      "releaseDatePrecision": "day",
+      "publisher": "HarperCollins",
+      "format": "Hardcover / Edition",
+      "pages": 467,
+      "isbn13": "9780062839756",
+      "description": "From Neal Stephenson, the #1 New York Times bestselling author of Polostan and Cryptonomicon, comes the second installment in his monumental Bomb Light series—a gripping tale set on the eve of World War II, as nations race to find and contr…",
+      "coverUrl": "https://books.google.com/books/content?id=uaGvEQAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "sourceUrl": "https://play.google.com/store/books/details?id=uaGvEQAAQBAJ&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:17.820Z"
+    },
+    {
       "id": "gha-gb-7q2i0gEACAAJ",
       "title": "Spaceconomics",
       "author": "Helen Hoang",
@@ -772,6 +772,20 @@
       "fetchedAt": "2026-12-24T23:38:17.906Z"
     },
     {
+      "id": "gha-gb-MKuo0QEACAAJ",
+      "title": "Sleeper Straddle_wild Cards PB",
+      "author": "George R.R. Martin",
+      "releaseDate": "2026-10-08",
+      "releaseDatePrecision": "day",
+      "publisher": "Harper Voyager",
+      "format": "Hardcover / Edition",
+      "isbn13": "9780008410735",
+      "coverUrl": "https://books.google.com/books/content?id=MKuo0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=MKuo0QEACAAJ&dq=inauthor:George+R.R.+Martin&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-24T23:38:16.121Z"
+    },
+    {
       "id": "gha-gb-O4480gEACAAJ",
       "title": "Morning Star",
       "author": "Pierce Brown",
@@ -784,7 +798,7 @@
       "coverUrl": "https://books.google.com/books/content?id=O4480gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=O4480gEACAAJ&dq=inauthor:Pierce+Brown&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:20.179Z"
+      "fetchedAt": "2026-12-25T14:56:19.799Z"
     },
     {
       "id": "gha-gb-u45N0gEACAAJ",
@@ -799,7 +813,7 @@
       "coverUrl": "https://books.google.com/books/content?id=u45N0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=u45N0gEACAAJ&dq=inauthor:Pierce+Brown&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:20.179Z"
+      "fetchedAt": "2026-12-25T14:56:19.799Z"
     },
     {
       "id": "gha-gb-3eo80gEACAAJ",
@@ -814,21 +828,7 @@
       "coverUrl": "https://books.google.com/books/content?id=3eo80gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=3eo80gEACAAJ&dq=inauthor:Pierce+Brown&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:20.179Z"
-    },
-    {
-      "id": "gha-gb-MKuo0QEACAAJ",
-      "title": "Sleeper Straddle_wild Cards PB",
-      "author": "George R.R. Martin",
-      "releaseDate": "2026-10-08",
-      "releaseDatePrecision": "day",
-      "publisher": "Harper Voyager",
-      "format": "Hardcover / Edition",
-      "isbn13": "9780008410735",
-      "coverUrl": "https://books.google.com/books/content?id=MKuo0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=MKuo0QEACAAJ&dq=inauthor:George+R.R.+Martin&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T23:38:16.121Z"
+      "fetchedAt": "2026-12-25T14:56:19.799Z"
     },
     {
       "id": "gha-ol-worksOL45360402W",
@@ -859,66 +859,6 @@
       "fetchedAt": "2026-12-24T19:00:03.076Z"
     },
     {
-      "id": "gha-ol-worksOL45341740W",
-      "title": "American Hagwon",
-      "author": "Min Jin Lee",
-      "releaseDate": "2026-09-29",
-      "releaseDatePrecision": "day",
-      "publisher": "Cardinal",
-      "format": "Print / Edition",
-      "pages": 644,
-      "isbn13": "9781538752036",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15264441-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45341740W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:16.341Z"
-    },
-    {
-      "id": "gha-ol-worksOL45342548W",
-      "title": "Untitled Empyrean (Not Book Four)",
-      "author": "Rebecca Yarros",
-      "releaseDate": "2026-09-29",
-      "releaseDatePrecision": "day",
-      "publisher": "Piatkus",
-      "format": "Print / Edition",
-      "pages": 224,
-      "isbn13": "9780349450612",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15277754-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45342548W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:22.565Z"
-    },
-    {
-      "id": "gha-gb-3PbaEQAAQBAJ",
-      "title": "From the World of Percy Jackson: The Wild Zone",
-      "author": "Rick Riordan",
-      "releaseDate": "2026-09-29",
-      "releaseDatePrecision": "day",
-      "publisher": "Random House",
-      "format": "Hardcover / Edition",
-      "isbn13": "9798217446001",
-      "description": "Ever wonder what goes on at Camp Half-Blood in between Percy Jackson’s legendary quests? Find out in the start of a new series from #1 New York Times bestselling author Rick Riordan and an all-star team of coauthors! In book one, five newbi…",
-      "coverUrl": "https://books.google.com/books/content?id=3PbaEQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=3PbaEQAAQBAJ&dq=inauthor:Rick+Riordan&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:23.516Z"
-    },
-    {
-      "id": "gha-ol-worksOL45954475W",
-      "title": "The Blood of Olympus The Graphic Novel",
-      "author": "Rick Riordan",
-      "releaseDate": "2026-09-29",
-      "releaseDatePrecision": "day",
-      "publisher": "Disney Publishing Worldwide",
-      "format": "Print / Edition",
-      "pages": 192,
-      "isbn13": "9798295206443",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15251626-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45954475W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:23.685Z"
-    },
-    {
       "id": "gha-gb-rDCeEQAAQBAJ",
       "title": "The Weight of Angels",
       "author": "John Boyne",
@@ -935,6 +875,66 @@
       "fetchedAt": "2026-12-25T06:34:06.452Z"
     },
     {
+      "id": "gha-ol-worksOL45341740W",
+      "title": "American Hagwon",
+      "author": "Min Jin Lee",
+      "releaseDate": "2026-09-29",
+      "releaseDatePrecision": "day",
+      "publisher": "Cardinal",
+      "format": "Print / Edition",
+      "pages": 644,
+      "isbn13": "9781538752036",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15264441-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45341740W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:15.900Z"
+    },
+    {
+      "id": "gha-ol-worksOL45342548W",
+      "title": "Untitled Empyrean (Not Book Four)",
+      "author": "Rebecca Yarros",
+      "releaseDate": "2026-09-29",
+      "releaseDatePrecision": "day",
+      "publisher": "Piatkus",
+      "format": "Print / Edition",
+      "pages": 224,
+      "isbn13": "9780349450612",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15277754-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45342548W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:23.193Z"
+    },
+    {
+      "id": "gha-gb-3PbaEQAAQBAJ",
+      "title": "From the World of Percy Jackson: The Wild Zone",
+      "author": "Rick Riordan",
+      "releaseDate": "2026-09-29",
+      "releaseDatePrecision": "day",
+      "publisher": "Random House",
+      "format": "Hardcover / Edition",
+      "isbn13": "9798217446001",
+      "description": "Ever wonder what goes on at Camp Half-Blood in between Percy Jackson’s legendary quests? Find out in the start of a new series from #1 New York Times bestselling author Rick Riordan and an all-star team of coauthors! In book one, five newbi…",
+      "coverUrl": "https://books.google.com/books/content?id=3PbaEQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=3PbaEQAAQBAJ&dq=inauthor:Rick+Riordan&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:24.186Z"
+    },
+    {
+      "id": "gha-ol-worksOL45954475W",
+      "title": "The Blood of Olympus The Graphic Novel",
+      "author": "Rick Riordan",
+      "releaseDate": "2026-09-29",
+      "releaseDatePrecision": "day",
+      "publisher": "Disney Publishing Worldwide",
+      "format": "Print / Edition",
+      "pages": 192,
+      "isbn13": "9798295206443",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15251626-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45954475W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:24.047Z"
+    },
+    {
       "id": "gha-gb-It4h0gEACAAJ",
       "title": "Harry Potter and the Philosopher's Stone - Gryffindor Hogwarts House Edition",
       "author": "J.K. Rowling",
@@ -948,121 +948,6 @@
       "sourceUrl": "http://books.google.com/books?id=It4h0gEACAAJ&dq=inauthor:J.K.+Rowling&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
       "fetchedAt": "2026-12-24T23:38:18.778Z"
-    },
-    {
-      "id": "gha-ol-worksOL46574628W",
-      "title": "Red Rising (Artist Edition)",
-      "author": "Pierce Brown",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Lit Escalates",
-      "format": "Print / Edition",
-      "pages": 315,
-      "coverUrl": "https://covers.openlibrary.org/b/id/15285317-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46574628W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:19.915Z"
-    },
-    {
-      "id": "gha-ol-worksOL45941651W",
-      "title": "Taipei Story",
-      "author": "R.F. Kuang",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "William Morrow",
-      "format": "Print / Edition",
-      "isbn13": "9780063473744",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15249914-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45941651W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:20.742Z"
-    },
-    {
-      "id": "gha-ol-worksOL26443093W",
-      "title": "Babel",
-      "author": "R.F. Kuang",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Harper Voyager",
-      "format": "Print / Edition",
-      "pages": 577,
-      "isbn13": "9782378763589",
-      "coverUrl": "https://covers.openlibrary.org/b/id/12468631-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL26443093W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:20.742Z"
-    },
-    {
-      "id": "gha-ol-worksOL45870364W",
-      "title": "Threshing Day",
-      "author": "Rebecca Yarros",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Entangled: Red Tower Books",
-      "format": "Print / Edition",
-      "pages": 254,
-      "isbn13": "9781682818084",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15260919-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45870364W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:22.565Z"
-    },
-    {
-      "id": "gha-ol-worksOL46075831W",
-      "title": "The Empyrean 5",
-      "author": "Rebecca Yarros",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Aromaeul",
-      "format": "Print / Edition",
-      "isbn13": "9781918299298",
-      "sourceUrl": "https://openlibrary.org/works/OL46075831W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:22.565Z"
-    },
-    {
-      "id": "gha-ol-worksOL46067295W",
-      "title": "El día de la Trilla",
-      "author": "Rebecca Yarros",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Planeta",
-      "format": "Print / Edition",
-      "pages": 304,
-      "isbn13": "9788408326854",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15262261-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46067295W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:22.565Z"
-    },
-    {
-      "id": "gha-ol-worksOL45607440W",
-      "title": "The Wild Zone",
-      "author": "Rick Riordan",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Print / Edition",
-      "pages": 304,
-      "isbn13": "9780241840719",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15261949-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45607440W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:23.685Z"
-    },
-    {
-      "id": "gha-ol-worksOL45025627W",
-      "title": "Wrath of the Triple Goddess",
-      "author": "Rick Riordan",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Disney Hyperion Digital",
-      "format": "Print / Edition",
-      "pages": 322,
-      "isbn13": "9781368107648",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15191827-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45025627W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-24T11:45:23.685Z"
     },
     {
       "id": "gha-gb-pSCp0QEACAAJ",
@@ -1735,6 +1620,121 @@
       "sourceUrl": "https://openlibrary.org/works/OL24848267W",
       "source": "github-actions",
       "fetchedAt": "2026-12-25T06:34:19.831Z"
+    },
+    {
+      "id": "gha-ol-worksOL46574628W",
+      "title": "Red Rising (Artist Edition)",
+      "author": "Pierce Brown",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Lit Escalates",
+      "format": "Print / Edition",
+      "pages": 315,
+      "coverUrl": "https://covers.openlibrary.org/b/id/15285317-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46574628W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:19.895Z"
+    },
+    {
+      "id": "gha-ol-worksOL45941651W",
+      "title": "Taipei Story",
+      "author": "R.F. Kuang",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "William Morrow",
+      "format": "Print / Edition",
+      "isbn13": "9780063473744",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15249914-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45941651W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:20.539Z"
+    },
+    {
+      "id": "gha-ol-worksOL26443093W",
+      "title": "Babel",
+      "author": "R.F. Kuang",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Harper Voyager",
+      "format": "Print / Edition",
+      "pages": 577,
+      "isbn13": "9782378763589",
+      "coverUrl": "https://covers.openlibrary.org/b/id/12468631-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL26443093W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:20.539Z"
+    },
+    {
+      "id": "gha-ol-worksOL45870364W",
+      "title": "Threshing Day",
+      "author": "Rebecca Yarros",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Entangled: Red Tower Books",
+      "format": "Print / Edition",
+      "pages": 254,
+      "isbn13": "9781682818084",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15260919-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45870364W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:23.193Z"
+    },
+    {
+      "id": "gha-ol-worksOL46075831W",
+      "title": "The Empyrean 5",
+      "author": "Rebecca Yarros",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Aromaeul",
+      "format": "Print / Edition",
+      "isbn13": "9781918299298",
+      "sourceUrl": "https://openlibrary.org/works/OL46075831W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:23.193Z"
+    },
+    {
+      "id": "gha-ol-worksOL46067295W",
+      "title": "El día de la Trilla",
+      "author": "Rebecca Yarros",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Planeta",
+      "format": "Print / Edition",
+      "pages": 304,
+      "isbn13": "9788408326854",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15262261-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46067295W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:23.193Z"
+    },
+    {
+      "id": "gha-ol-worksOL45607440W",
+      "title": "The Wild Zone",
+      "author": "Rick Riordan",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Print / Edition",
+      "pages": 304,
+      "isbn13": "9780241840719",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15261949-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45607440W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:24.047Z"
+    },
+    {
+      "id": "gha-ol-worksOL45025627W",
+      "title": "Wrath of the Triple Goddess",
+      "author": "Rick Riordan",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Disney Hyperion Digital",
+      "format": "Print / Edition",
+      "pages": 322,
+      "isbn13": "9781368107648",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15191827-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45025627W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-25T14:56:24.047Z"
     }
   ]
 }
