@@ -1,8 +1,26 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-25T06:30:33.727Z",
+  "updatedAt": "2026-12-25T06:30:58.886Z",
   "books": [
+    {
+      "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
+      "title": "The Last Orbit",
+      "author": "Ben Mezrich",
+      "status": "to-read",
+      "rating": 0,
+      "dateAdded": "2026-12-25",
+      "yearPublished": 2027,
+      "isbn13": "9798893312638",
+      "publisher": "Authors Equity",
+      "shelves": [
+        "upcoming-release"
+      ],
+      "notes": "From the #1 bestselling author of The Accidental Billionaires and Bringing Down the House comes a real-life, race-against-time thriller about the scientists and astronauts preparing—right now—to stop a city-killing asteroid from hitting Ear…",
+      "coverUrl": "https://books.google.com/books/content?id=4pUX0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=4pUX0gEACAAJ&dq=inauthor:Ben+Mezrich&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "release"
+    },
     {
       "id": "bk-rel-gha-ol-worksOL45966961W",
       "title": "Mirror Mirror",
