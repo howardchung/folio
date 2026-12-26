@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T15:47:49.499Z",
+  "generatedAt": "2026-12-26T20:14:02.926Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
-  "authorsChecked": 10,
+  "authorsChecked": 3,
   "totalFollowedAuthors": 66,
   "authorLastChecked": {
     "amor-towles": "2026-12-25T20:42:43.841Z",
@@ -59,9 +59,9 @@
     "randall-munroe": "2026-12-26T15:47:47.216Z",
     "rebecca-yarros": "2026-12-26T15:47:48.080Z",
     "rick-riordan": "2026-12-26T15:47:49.047Z",
-    "robert-galbraith": "2026-12-25T20:42:32.159Z",
-    "robert-jackson-bennett": "2026-12-25T20:42:33.527Z",
-    "samantha-shannon": "2026-12-25T20:42:34.710Z",
+    "robert-galbraith": "2026-12-26T20:14:00.474Z",
+    "robert-jackson-bennett": "2026-12-26T20:14:01.545Z",
+    "samantha-shannon": "2026-12-26T20:14:02.474Z",
     "sarah-j-maas": "2026-12-25T20:42:36.109Z",
     "scott-lynch": "2026-12-25T20:42:37.106Z",
     "shannon-hale": "2026-12-25T20:42:38.077Z",
@@ -931,41 +931,6 @@
       "fetchedAt": "2026-12-26T01:25:08.128Z"
     },
     {
-      "id": "gha-gb-pSCp0QEACAAJ",
-      "title": "The Hallmarked Man",
-      "author": "Robert Galbraith",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Hardcover / Edition",
-      "isbn13": "9781408723807",
-      "sourceUrl": "http://books.google.com/books?id=pSCp0QEACAAJ&dq=inauthor:Robert+Galbraith&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-25T20:42:31.667Z"
-    },
-    {
-      "id": "gha-gb-p5xu0gEACAAJ",
-      "title": "Ruf des Kuckucks",
-      "author": "Robert Galbraith",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Hardcover / Edition",
-      "isbn13": "9783956196386",
-      "sourceUrl": "http://books.google.com/books?id=p5xu0gEACAAJ&dq=inauthor:Robert+Galbraith&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-25T20:42:31.667Z"
-    },
-    {
-      "id": "gha-gb-b7R90gEACAAJ",
-      "title": "An Ana and Din Mysteries",
-      "author": "Robert Jackson Bennett",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Hardcover / Edition",
-      "sourceUrl": "http://books.google.com/books?id=b7R90gEACAAJ&dq=inauthor:Robert+Jackson+Bennett&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-25T20:42:33.356Z"
-    },
-    {
       "id": "gha-ol-worksOL46808758W",
       "title": "Una corte de amonia rota",
       "author": "Sarah J. Maas",
@@ -1716,6 +1681,41 @@
       "sourceUrl": "https://openlibrary.org/works/OL45025627W",
       "source": "github-actions",
       "fetchedAt": "2026-12-26T15:47:48.838Z"
+    },
+    {
+      "id": "gha-gb-pSCp0QEACAAJ",
+      "title": "The Hallmarked Man",
+      "author": "Robert Galbraith",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Hardcover / Edition",
+      "isbn13": "9781408723807",
+      "sourceUrl": "http://books.google.com/books?id=pSCp0QEACAAJ&dq=inauthor:Robert+Galbraith&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-26T20:14:00.474Z"
+    },
+    {
+      "id": "gha-gb-p5xu0gEACAAJ",
+      "title": "Ruf des Kuckucks",
+      "author": "Robert Galbraith",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Hardcover / Edition",
+      "isbn13": "9783956196386",
+      "sourceUrl": "http://books.google.com/books?id=p5xu0gEACAAJ&dq=inauthor:Robert+Galbraith&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-26T20:14:00.474Z"
+    },
+    {
+      "id": "gha-gb-b7R90gEACAAJ",
+      "title": "An Ana and Din Mysteries",
+      "author": "Robert Jackson Bennett",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Hardcover / Edition",
+      "sourceUrl": "http://books.google.com/books?id=b7R90gEACAAJ&dq=inauthor:Robert+Jackson+Bennett&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-26T20:14:01.545Z"
     }
   ]
 }
