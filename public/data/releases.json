@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T13:46:10.514Z",
+  "generatedAt": "2026-12-29T21:24:03.248Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
-  "authorsChecked": 20,
+  "authorsChecked": 6,
   "totalFollowedAuthors": 66,
   "authorLastChecked": {
     "amor-towles": "2026-12-29T04:44:53.391Z",
@@ -27,12 +27,12 @@
     "helen-hoang": "2026-12-29T13:46:08.051Z",
     "j-k-rowling": "2026-12-29T13:46:08.897Z",
     "james-islington": "2026-12-29T13:46:10.062Z",
-    "jay-kristoff": "2026-12-28T11:58:03.511Z",
-    "jeanne-duprau": "2026-12-28T11:58:04.352Z",
-    "jeff-kinney": "2026-12-28T11:58:05.381Z",
-    "jennifer-niven": "2026-12-28T11:58:06.370Z",
-    "jim-butcher": "2026-12-28T11:58:07.326Z",
-    "jodi-picoult": "2026-12-28T11:58:08.344Z",
+    "jay-kristoff": "2026-12-29T21:23:49.304Z",
+    "jeanne-duprau": "2026-12-29T21:23:52.141Z",
+    "jeff-kinney": "2026-12-29T21:23:54.931Z",
+    "jennifer-niven": "2026-12-29T21:23:57.508Z",
+    "jim-butcher": "2026-12-29T21:24:00.408Z",
+    "jodi-picoult": "2026-12-29T21:24:02.796Z",
     "joe-abercrombie": "2026-12-28T22:46:57.375Z",
     "john-boyne": "2026-12-28T22:46:58.890Z",
     "john-green": "2026-12-28T22:47:00.645Z",
@@ -217,21 +217,6 @@
       "fetchedAt": "2026-12-28T22:47:01.531Z"
     },
     {
-      "id": "gha-gb-rjMAEgAAQBAJ",
-      "title": "Untitled PWAC",
-      "author": "Jay Kristoff",
-      "releaseDate": "2027-06",
-      "releaseDatePrecision": "month",
-      "publisher": "St. Martin's Press",
-      "format": "Hardcover / Edition",
-      "isbn13": "9781250333780",
-      "description": "Untitled PWAC by Anonymous PWAC is a forthcoming title from St. Martin's Press.",
-      "coverUrl": "https://books.google.com/books/content?id=rjMAEgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=rjMAEgAAQBAJ&dq=inauthor:Jay+Kristoff&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:03.510Z"
-    },
-    {
       "id": "gha-gb-RTKP0gEACAAJ",
       "title": "The Near Witch - Deluxe Illustrated Edition",
       "author": "V.E. Schwab",
@@ -245,6 +230,21 @@
       "sourceUrl": "http://books.google.com/books?id=RTKP0gEACAAJ&dq=inauthor:V.E.+Schwab&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
       "fetchedAt": "2026-12-29T04:44:51.563Z"
+    },
+    {
+      "id": "gha-gb-rjMAEgAAQBAJ",
+      "title": "Untitled PWAC",
+      "author": "Jay Kristoff",
+      "releaseDate": "2027-06",
+      "releaseDatePrecision": "month",
+      "publisher": "St. Martin's Press",
+      "format": "Hardcover / Edition",
+      "isbn13": "9781250333780",
+      "description": "Untitled PWAC by Anonymous PWAC is a forthcoming title from St. Martin's Press.",
+      "coverUrl": "https://books.google.com/books/content?id=rjMAEgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=rjMAEgAAQBAJ&dq=inauthor:Jay+Kristoff&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:23:47.684Z"
     },
     {
       "id": "gha-gb-AOhX0gEACAAJ",
@@ -426,7 +426,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45966961W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:07.044Z"
+      "fetchedAt": "2026-12-29T21:24:00.408Z"
     },
     {
       "id": "gha-ol-worksOL44849920W",
@@ -513,7 +513,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15130330-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL42409614W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:03.495Z"
+      "fetchedAt": "2026-12-29T21:23:49.304Z"
     },
     {
       "id": "gha-gb-FJww0gEACAAJ",
@@ -631,6 +631,21 @@
       "fetchedAt": "2026-12-28T22:47:13.887Z"
     },
     {
+      "id": "gha-gb-AY3X0QEACAAJ",
+      "title": "The Best American Science and Nature Writing 2026",
+      "author": "Randall Munroe",
+      "releaseDate": "2026-10-20",
+      "releaseDatePrecision": "day",
+      "publisher": "Mariner Books",
+      "format": "Hardcover / Edition",
+      "isbn13": "9780063414259",
+      "description": "A collection of twenty pieces that represent the best science and nature writing published the previous year and explores our ever-changing world. The Best American series, launched in 1915, is the premier annual showcase for the country's…",
+      "coverUrl": "https://books.google.com/books/content?id=AY3X0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=AY3X0QEACAAJ&dq=inauthor:Randall+Munroe&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T04:44:40.192Z"
+    },
+    {
       "id": "gha-gb-pSi7EQAAQBAJ",
       "title": "Fight or Flight: Diary of a Wimpy Kid (21)",
       "author": "Jeff Kinney",
@@ -644,7 +659,7 @@
       "coverUrl": "https://books.google.com/books/content?id=pSi7EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=pSi7EQAAQBAJ&dq=inauthor:Jeff+Kinney&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:05.381Z"
+      "fetchedAt": "2026-12-29T21:23:53.067Z"
     },
     {
       "id": "gha-gb-o6e1EQAAQBAJ",
@@ -660,22 +675,7 @@
       "coverUrl": "https://books.google.com/books/content?id=o6e1EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=o6e1EQAAQBAJ&dq=inauthor:Jeff+Kinney&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:05.381Z"
-    },
-    {
-      "id": "gha-gb-AY3X0QEACAAJ",
-      "title": "The Best American Science and Nature Writing 2026",
-      "author": "Randall Munroe",
-      "releaseDate": "2026-10-20",
-      "releaseDatePrecision": "day",
-      "publisher": "Mariner Books",
-      "format": "Hardcover / Edition",
-      "isbn13": "9780063414259",
-      "description": "A collection of twenty pieces that represent the best science and nature writing published the previous year and explores our ever-changing world. The Best American series, launched in 1915, is the premier annual showcase for the country's…",
-      "coverUrl": "https://books.google.com/books/content?id=AY3X0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=AY3X0QEACAAJ&dq=inauthor:Randall+Munroe&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T04:44:40.192Z"
+      "fetchedAt": "2026-12-29T21:23:53.067Z"
     },
     {
       "id": "gha-ol-worksOL46111653W",
@@ -915,118 +915,6 @@
       "sourceUrl": "http://books.google.com/books?id=It4h0gEACAAJ&dq=inauthor:J.K.+Rowling&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
       "fetchedAt": "2026-12-29T13:46:08.897Z"
-    },
-    {
-      "id": "gha-gb-6Qyj0gEACAAJ",
-      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2",
-      "author": "Jeff Kinney",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Amulet Books",
-      "format": "Hardcover / Edition",
-      "isbn13": "9781419794919",
-      "description": "\"In this second collection of Rowley Jefferson's spooky stories, Rowley invites readers into his strange and hilarious imagination. The book features a series of short, spooky tales involving monstrous insects, a young Grim Reaper, and a lo…",
-      "sourceUrl": "http://books.google.com/books?id=6Qyj0gEACAAJ&dq=inauthor:Jeff+Kinney&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:05.381Z"
-    },
-    {
-      "id": "gha-ol-worksOL45998476W",
-      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2 Indie Exclusive Event Kit",
-      "author": "Jeff Kinney",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Abrams, Inc.",
-      "format": "Print / Edition",
-      "isbn13": "9781419793783",
-      "sourceUrl": "https://openlibrary.org/works/OL45998476W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:04.951Z"
-    },
-    {
-      "id": "gha-ol-worksOL46021831W",
-      "title": "Meet the Newmans",
-      "author": "Jennifer Niven",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Flatiron Books",
-      "format": "Print / Edition",
-      "isbn13": "9781250372444",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15258093-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46021831W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:06.043Z"
-    },
-    {
-      "id": "gha-ol-worksOL45021883W",
-      "title": "Out Law",
-      "author": "Jim Butcher",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Podium Publishing",
-      "format": "Print / Edition",
-      "pages": 208,
-      "isbn13": "9798347030026",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15215101-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45021883W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:07.044Z"
-    },
-    {
-      "id": "gha-ol-worksOL45037139W",
-      "title": "Paranormal Payback",
-      "author": "Jim Butcher",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Ace",
-      "format": "Print / Edition",
-      "pages": 372,
-      "isbn13": "9780593816080",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15200395-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45037139W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:07.044Z"
-    },
-    {
-      "id": "gha-ol-worksOL44802278W",
-      "title": "Twelve Months",
-      "author": "Jim Butcher",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Ace Books",
-      "format": "Print / Edition",
-      "isbn13": "9780593199336",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15163787-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL44802278W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:07.044Z"
-    },
-    {
-      "id": "gha-ol-worksOL45968201W",
-      "title": "Hollow Bones",
-      "author": "Jodi Picoult",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Print / Edition",
-      "isbn13": "9780593726259",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15286594-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45968201W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:08.013Z"
-    },
-    {
-      "id": "gha-ol-worksOL45033701W",
-      "title": "Small Great Things",
-      "author": "Jodi Picoult",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Random House Publishing Group",
-      "format": "Print / Edition",
-      "pages": 496,
-      "isbn13": "9798217298587",
-      "sourceUrl": "https://openlibrary.org/works/OL45033701W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-28T11:58:08.013Z"
     },
     {
       "id": "gha-ol-worksOL46176119W",
@@ -1746,6 +1634,118 @@
       "sourceUrl": "https://openlibrary.org/works/OL45398812W",
       "source": "github-actions",
       "fetchedAt": "2026-12-29T13:46:09.472Z"
+    },
+    {
+      "id": "gha-gb-6Qyj0gEACAAJ",
+      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2",
+      "author": "Jeff Kinney",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Amulet Books",
+      "format": "Hardcover / Edition",
+      "isbn13": "9781419794919",
+      "description": "\"In this second collection of Rowley Jefferson's spooky stories, Rowley invites readers into his strange and hilarious imagination. The book features a series of short, spooky tales involving monstrous insects, a young Grim Reaper, and a lo…",
+      "sourceUrl": "http://books.google.com/books?id=6Qyj0gEACAAJ&dq=inauthor:Jeff+Kinney&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:23:53.067Z"
+    },
+    {
+      "id": "gha-ol-worksOL45998476W",
+      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2 Indie Exclusive Event Kit",
+      "author": "Jeff Kinney",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Abrams, Inc.",
+      "format": "Print / Edition",
+      "isbn13": "9781419793783",
+      "sourceUrl": "https://openlibrary.org/works/OL45998476W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:23:54.931Z"
+    },
+    {
+      "id": "gha-ol-worksOL46021831W",
+      "title": "Meet the Newmans",
+      "author": "Jennifer Niven",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Flatiron Books",
+      "format": "Print / Edition",
+      "isbn13": "9781250372444",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15258093-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46021831W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:23:57.507Z"
+    },
+    {
+      "id": "gha-ol-worksOL45021883W",
+      "title": "Out Law",
+      "author": "Jim Butcher",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Podium Publishing",
+      "format": "Print / Edition",
+      "pages": 208,
+      "isbn13": "9798347030026",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15215101-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45021883W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:24:00.408Z"
+    },
+    {
+      "id": "gha-ol-worksOL45037139W",
+      "title": "Paranormal Payback",
+      "author": "Jim Butcher",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Ace",
+      "format": "Print / Edition",
+      "pages": 372,
+      "isbn13": "9780593816080",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15200395-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45037139W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:24:00.408Z"
+    },
+    {
+      "id": "gha-ol-worksOL44802278W",
+      "title": "Twelve Months",
+      "author": "Jim Butcher",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Ace Books",
+      "format": "Print / Edition",
+      "isbn13": "9780593199336",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15163787-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL44802278W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:24:00.408Z"
+    },
+    {
+      "id": "gha-ol-worksOL45968201W",
+      "title": "Hollow Bones",
+      "author": "Jodi Picoult",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Print / Edition",
+      "isbn13": "9780593726259",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15286594-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45968201W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:24:02.796Z"
+    },
+    {
+      "id": "gha-ol-worksOL45033701W",
+      "title": "Small Great Things",
+      "author": "Jodi Picoult",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Random House Publishing Group",
+      "format": "Print / Edition",
+      "pages": 496,
+      "isbn13": "9798217298587",
+      "sourceUrl": "https://openlibrary.org/works/OL45033701W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-29T21:24:02.796Z"
     }
   ]
 }
