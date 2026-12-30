@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:58:18.682Z",
+  "generatedAt": "2026-12-30T19:15:44.490Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
   "authorsChecked": 20,
   "totalFollowedAuthors": 66,
@@ -7,26 +7,26 @@
     "amor-towles": "2026-12-30T10:58:16.390Z",
     "andy-weir": "2026-12-30T10:58:17.207Z",
     "anthony-doerr": "2026-12-30T10:58:18.231Z",
-    "audrey-niffenegger": "2026-12-29T13:45:51.258Z",
-    "ben-mezrich": "2026-12-29T13:45:52.123Z",
-    "bill-bryson": "2026-12-29T13:45:53.211Z",
-    "blake-crouch": "2026-12-29T13:45:54.300Z",
-    "brandon-mull": "2026-12-29T13:45:55.323Z",
-    "brandon-sanderson": "2026-12-29T13:45:56.279Z",
-    "celeste-ng": "2026-12-29T13:45:57.262Z",
-    "chris-bradford": "2026-12-29T13:45:58.260Z",
-    "christopher-paolini": "2026-12-29T13:45:59.310Z",
-    "dan-brown": "2026-12-29T13:46:00.252Z",
-    "diana-gabaldon": "2026-12-29T13:46:01.279Z",
-    "eoin-colfer": "2026-12-29T13:46:02.166Z",
-    "fredrik-backman": "2026-12-29T13:46:03.086Z",
-    "gabrielle-zevin": "2026-12-29T13:46:04.000Z",
-    "gennifer-choldenko": "2026-12-29T13:46:04.857Z",
-    "george-r-r-martin": "2026-12-29T13:46:05.987Z",
-    "hampton-sides": "2026-12-29T13:46:07.117Z",
-    "helen-hoang": "2026-12-29T13:46:08.051Z",
-    "j-k-rowling": "2026-12-29T13:46:08.897Z",
-    "james-islington": "2026-12-29T13:46:10.062Z",
+    "audrey-niffenegger": "2026-12-30T19:15:24.656Z",
+    "ben-mezrich": "2026-12-30T19:15:25.990Z",
+    "bill-bryson": "2026-12-30T19:15:26.934Z",
+    "blake-crouch": "2026-12-30T19:15:27.932Z",
+    "brandon-mull": "2026-12-30T19:15:28.857Z",
+    "brandon-sanderson": "2026-12-30T19:15:29.782Z",
+    "celeste-ng": "2026-12-30T19:15:30.629Z",
+    "chris-bradford": "2026-12-30T19:15:31.702Z",
+    "christopher-paolini": "2026-12-30T19:15:32.718Z",
+    "dan-brown": "2026-12-30T19:15:33.723Z",
+    "diana-gabaldon": "2026-12-30T19:15:34.629Z",
+    "eoin-colfer": "2026-12-30T19:15:35.814Z",
+    "fredrik-backman": "2026-12-30T19:15:36.761Z",
+    "gabrielle-zevin": "2026-12-30T19:15:37.765Z",
+    "gennifer-choldenko": "2026-12-30T19:15:38.730Z",
+    "george-r-r-martin": "2026-12-30T19:15:39.748Z",
+    "hampton-sides": "2026-12-30T19:15:40.911Z",
+    "helen-hoang": "2026-12-30T19:15:41.875Z",
+    "j-k-rowling": "2026-12-30T19:15:42.938Z",
+    "james-islington": "2026-12-30T19:15:44.038Z",
     "jay-kristoff": "2026-12-29T21:23:49.304Z",
     "jeanne-duprau": "2026-12-29T21:23:52.141Z",
     "jeff-kinney": "2026-12-29T21:23:54.931Z",
@@ -81,7 +81,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968508W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
     },
     {
       "id": "gha-ol-worksOL45968338W",
@@ -92,7 +92,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968338W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
     },
     {
       "id": "gha-ol-worksOL45968505W",
@@ -103,7 +103,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968505W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
     },
     {
       "id": "gha-ol-worksOL45968340W",
@@ -114,7 +114,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968340W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
     },
     {
       "id": "gha-ol-worksOL45968504W",
@@ -125,7 +125,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45968504W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
     },
     {
       "id": "gha-gb-fs05EgAAQBAJ",
@@ -140,7 +140,7 @@
       "coverUrl": "https://books.google.com/books/content?id=fs05EgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=fs05EgAAQBAJ&dq=inauthor:Brandon+Sanderson&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:56.279Z"
+      "fetchedAt": "2026-12-30T19:15:29.740Z"
     },
     {
       "id": "gha-gb-3NuY0gEACAAJ",
@@ -271,7 +271,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15243374-M.jpg",
       "sourceUrl": "http://books.google.com/books?id=AOhX0gEACAAJ&dq=inauthor:Ben+Mezrich&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:52.123Z"
+      "fetchedAt": "2026-12-30T19:15:25.630Z"
     },
     {
       "id": "gha-gb-VRfYEQAAQBAJ",
@@ -301,21 +301,7 @@
       "coverUrl": "https://books.google.com/books/content?id=4pUX0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=4pUX0gEACAAJ&dq=inauthor:Ben+Mezrich&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:52.123Z"
-    },
-    {
-      "id": "gha-gb-psaf0gEACAAJ",
-      "title": "Forbidden Mountain",
-      "author": "Brandon Mull",
-      "releaseDate": "2027-04-13",
-      "releaseDatePrecision": "day",
-      "publisher": "Yearling",
-      "format": "Hardcover / Edition",
-      "isbn13": "9798295210365",
-      "description": "Every Anoran child dreams of the day they will enter the sacred bonding hut and match with a guardian--a spiritual guide who grants magically enhanced abilities. A lucky few will bond with Advocates, who promise greatness and glory. Others…",
-      "sourceUrl": "http://books.google.com/books?id=psaf0gEACAAJ&dq=inauthor:Brandon+Mull&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.322Z"
+      "fetchedAt": "2026-12-30T19:15:25.630Z"
     },
     {
       "id": "gha-gb-pnBF0gEACAAJ",
@@ -331,6 +317,20 @@
       "sourceUrl": "http://books.google.com/books?id=pnBF0gEACAAJ&dq=inauthor:R.F.+Kuang&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
       "fetchedAt": "2026-12-30T10:58:02.388Z"
+    },
+    {
+      "id": "gha-gb-psaf0gEACAAJ",
+      "title": "Forbidden Mountain",
+      "author": "Brandon Mull",
+      "releaseDate": "2027-04-13",
+      "releaseDatePrecision": "day",
+      "publisher": "Yearling",
+      "format": "Hardcover / Edition",
+      "isbn13": "9798295210365",
+      "description": "Every Anoran child dreams of the day they will enter the sacred bonding hut and match with a guardian--a spiritual guide who grants magically enhanced abilities. A lucky few will bond with Advocates, who promise greatness and glory. Others…",
+      "sourceUrl": "http://books.google.com/books?id=psaf0gEACAAJ&dq=inauthor:Brandon+Mull&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:28.857Z"
     },
     {
       "id": "gha-ol-worksOL45967280W",
@@ -358,7 +358,7 @@
       "coverUrl": "https://books.google.com/books/content?id=GPLz0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=GPLz0QEACAAJ&dq=inauthor:Chris+Bradford&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:58.260Z"
+      "fetchedAt": "2026-12-30T19:15:31.702Z"
     },
     {
       "id": "gha-gb-bouc0gEACAAJ",
@@ -372,19 +372,6 @@
       "sourceUrl": "http://books.google.com/books?id=bouc0gEACAAJ&dq=inauthor:Marissa+Meyer&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
       "fetchedAt": "2026-12-30T02:50:39.035Z"
-    },
-    {
-      "id": "gha-gb-maGO0gEACAAJ",
-      "title": "The Greatest Adventurer: From the Wilds of Africa to a Billion Dollar Travel Empire",
-      "author": "Ben Mezrich",
-      "releaseDate": "2027-02-02",
-      "releaseDatePrecision": "day",
-      "publisher": "Forefront Books",
-      "format": "Hardcover / Edition",
-      "isbn13": "9781918271362",
-      "sourceUrl": "http://books.google.com/books?id=maGO0gEACAAJ&dq=inauthor:Ben+Mezrich&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:52.123Z"
     },
     {
       "id": "gha-gb-M1X2EQAAQBAJ",
@@ -452,7 +439,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL44849920W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:09.472Z"
+      "fetchedAt": "2026-12-30T19:15:43.591Z"
     },
     {
       "id": "gha-ol-worksOL21745884W",
@@ -542,7 +529,7 @@
       "coverUrl": "https://books.google.com/books/content?id=FJww0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=FJww0gEACAAJ&dq=inauthor:Eoin+Colfer&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:02.166Z"
+      "fetchedAt": "2026-12-30T19:15:35.814Z"
     },
     {
       "id": "gha-ol-worksOL24848242W",
@@ -585,7 +572,7 @@
       "coverUrl": "https://books.google.com/books/content?id=JEyH0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=JEyH0gEACAAJ&dq=inauthor:J.K.+Rowling&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.897Z"
+      "fetchedAt": "2026-12-30T19:15:42.938Z"
     },
     {
       "id": "gha-ol-worksOL24848267W",
@@ -613,7 +600,7 @@
       "isbn13": "9782080146960",
       "sourceUrl": "http://books.google.com/books?id=p6yp0gEACAAJ&dq=inauthor:George+R.R.+Martin&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:05.959Z"
+      "fetchedAt": "2026-12-30T19:15:39.748Z"
     },
     {
       "id": "gha-ol-worksOL45132597W",
@@ -692,22 +679,6 @@
       "fetchedAt": "2026-12-30T10:58:03.253Z"
     },
     {
-      "id": "gha-gb-Iqu5EQAAQBAJ",
-      "title": "Life Out of Order",
-      "author": "Audrey Niffenegger",
-      "releaseDate": "2026-10-13",
-      "releaseDatePrecision": "day",
-      "publisher": "Random House",
-      "format": "Hardcover / Edition",
-      "pages": 549,
-      "isbn13": "9781529994292",
-      "description": "Two great loves. A world in chaos. And a life that never lands in order. 'Graceful... Satisfying... It takes on the biggest issues of our times without a flinch' BONNIE GARMUS 'Wonderfully enigmatic' TRACY CHEVALIER 'A marvel... Something I…",
-      "coverUrl": "https://books.google.com/books/content?id=Iqu5EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=Iqu5EQAAQBAJ&dq=inauthor:Audrey+Niffenegger&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:51.258Z"
-    },
-    {
       "id": "gha-gb-uaGvEQAAQBAJ",
       "title": "D",
       "author": "Neal Stephenson",
@@ -724,6 +695,22 @@
       "fetchedAt": "2026-12-30T02:50:47.446Z"
     },
     {
+      "id": "gha-gb-Iqu5EQAAQBAJ",
+      "title": "Life Out of Order",
+      "author": "Audrey Niffenegger",
+      "releaseDate": "2026-10-13",
+      "releaseDatePrecision": "day",
+      "publisher": "Random House",
+      "format": "Hardcover / Edition",
+      "pages": 549,
+      "isbn13": "9781529994292",
+      "description": "Two great loves. A world in chaos. And a life that never lands in order. 'Graceful... Satisfying... It takes on the biggest issues of our times without a flinch' BONNIE GARMUS 'Wonderfully enigmatic' TRACY CHEVALIER 'A marvel... Something I…",
+      "coverUrl": "https://books.google.com/books/content?id=Iqu5EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=Iqu5EQAAQBAJ&dq=inauthor:Audrey+Niffenegger&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:24.454Z"
+    },
+    {
       "id": "gha-gb-7q2i0gEACAAJ",
       "title": "Spaceconomics",
       "author": "Helen Hoang",
@@ -736,21 +723,7 @@
       "coverUrl": "https://books.google.com/books/content?id=7q2i0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=7q2i0gEACAAJ&dq=inauthor:Helen+Hoang&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:07.973Z"
-    },
-    {
-      "id": "gha-gb-MKuo0QEACAAJ",
-      "title": "Sleeper Straddle_wild Cards PB",
-      "author": "George R.R. Martin",
-      "releaseDate": "2026-10-08",
-      "releaseDatePrecision": "day",
-      "publisher": "Harper Voyager",
-      "format": "Hardcover / Edition",
-      "isbn13": "9780008410735",
-      "coverUrl": "https://books.google.com/books/content?id=MKuo0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
-      "sourceUrl": "http://books.google.com/books?id=MKuo0QEACAAJ&dq=inauthor:George+R.R.+Martin&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:05.959Z"
+      "fetchedAt": "2026-12-30T19:15:41.795Z"
     },
     {
       "id": "gha-gb-u45N0gEACAAJ",
@@ -768,6 +741,20 @@
       "fetchedAt": "2026-12-30T10:58:01.569Z"
     },
     {
+      "id": "gha-gb-MKuo0QEACAAJ",
+      "title": "Sleeper Straddle_wild Cards PB",
+      "author": "George R.R. Martin",
+      "releaseDate": "2026-10-08",
+      "releaseDatePrecision": "day",
+      "publisher": "Harper Voyager",
+      "format": "Hardcover / Edition",
+      "isbn13": "9780008410735",
+      "coverUrl": "https://books.google.com/books/content?id=MKuo0QEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "sourceUrl": "http://books.google.com/books?id=MKuo0QEACAAJ&dq=inauthor:George+R.R.+Martin&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:39.748Z"
+    },
+    {
       "id": "gha-ol-worksOL45360402W",
       "title": "Harry Potter and the Half-Blood Prince",
       "author": "J.K. Rowling",
@@ -780,7 +767,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15264647-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45360402W",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.657Z"
+      "fetchedAt": "2026-12-30T19:15:42.581Z"
     },
     {
       "id": "gha-gb-Nonv0QEACAAJ",
@@ -793,7 +780,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15288845-M.jpg",
       "sourceUrl": "http://books.google.com/books?id=Nonv0QEACAAJ&dq=inauthor:Brandon+Sanderson&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:56.279Z"
+      "fetchedAt": "2026-12-30T19:15:29.740Z"
     },
     {
       "id": "gha-gb-It4h0gEACAAJ",
@@ -808,260 +795,7 @@
       "coverUrl": "https://books.google.com/books/content?id=It4h0gEACAAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=It4h0gEACAAJ&dq=inauthor:J.K.+Rowling&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.897Z"
-    },
-    {
-      "id": "gha-ol-worksOL17358795W",
-      "title": "Dark Matter",
-      "author": "Blake Crouch",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Goldmann",
-      "format": "Print / Edition",
-      "pages": 367,
-      "isbn13": "9798217298976",
-      "coverUrl": "https://covers.openlibrary.org/b/id/7436634-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL17358795W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:54.016Z"
-    },
-    {
-      "id": "gha-gb-FK0t0gEACAAJ",
-      "title": "Skyward Flight trilogy",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Hardcover / Edition",
-      "sourceUrl": "http://books.google.com/books?id=FK0t0gEACAAJ&dq=inauthor:Brandon+Sanderson&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:56.279Z"
-    },
-    {
-      "id": "gha-ol-worksOL45746319W",
-      "title": "Songs of the Dead",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Unknown",
-      "format": "Print / Edition",
-      "pages": 461,
-      "isbn13": "9781836980216",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15237276-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45746319W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
-    },
-    {
-      "id": "gha-ol-worksOL45394032W",
-      "title": "Blightfall",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Listening Library",
-      "format": "Print / Edition",
-      "isbn13": "9780593745878",
-      "sourceUrl": "https://openlibrary.org/works/OL45394032W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
-    },
-    {
-      "id": "gha-ol-worksOL45153903W",
-      "title": "King Lopen the First",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Dragonsteel, LLC",
-      "format": "Print / Edition",
-      "isbn13": "9781938570650",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15267237-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45153903W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
-    },
-    {
-      "id": "gha-ol-worksOL46497868W",
-      "title": "Rüzgar ve Hakikat",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Akılçelen Kitaplar",
-      "format": "Print / Edition",
-      "pages": 1424,
-      "isbn13": "9786256446946",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15278534-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46497868W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
-    },
-    {
-      "id": "gha-ol-worksOL46682649W",
-      "title": "The Girl Who Looked Up",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Dragonsteel Entertainment",
-      "format": "Print / Edition",
-      "pages": 32,
-      "isbn13": "9781938570667",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15288840-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46682649W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
-    },
-    {
-      "id": "gha-ol-worksOL46682675W",
-      "title": "The Dog and the Dragon",
-      "author": "Brandon Sanderson",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Dragonsteel Entertainment",
-      "format": "Print / Edition",
-      "pages": 42,
-      "isbn13": "9781938570681",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15288844-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46682675W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:45:55.908Z"
-    },
-    {
-      "id": "gha-ol-worksOL45954187W",
-      "title": "Moi przyjaciele",
-      "author": "Fredrik Backman",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Marginesy",
-      "format": "Print / Edition",
-      "isbn13": "9788368753264",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15251520-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45954187W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:02.981Z"
-    },
-    {
-      "id": "gha-gb-JkSP0gEACAAJ",
-      "title": "Harry Potter i Czara Ognia",
-      "author": "J.K. Rowling",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Hardcover / Edition",
-      "isbn13": "9788384160923",
-      "sourceUrl": "http://books.google.com/books?id=JkSP0gEACAAJ&dq=inauthor:J.K.+Rowling&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.897Z"
-    },
-    {
-      "id": "gha-ol-worksOL45152201W",
-      "title": "Pocket Potters",
-      "author": "J.K. Rowling",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Scholastic, Incorporated",
-      "format": "Print / Edition",
-      "pages": 32,
-      "isbn13": "9798225023157",
-      "sourceUrl": "https://openlibrary.org/works/OL45152201W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.657Z"
-    },
-    {
-      "id": "gha-ol-worksOL47465703W",
-      "title": "Harry Potter and the Goblet of Fire (Full-Cast Edition)",
-      "author": "J.K. Rowling",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
-      "format": "Print / Edition",
-      "isbn13": "9780747546245",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15777601-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL47465703W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.657Z"
-    },
-    {
-      "id": "gha-ol-worksOL47465714W",
-      "title": "Harry Potter and the Order of the Phoenix (Full-Cast Edition)",
-      "author": "J.K. Rowling",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
-      "format": "Print / Edition",
-      "isbn13": "9780747551003",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15777602-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL47465714W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.657Z"
-    },
-    {
-      "id": "gha-ol-worksOL47465754W",
-      "title": "Harry Potter and the Deathly Hallows (Full-Cast Edition)",
-      "author": "J.K. Rowling",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
-      "format": "Print / Edition",
-      "isbn13": "9780747591054",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15777606-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL47465754W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.657Z"
-    },
-    {
-      "id": "gha-ol-worksOL47465676W",
-      "title": "Harry Potter and the Prisoner of Azkaban (Full-Cast Edition)",
-      "author": "J.K. Rowling",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
-      "format": "Print / Edition",
-      "isbn13": "9780747542155",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15777600-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL47465676W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:08.657Z"
-    },
-    {
-      "id": "gha-ol-worksOL45031306W",
-      "title": "La fuerza de pocos",
-      "author": "James Islington",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Editorial Hidra",
-      "format": "Print / Edition",
-      "pages": 816,
-      "isbn13": "9788410163959",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15224030-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45031306W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:09.472Z"
-    },
-    {
-      "id": "gha-ol-worksOL45608750W",
-      "title": "Echo of Things to Come",
-      "author": "James Islington",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Little, Brown Book Group Limited",
-      "format": "Print / Edition",
-      "pages": 544,
-      "isbn13": "9780356531861",
-      "sourceUrl": "https://openlibrary.org/works/OL45608750W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:09.472Z"
-    },
-    {
-      "id": "gha-ol-worksOL45398812W",
-      "title": "Scion",
-      "author": "James Islington",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Gollancz",
-      "format": "Print / Edition",
-      "pages": 230,
-      "isbn13": "9781923670051",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15251908-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45398812W",
-      "source": "github-actions",
-      "fetchedAt": "2026-12-29T13:46:09.472Z"
+      "fetchedAt": "2026-12-30T19:15:42.938Z"
     },
     {
       "id": "gha-gb-6Qyj0gEACAAJ",
@@ -1740,6 +1474,259 @@
       "sourceUrl": "https://openlibrary.org/works/OL14908941W",
       "source": "github-actions",
       "fetchedAt": "2026-12-30T10:58:12.705Z"
+    },
+    {
+      "id": "gha-ol-worksOL17358795W",
+      "title": "Dark Matter",
+      "author": "Blake Crouch",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Goldmann",
+      "format": "Print / Edition",
+      "pages": 367,
+      "isbn13": "9798217298976",
+      "coverUrl": "https://covers.openlibrary.org/b/id/7436634-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL17358795W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:27.532Z"
+    },
+    {
+      "id": "gha-gb-FK0t0gEACAAJ",
+      "title": "Skyward Flight trilogy",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Hardcover / Edition",
+      "sourceUrl": "http://books.google.com/books?id=FK0t0gEACAAJ&dq=inauthor:Brandon+Sanderson&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:29.740Z"
+    },
+    {
+      "id": "gha-ol-worksOL45746319W",
+      "title": "Songs of the Dead",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Unknown",
+      "format": "Print / Edition",
+      "pages": 461,
+      "isbn13": "9781836980216",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15237276-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45746319W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
+    },
+    {
+      "id": "gha-ol-worksOL45394032W",
+      "title": "Blightfall",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Listening Library",
+      "format": "Print / Edition",
+      "isbn13": "9780593745878",
+      "sourceUrl": "https://openlibrary.org/works/OL45394032W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
+    },
+    {
+      "id": "gha-ol-worksOL46497868W",
+      "title": "Rüzgar ve Hakikat",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Akılçelen Kitaplar",
+      "format": "Print / Edition",
+      "pages": 1424,
+      "isbn13": "9786256446946",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15278534-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46497868W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
+    },
+    {
+      "id": "gha-ol-worksOL46682649W",
+      "title": "The Girl Who Looked Up",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Dragonsteel Entertainment",
+      "format": "Print / Edition",
+      "pages": 32,
+      "isbn13": "9781938570667",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15288840-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46682649W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
+    },
+    {
+      "id": "gha-ol-worksOL46682675W",
+      "title": "The Dog and the Dragon",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Dragonsteel Entertainment",
+      "format": "Print / Edition",
+      "pages": 42,
+      "isbn13": "9781938570681",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15288844-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46682675W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
+    },
+    {
+      "id": "gha-ol-worksOL45153903W",
+      "title": "King Lopen the First",
+      "author": "Brandon Sanderson",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Dragonsteel, LLC",
+      "format": "Print / Edition",
+      "isbn13": "9781938570650",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15267237-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45153903W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:29.781Z"
+    },
+    {
+      "id": "gha-ol-worksOL45954187W",
+      "title": "Moi przyjaciele",
+      "author": "Fredrik Backman",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Marginesy",
+      "format": "Print / Edition",
+      "isbn13": "9788368753264",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15251520-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45954187W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:36.635Z"
+    },
+    {
+      "id": "gha-gb-JkSP0gEACAAJ",
+      "title": "Harry Potter i Czara Ognia",
+      "author": "J.K. Rowling",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Hardcover / Edition",
+      "isbn13": "9788384160923",
+      "sourceUrl": "http://books.google.com/books?id=JkSP0gEACAAJ&dq=inauthor:J.K.+Rowling&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:42.938Z"
+    },
+    {
+      "id": "gha-ol-worksOL45152201W",
+      "title": "Pocket Potters",
+      "author": "J.K. Rowling",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Scholastic, Incorporated",
+      "format": "Print / Edition",
+      "pages": 32,
+      "isbn13": "9798225023157",
+      "sourceUrl": "https://openlibrary.org/works/OL45152201W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:42.581Z"
+    },
+    {
+      "id": "gha-ol-worksOL47465703W",
+      "title": "Harry Potter and the Goblet of Fire (Full-Cast Edition)",
+      "author": "J.K. Rowling",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
+      "format": "Print / Edition",
+      "isbn13": "9780747546245",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15777601-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL47465703W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:42.581Z"
+    },
+    {
+      "id": "gha-ol-worksOL47465714W",
+      "title": "Harry Potter and the Order of the Phoenix (Full-Cast Edition)",
+      "author": "J.K. Rowling",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
+      "format": "Print / Edition",
+      "isbn13": "9780747551003",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15777602-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL47465714W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:42.581Z"
+    },
+    {
+      "id": "gha-ol-worksOL47465754W",
+      "title": "Harry Potter and the Deathly Hallows (Full-Cast Edition)",
+      "author": "J.K. Rowling",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
+      "format": "Print / Edition",
+      "isbn13": "9780747591054",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15777606-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL47465754W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:42.581Z"
+    },
+    {
+      "id": "gha-ol-worksOL47465676W",
+      "title": "Harry Potter and the Prisoner of Azkaban (Full-Cast Edition)",
+      "author": "J.K. Rowling",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Pottermore Publishing (co-produced with Audible Studios)",
+      "format": "Print / Edition",
+      "isbn13": "9780747542155",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15777600-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL47465676W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:42.581Z"
+    },
+    {
+      "id": "gha-ol-worksOL45031306W",
+      "title": "La fuerza de pocos",
+      "author": "James Islington",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Editorial Hidra",
+      "format": "Print / Edition",
+      "pages": 816,
+      "isbn13": "9788410163959",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15224030-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45031306W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:43.591Z"
+    },
+    {
+      "id": "gha-ol-worksOL45608750W",
+      "title": "Echo of Things to Come",
+      "author": "James Islington",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Little, Brown Book Group Limited",
+      "format": "Print / Edition",
+      "pages": 544,
+      "isbn13": "9780356531861",
+      "sourceUrl": "https://openlibrary.org/works/OL45608750W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:43.591Z"
+    },
+    {
+      "id": "gha-ol-worksOL45398812W",
+      "title": "Scion",
+      "author": "James Islington",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Gollancz",
+      "format": "Print / Edition",
+      "pages": 230,
+      "isbn13": "9781923670051",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15251908-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45398812W",
+      "source": "github-actions",
+      "fetchedAt": "2026-12-30T19:15:43.591Z"
     }
   ]
 }
