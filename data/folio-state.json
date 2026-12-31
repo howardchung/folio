@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-25T06:30:58.886Z",
+  "updatedAt": "2026-12-31T18:19:10.055Z",
   "books": [
     {
       "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
@@ -824,14 +824,15 @@
       "id": "gr-102615935",
       "title": "A Trade of Blood (Ana and Din Mysteries, #3)",
       "author": "Robert Jackson Bennett",
-      "status": "to-read",
+      "status": "read",
       "rating": 0,
       "dateAdded": "2024-04-02",
       "yearPublished": 2026,
       "pages": 400,
       "publisher": "Del Rey",
       "shelves": [],
-      "source": "goodreads"
+      "source": "goodreads",
+      "dateRead": "2026-12-31"
     },
     {
       "id": "gr-150247395",
