@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2027-01-01T21:04:21.000Z",
+  "updatedAt": "2027-01-01T21:05:11.304Z",
   "books": [
     {
       "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
@@ -631,7 +631,7 @@
       "id": "gr-90202302",
       "title": "Iron Flame (The Empyrean, #2)",
       "author": "Rebecca Yarros",
-      "status": "to-read",
+      "status": "currently-reading",
       "rating": 0,
       "dateAdded": "2025-02-21",
       "yearPublished": 2023,
