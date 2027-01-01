@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2027-01-01T21:04:05.687Z",
+  "updatedAt": "2027-01-01T21:04:09.593Z",
   "books": [
     {
       "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
@@ -171,7 +171,7 @@
       "id": "gr-248283543",
       "title": "Rising Thunder (First Blades, #1)",
       "author": "Neal Shusterman",
-      "status": "to-read",
+      "status": "currently-reading",
       "rating": 0,
       "dateAdded": "2026-08-17",
       "yearPublished": 2026,
@@ -237,7 +237,7 @@
       "id": "gr-244502847",
       "title": "Life Out of Order",
       "author": "Audrey Niffenegger",
-      "status": "to-read",
+      "status": "currently-reading",
       "rating": 0,
       "dateAdded": "2026-05-29",
       "yearPublished": 2026,
