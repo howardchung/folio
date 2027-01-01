@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2026-12-31T18:19:10.055Z",
+  "updatedAt": "2027-01-01T21:04:05.687Z",
   "books": [
     {
       "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
@@ -108,7 +108,7 @@
       "id": "gr-234746583",
       "title": "Kiss Slay Replay",
       "author": "Rachel Harrison",
-      "status": "to-read",
+      "status": "currently-reading",
       "rating": 0,
       "dateAdded": "2026-12-15",
       "yearPublished": 2026,
