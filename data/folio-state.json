@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2027-01-01T21:05:23.216Z",
+  "updatedAt": "2027-01-01T21:05:27.321Z",
   "books": [
     {
       "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
@@ -1383,7 +1383,7 @@
       "id": "gr-56143881",
       "title": "Twelve Months (The Dresden Files, #18)",
       "author": "Jim Butcher",
-      "status": "to-read",
+      "status": "currently-reading",
       "rating": 0,
       "dateAdded": "2021-12-28",
       "yearPublished": 2026,
