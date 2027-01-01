@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2027-01-01T21:05:15.023Z",
+  "updatedAt": "2027-01-01T21:05:19.267Z",
   "books": [
     {
       "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
@@ -892,7 +892,7 @@
       "additionalAuthors": [
         "Howard Lyon"
       ],
-      "status": "to-read",
+      "status": "currently-reading",
       "rating": 0,
       "dateAdded": "2023-12-25",
       "yearPublished": 2023,
