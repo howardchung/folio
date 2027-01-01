@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Folio",
-  "updatedAt": "2027-01-01T21:05:27.321Z",
+  "updatedAt": "2027-01-01T21:10:52.365Z",
   "books": [
     {
       "id": "bk-rel-gha-gb-4pUX0gEACAAJ",
@@ -9271,7 +9271,7 @@
       "id": "gr-30169100",
       "title": "The Burning White (Lightbringer, #5)",
       "author": "Brent Weeks",
-      "status": "to-read",
+      "status": "currently-reading",
       "rating": 0,
       "dateAdded": "2017-04-23",
       "yearPublished": 2019,
