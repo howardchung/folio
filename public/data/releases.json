@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-02T02:03:56.869Z",
+  "generatedAt": "2027-01-02T09:23:15.124Z",
   "workflow": ".github/workflows/fetch-new-releases.yml",
-  "authorsChecked": 20,
+  "authorsChecked": 6,
   "totalFollowedAuthors": 66,
   "authorLastChecked": {
     "amor-towles": "2027-01-01T20:56:20.190Z",
@@ -27,12 +27,12 @@
     "helen-hoang": "2027-01-02T02:03:54.699Z",
     "j-k-rowling": "2027-01-02T02:03:55.455Z",
     "james-islington": "2027-01-02T02:03:56.418Z",
-    "jay-kristoff": "2027-01-01T03:51:55.842Z",
-    "jeanne-duprau": "2027-01-01T03:51:56.741Z",
-    "jeff-kinney": "2027-01-01T03:51:57.642Z",
-    "jennifer-niven": "2027-01-01T03:51:58.502Z",
-    "jim-butcher": "2027-01-01T03:51:59.445Z",
-    "jodi-picoult": "2027-01-01T03:52:00.335Z",
+    "jay-kristoff": "2027-01-02T09:23:10.162Z",
+    "jeanne-duprau": "2027-01-02T09:23:10.953Z",
+    "jeff-kinney": "2027-01-02T09:23:11.861Z",
+    "jennifer-niven": "2027-01-02T09:23:12.690Z",
+    "jim-butcher": "2027-01-02T09:23:13.789Z",
+    "jodi-picoult": "2027-01-02T09:23:14.673Z",
     "joe-abercrombie": "2027-01-01T12:59:24.027Z",
     "john-boyne": "2027-01-01T12:59:25.241Z",
     "john-green": "2027-01-01T12:59:26.331Z",
@@ -228,7 +228,7 @@
       "coverUrl": "https://books.google.com/books/content?id=rjMAEgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=rjMAEgAAQBAJ&dq=inauthor:Jay+Kristoff&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:55.842Z"
+      "fetchedAt": "2027-01-02T09:23:10.091Z"
     },
     {
       "id": "gha-gb-AOhX0gEACAAJ",
@@ -397,7 +397,7 @@
       "format": "Print / Edition",
       "sourceUrl": "https://openlibrary.org/works/OL45966961W",
       "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:59.028Z"
+      "fetchedAt": "2027-01-02T09:23:13.356Z"
     },
     {
       "id": "gha-ol-worksOL44849920W",
@@ -484,7 +484,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15130330-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL42409614W",
       "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:55.574Z"
+      "fetchedAt": "2027-01-02T09:23:10.162Z"
     },
     {
       "id": "gha-gb-FJww0gEACAAJ",
@@ -616,7 +616,7 @@
       "coverUrl": "https://books.google.com/books/content?id=o6e1EQAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
       "sourceUrl": "http://books.google.com/books?id=o6e1EQAAQBAJ&dq=inauthor:Jeff+Kinney&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:57.642Z"
+      "fetchedAt": "2027-01-02T09:23:11.861Z"
     },
     {
       "id": "gha-ol-worksOL45346056W",
@@ -631,7 +631,7 @@
       "coverUrl": "https://covers.openlibrary.org/b/id/15772915-M.jpg",
       "sourceUrl": "https://openlibrary.org/works/OL45346056W",
       "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:57.305Z"
+      "fetchedAt": "2027-01-02T09:23:11.631Z"
     },
     {
       "id": "gha-ol-worksOL43426400W",
@@ -735,118 +735,6 @@
       "sourceUrl": "http://books.google.com/books?id=Nonv0QEACAAJ&dq=inauthor:Brandon+Sanderson&hl=&as_pt=BOOKS&source=gbs_api",
       "source": "github-actions",
       "fetchedAt": "2027-01-02T02:03:44.054Z"
-    },
-    {
-      "id": "gha-gb-6Qyj0gEACAAJ",
-      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2",
-      "author": "Jeff Kinney",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Amulet Books",
-      "format": "Hardcover / Edition",
-      "isbn13": "9781419794919",
-      "description": "\"In this second collection of Rowley Jefferson's spooky stories, Rowley invites readers into his strange and hilarious imagination. The book features a series of short, spooky tales involving monstrous insects, a young Grim Reaper, and a lo…",
-      "sourceUrl": "http://books.google.com/books?id=6Qyj0gEACAAJ&dq=inauthor:Jeff+Kinney&hl=&as_pt=BOOKS&source=gbs_api",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:57.642Z"
-    },
-    {
-      "id": "gha-ol-worksOL45998476W",
-      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2 Indie Exclusive Event Kit",
-      "author": "Jeff Kinney",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Abrams, Inc.",
-      "format": "Print / Edition",
-      "isbn13": "9781419793783",
-      "sourceUrl": "https://openlibrary.org/works/OL45998476W",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:57.305Z"
-    },
-    {
-      "id": "gha-ol-worksOL46021831W",
-      "title": "Meet the Newmans",
-      "author": "Jennifer Niven",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Flatiron Books",
-      "format": "Print / Edition",
-      "isbn13": "9781250372444",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15258093-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL46021831W",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:58.175Z"
-    },
-    {
-      "id": "gha-ol-worksOL45021883W",
-      "title": "Out Law",
-      "author": "Jim Butcher",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Podium Publishing",
-      "format": "Print / Edition",
-      "pages": 208,
-      "isbn13": "9798347030026",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15215101-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45021883W",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:59.028Z"
-    },
-    {
-      "id": "gha-ol-worksOL45037139W",
-      "title": "Paranormal Payback",
-      "author": "Jim Butcher",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Ace",
-      "format": "Print / Edition",
-      "pages": 372,
-      "isbn13": "9780593816080",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15200395-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45037139W",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:59.028Z"
-    },
-    {
-      "id": "gha-ol-worksOL44802278W",
-      "title": "Twelve Months",
-      "author": "Jim Butcher",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Ace Books",
-      "format": "Print / Edition",
-      "isbn13": "9780593199336",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15163787-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL44802278W",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:51:59.028Z"
-    },
-    {
-      "id": "gha-ol-worksOL45968201W",
-      "title": "Hollow Bones",
-      "author": "Jodi Picoult",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "format": "Print / Edition",
-      "isbn13": "9780593726259",
-      "coverUrl": "https://covers.openlibrary.org/b/id/15286594-M.jpg",
-      "sourceUrl": "https://openlibrary.org/works/OL45968201W",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:52:00.004Z"
-    },
-    {
-      "id": "gha-ol-worksOL45033701W",
-      "title": "Small Great Things",
-      "author": "Jodi Picoult",
-      "releaseDate": "2026",
-      "releaseDatePrecision": "year",
-      "publisher": "Random House Publishing Group",
-      "format": "Print / Edition",
-      "pages": 496,
-      "isbn13": "9798217298587",
-      "sourceUrl": "https://openlibrary.org/works/OL45033701W",
-      "source": "github-actions",
-      "fetchedAt": "2027-01-01T03:52:00.004Z"
     },
     {
       "id": "gha-ol-worksOL45032313W",
@@ -1666,6 +1554,118 @@
       "sourceUrl": "https://openlibrary.org/works/OL45398812W",
       "source": "github-actions",
       "fetchedAt": "2027-01-02T02:03:55.997Z"
+    },
+    {
+      "id": "gha-gb-6Qyj0gEACAAJ",
+      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2",
+      "author": "Jeff Kinney",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Amulet Books",
+      "format": "Hardcover / Edition",
+      "isbn13": "9781419794919",
+      "description": "\"In this second collection of Rowley Jefferson's spooky stories, Rowley invites readers into his strange and hilarious imagination. The book features a series of short, spooky tales involving monstrous insects, a young Grim Reaper, and a lo…",
+      "sourceUrl": "http://books.google.com/books?id=6Qyj0gEACAAJ&dq=inauthor:Jeff+Kinney&hl=&as_pt=BOOKS&source=gbs_api",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:11.861Z"
+    },
+    {
+      "id": "gha-ol-worksOL45998476W",
+      "title": "Rowley Jefferson's Awesome Friendly Spooky Stories 2 Indie Exclusive Event Kit",
+      "author": "Jeff Kinney",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Abrams, Inc.",
+      "format": "Print / Edition",
+      "isbn13": "9781419793783",
+      "sourceUrl": "https://openlibrary.org/works/OL45998476W",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:11.631Z"
+    },
+    {
+      "id": "gha-ol-worksOL46021831W",
+      "title": "Meet the Newmans",
+      "author": "Jennifer Niven",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Flatiron Books",
+      "format": "Print / Edition",
+      "isbn13": "9781250372444",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15258093-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL46021831W",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:12.525Z"
+    },
+    {
+      "id": "gha-ol-worksOL45021883W",
+      "title": "Out Law",
+      "author": "Jim Butcher",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Podium Publishing",
+      "format": "Print / Edition",
+      "pages": 208,
+      "isbn13": "9798347030026",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15215101-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45021883W",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:13.356Z"
+    },
+    {
+      "id": "gha-ol-worksOL45037139W",
+      "title": "Paranormal Payback",
+      "author": "Jim Butcher",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Ace",
+      "format": "Print / Edition",
+      "pages": 372,
+      "isbn13": "9780593816080",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15200395-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45037139W",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:13.356Z"
+    },
+    {
+      "id": "gha-ol-worksOL44802278W",
+      "title": "Twelve Months",
+      "author": "Jim Butcher",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Ace Books",
+      "format": "Print / Edition",
+      "isbn13": "9780593199336",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15163787-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL44802278W",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:13.356Z"
+    },
+    {
+      "id": "gha-ol-worksOL45968201W",
+      "title": "Hollow Bones",
+      "author": "Jodi Picoult",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "format": "Print / Edition",
+      "isbn13": "9780593726259",
+      "coverUrl": "https://covers.openlibrary.org/b/id/15286594-M.jpg",
+      "sourceUrl": "https://openlibrary.org/works/OL45968201W",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:14.557Z"
+    },
+    {
+      "id": "gha-ol-worksOL45033701W",
+      "title": "Small Great Things",
+      "author": "Jodi Picoult",
+      "releaseDate": "2026",
+      "releaseDatePrecision": "year",
+      "publisher": "Random House Publishing Group",
+      "format": "Print / Edition",
+      "pages": 496,
+      "isbn13": "9798217298587",
+      "sourceUrl": "https://openlibrary.org/works/OL45033701W",
+      "source": "github-actions",
+      "fetchedAt": "2027-01-02T09:23:14.557Z"
     }
   ]
 }
